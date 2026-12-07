@@ -28,5 +28,7 @@
         <activity android:name=".MediaActivity" android:exported="false" />
         <activity android:name=".CleanerActivity" android:exported="false" />
         <activity android:name=".RestoreActivity" android:exported="false" />
+        <activity android:name=".EditorActivity" android:exported="false" />
+        <activity android:name=".AmImportActivity" android:exported="false" />
     </application>
 </manifest>

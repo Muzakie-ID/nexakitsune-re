@@ -45,8 +45,10 @@ class MainActivity : BaseActivity() {
 
         heading("2. Alat")
         button("Beat sync (Auto JJ)") { open(BeatSyncActivity::class.java) }
+        button("Timeline, editor efek, kurva & preset beat") { open(EditorActivity::class.java) }
         button("Salin / tempel bundle efek") { open(EffectBundleActivity::class.java) }
         button("Ganti media") { open(MediaActivity::class.java) }
+        button("Import Alight Motion (XML/zip)") { open(AmImportActivity::class.java) }
         button("Periksa draft rusak") { open(CleanerActivity::class.java) }
 
         heading("3. Keamanan")

@@ -3,4 +3,8 @@
     <string name="app_name">Nexa Safe</string>
     <string name="cleaner_none">Tidak ada folder yang mencurigakan.</string>
     <string name="cleaner_item">%1$s\n(%2$s)</string>
+    <string name="editor_no_keys">Belum ada keyframe untuk parameter ini.</string>
+    <string name="editor_curve">Kurva tiap langkah</string>
+    <string name="editor_save_preset">Simpan sebagai preset saya</string>
+    <string name="am_summary">%1$s • %2$d×%3$d • %4$.1f s\n%5$d layer (%6$d beranimasi), %7$d efek, %8$d bookmark</string>
 </resources>

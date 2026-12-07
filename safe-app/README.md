@@ -19,24 +19,33 @@ library native, atau aset dari APK asli yang disalin.
 
 ## Fitur
 
-- **Beat sync (Auto JJ).** Efek dan overlay draft master disalin ke draft
-  baru. Titik Kuning (beat manual) ke-n di master dipetakan ke Titik Kuning
-  ke-n di draft baru, di antara dua titik waktunya diregangkan linear, di
-  luar rentang hanya digeser. Keyframe ikut dipetakan. Material yang dipakai
-  ikut disalin dengan ID baru. Efek yang terikat ke klip diikat ulang ke klip
-  utama di bawahnya. Draft master tidak diubah.
-- **Bundle efek.** Salin efek yang terikat ke satu klip (atau semua efek yang
-  mulai di rentang klip) ke clipboard internal, lalu tempel ke klip lain di
-  draft yang sama atau berbeda: regangkan, timing asli, atau ikuti Titik
-  Kuning klip tujuan.
-- **Ganti media.** Daftar `materials.videos`, ganti path ke file foto/video
-  lain, crop di-reset, ukuran diperbarui, segmen dipendekkan bila video baru
-  lebih pendek. Path hanya disimpan sebagai data JSON dan divalidasi.
-- **Periksa draft rusak.** Mendaftar folder tanpa file timeline. Pengguna
-  memilih, aplikasi memindahkan ke trash. Folder tersembunyi tidak disentuh.
+Pemetaan ke fitur aplikasi asli:
 
-Fitur NexSync/"REUP" (menjadikan template CapCut milik orang lain sebagai
-draft yang bisa diedit) sengaja tidak dibuat.
+| Aplikasi asli | Nexa Safe |
+|---|---|
+| Style / AutoJJ | **Beat sync.** Efek dan overlay draft master disalin ke draft baru; Titik Kuning ke-n master dipetakan ke Titik Kuning ke-n draft baru (linear di antaranya, digeser di luar rentang). Keyframe ikut dipetakan, material disalin dengan ID baru, efek yang terikat klip diikat ulang. Master tidak diubah. |
+| TimeLine: salin/tempel wadah | **Bundle efek.** Salin efek yang terikat ke satu klip (atau semua efek yang mulai di rentang klip), tempel ke klip lain di draft mana pun: regangkan, timing asli, atau ikuti Titik Kuning. |
+| TimeLine: MiniTimeline, editor efek, kurva | **Timeline & editor efek.** Gambar timeline (segmen per track, Titik Kuning, tanda keyframe; ketuk untuk memilih). Edit nilai dasar `adjust_params` efek atau transform klip (posisi, skala, rotasi, opasitas), tambah/ubah/hapus keyframe, dan kurva bezier per langkah lewat editor kurva yang bisa diseret atau 5 kurva siap pakai. Kurva ditulis ke `keyframe_graph_list` seperti CapCut. |
+| TimeLine: preset beat | **Preset beat.** Pola denyut / bergantian / naik bertahap pada Titik Kuning di dalam segmen; setiap N beat, mulai dari beat ke-n, persen tahan, persen geser, kurva. Ada preset bawaan (geser horizontal/vertikal, denyut intensitas, zoom ketukan) dan preset sendiri bisa disimpan. |
+| MediaHelper | **Ganti media.** Ganti path video/foto, crop di-reset, ukuran diperbarui, segmen dipendekkan bila video baru lebih pendek. |
+| Xml (Alight Motion) | **Import Alight Motion, offline.** Pilih file `.xml` atau paket `.zip` dari HP (tidak ada unduhan). Bookmark → Titik Kuning di lagu; keyframe posisi/skala/rotasi/opasitas layer → keyframe klip (dengan easing); efek AM → efek CapCut yang disalin dari "draft pustaka" lewat tabel nama yang bisa diedit. |
+| DraftCleaner | **Periksa draft rusak.** Hanya atas permintaan, tampil daftar dulu, dipindahkan ke trash, tidak dihapus. |
+| — | **Pulihkan backup** dan **log perintah root**. |
+
+Yang sengaja tidak dibuat:
+
+- **NexSync / "REUP".** Mengubah template CapCut milik kreator lain
+  menjadi draft yang bisa diedit dan diunggah ulang. Itu mengambil karya
+  orang lain, jadi tidak dibuat.
+- **Box (BlackBox).** Sandbox ini sumber F1 (logcat CapCut terkirim) dan
+  F4 (300 komponen terbuka). Dengan mode root, Nexa Safe langsung bekerja
+  di folder CapCut asli, jadi sandbox tidak diperlukan.
+- **Unduh proyek Alight Motion dari link.** Aplikasi asli memanggil cloud
+  function dan storage milik Alight Motion. Itu butuh izin internet; di sini
+  file AM dibuka dari penyimpanan HP.
+- **ID efek CapCut yang ditanam di program dan template "gelombang".**
+  Efek diambil dari draft pustaka Anda sendiri, sehingga setiap efek yang
+  ditulis memang pernah dibuat CapCut di HP itu.
 
 ## Mode root (default)
 
@@ -68,6 +77,14 @@ olah, lalu salin kembali. Tutup CapCut sebelum menyalin kembali.
 - Mode root diuji dengan `sh` di Linux; di HP perintahnya dijalankan
   toybox (find, stat, mv) yang mendukung opsi yang sama, tapi belum dicoba
   di perangkat.
+- Format XML Alight Motion tidak terdokumentasi. Parser mengikuti nama
+  elemen yang dipakai importer aslinya (`scene`, `shape`, `embedScene`,
+  `bookmark t=`, `effect id=`, `kf`, `cubicBezier`) dan diuji dengan XML
+  buatan sendiri, belum dengan file AM sungguhan. Satuan posisi AM (piksel)
+  diubah ke satuan CapCut (setengah kanvas dari tengah, y ke atas).
+  Kirim satu contoh file AM bila hasilnya meleset.
+- Tabel efek AM → CapCut bawaan hanya tebakan nama; sesuaikan dengan nama
+  efek di draft pustaka Anda.
 - Skema draft CapCut tidak terdokumentasi resmi. Logika diuji pada draft
   buatan tangan dan pada JSON format CapCut asli dari aset APK yang
   dianalisa (`res/assets/assets_wave_templates/kotak_1.json`), tetapi belum
@@ -81,11 +98,13 @@ olah, lalu salin kembali. Tutup CapCut sebelum menyalin kembali.
 ```
 core/   logika draft murni Kotlin/JVM (Gson), dites dengan JUnit
         Draft, TimeMap/BeatMap, SegmentCloner, BeatSync,
-        EffectBundle, MediaReplace, DraftScan
+        EffectBundle, MediaReplace, DraftScan, KeyframeEditor,
+        Bezier, BeatPreset, AlightMotion, AmImport
 core/   RootCommands: semua perintah shell mode root + parser outputnya
 app/    UI Android (Activity platform, tanpa AppCompat)
         DraftStore -> RootSource (su) atau SafSource (folder),
-        BackupStore, RootShell, layar Pulihkan
+        BackupStore, RootShell, TimelineView, CurveView,
+        layar editor, import AM, Pulihkan
 ```
 
 ## Build
