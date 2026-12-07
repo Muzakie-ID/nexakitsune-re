@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Nexa Safe</string>
+    <string name="cleaner_none">Tidak ada folder yang mencurigakan.</string>
+    <string name="cleaner_item">%1$s\n(%2$s)</string>
 </resources>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Nexa Safe declares NO permissions: no INTERNET, no storage, no root.
-  Files are reached only through folders and files the user picks with the
-  system picker (Storage Access Framework).
+  Nexa Safe declares NO permissions: no INTERNET, no storage.
+  Root mode runs `su` (granted by Magisk/KernelSU, not by the manifest) with
+  fixed, quoted commands. Folder mode uses the system picker (SAF).
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
@@ -27,5 +27,6 @@
         <activity android:name=".EffectBundleActivity" android:exported="false" />
         <activity android:name=".MediaActivity" android:exported="false" />
         <activity android:name=".CleanerActivity" android:exported="false" />
+        <activity android:name=".RestoreActivity" android:exported="false" />
     </application>
 </manifest>

@@ -78,7 +78,9 @@ abstract class BaseActivity : Activity() {
     @Suppress("UNCHECKED_CAST")
     protected fun <T> Spinner.selected(): T? = selectedItem as T?
 
-    protected fun <E : Enum<E>> radios(options: List<Pair<E, String>>, initial: E): () -> E {
+    protected fun <E : Enum<E>> radios(
+        options: List<Pair<E, String>>, initial: E, onChange: (E) -> Unit = {},
+    ): () -> E {
         val group = RadioGroup(this)
         val ids = HashMap<Int, E>()
         for ((value, label) in options) {
@@ -88,6 +90,7 @@ abstract class BaseActivity : Activity() {
             if (value == initial) rb.isChecked = true
         }
         column.addView(group)
+        group.setOnCheckedChangeListener { _, id -> ids[id]?.let(onChange) }
         return { ids[group.checkedRadioButtonId] ?: initial }
     }
 
