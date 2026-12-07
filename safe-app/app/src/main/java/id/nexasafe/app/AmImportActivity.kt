@@ -6,8 +6,12 @@ import android.text.InputType
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
+import android.app.AlertDialog
 import id.nexasafe.core.AlightMotion
 import id.nexasafe.core.AmImport
+import id.nexasafe.core.AmRootCommands
+import java.text.DateFormat
+import java.util.Date
 import id.nexasafe.core.Draft
 import id.nexasafe.core.DraftException
 
@@ -42,6 +46,7 @@ class AmImportActivity : BaseActivity() {
                 addCategory(Intent.CATEGORY_OPENABLE); type = "*/*"
             }, REQ_FILE)
         }
+        button("Ambil dari Alight Motion (root)…") { pickFromAm() }
         summary = text("Belum ada file.")
 
         heading("Draft tujuan")
@@ -146,16 +151,50 @@ class AmImportActivity : BaseActivity() {
             val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
                 ?: throw DraftException("File tidak bisa dibuka.")
             AlightMotion.load(bytes)
-        }) { s ->
-            scene = s
-            val animated = s.layers.filter { l -> l.tracks.values.any { it.animated } }
-            val fx = s.layers.sumOf { it.effects.size }
-            summary.text = getString(
-                R.string.am_summary, s.title, s.width.toInt(), s.height.toInt(), s.totalMs / 1000.0,
-                s.layers.size, animated.size, fx, s.bookmarksMs.size,
+        }) { s -> show(s) }
+    }
+
+    /**
+     * Lists project files inside Alight Motion's own storage (read-only, via
+     * root) so a project imported into AM from a share link can be used
+     * without copying it by hand.
+     */
+    private fun pickFromAm() {
+        val rc = AmRootCommands()
+        background({
+            val r = RootShell.run(rc.listProjects(), timeoutSec = 120)
+            if (r.code != 0 && r.out.isEmpty()) throw DraftException(
+                "Tidak bisa membaca ${rc.filesDir}. Pastikan izin root diberikan dan Alight Motion terpasang." +
+                    if (r.err.isNotEmpty()) "\n\n${r.err.take(200)}" else ""
             )
-            layerSpinner.setItems(animated)
+            rc.parseListing(r.text)
+        }) { list ->
+            if (list.isEmpty()) return@background info(
+                "Tidak ada proyek",
+                "Tidak ada file proyek di ${rc.filesDir}. Buka link share di Alight Motion dan tekan Import dulu.",
+            )
+            val fmt = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
+            val labels = list.map { "${it.relative}\n${fmt.format(Date(it.mtime * 1000))} • ${it.size / 1024} KB" }
+            AlertDialog.Builder(this).setTitle("Proyek Alight Motion (terbaru di atas)")
+                .setItems(labels.toTypedArray()) { _, i ->
+                    val item = list[i]
+                    background({
+                        AlightMotion.load(RootShell.check(rc.read(item.path), what = "Membaca ${item.relative}").out)
+                    }) { s -> show(s) }
+                }
+                .setNegativeButton("Batal", null).show()
         }
+    }
+
+    private fun show(s: AlightMotion.Scene) {
+        scene = s
+        val animated = s.layers.filter { l -> l.tracks.values.any { it.animated } }
+        val fx = s.layers.sumOf { it.effects.size }
+        summary.text = getString(
+            R.string.am_summary, s.title, s.width.toInt(), s.height.toInt(), s.totalMs / 1000.0,
+            s.layers.size, animated.size, fx, s.bookmarksMs.size,
+        )
+        layerSpinner.setItems(animated)
     }
 
     companion object {

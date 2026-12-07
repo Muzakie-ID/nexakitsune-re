@@ -57,10 +57,21 @@ object AlightMotion {
 
     val TRANSFORM_TRACKS = listOf("location", "scale", "rotation", "opacity")
 
-    /** Reads a project from file bytes (XML or zip). */
+    /** Reads a project from file bytes (XML, gzip-compressed XML or zip). */
     fun load(bytes: ByteArray): Scene {
         val xml = if (bytes.size > 2 && bytes[0] == 'P'.code.toByte() && bytes[1] == 'K'.code.toByte()) {
             xmlFromZip(bytes)
+        } else if (bytes.size > 2 && bytes[0] == 0x1f.toByte() && bytes[1] == 0x8b.toByte()) {
+            java.util.zip.GZIPInputStream(ByteArrayInputStream(bytes)).use { gz ->
+                val out = java.io.ByteArrayOutputStream()
+                val buf = ByteArray(64 * 1024)
+                while (true) {
+                    val n = gz.read(buf); if (n < 0) break
+                    out.write(buf, 0, n)
+                    if (out.size() > MAX_XML_BYTES) throw DraftException("File XML terlalu besar.")
+                }
+                out.toByteArray().toString(Charsets.UTF_8)
+            }
         } else {
             if (bytes.size > MAX_XML_BYTES) throw DraftException("File XML terlalu besar.")
             bytes.toString(Charsets.UTF_8)

@@ -28,7 +28,7 @@ Pemetaan ke fitur aplikasi asli:
 | TimeLine: MiniTimeline, editor efek, kurva | **Timeline & editor efek.** Gambar timeline (segmen per track, Titik Kuning, tanda keyframe; ketuk untuk memilih). Edit nilai dasar `adjust_params` efek atau transform klip (posisi, skala, rotasi, opasitas), tambah/ubah/hapus keyframe, dan kurva bezier per langkah lewat editor kurva yang bisa diseret atau 5 kurva siap pakai. Kurva ditulis ke `keyframe_graph_list` seperti CapCut. |
 | TimeLine: preset beat | **Preset beat.** Pola denyut / bergantian / naik bertahap pada Titik Kuning di dalam segmen; setiap N beat, mulai dari beat ke-n, persen tahan, persen geser, kurva. Ada preset bawaan (geser horizontal/vertikal, denyut intensitas, zoom ketukan) dan preset sendiri bisa disimpan. |
 | MediaHelper | **Ganti media.** Ganti path video/foto, crop di-reset, ukuran diperbarui, segmen dipendekkan bila video baru lebih pendek. |
-| Xml (Alight Motion) | **Import Alight Motion, offline.** Pilih file `.xml` atau paket `.zip` dari HP (tidak ada unduhan). Bookmark → Titik Kuning di lagu; keyframe posisi/skala/rotasi/opasitas layer → keyframe klip (dengan easing); efek AM → efek CapCut yang disalin dari "draft pustaka" lewat tabel nama yang bisa diedit. |
+| Xml (Alight Motion) | **Import Alight Motion, offline.** Pilih file `.xml`/`.zip` dari HP, atau **ambil langsung dari Alight Motion (root)**: setelah link share di-import di aplikasi AM, Nexa Safe menampilkan file proyek di `/data/data/com.alightcreative.motion/files` (hanya dibaca, tidak ada unduhan). Bookmark → Titik Kuning di lagu; keyframe posisi/skala/rotasi/opasitas layer → keyframe klip (dengan easing); efek AM → efek CapCut yang disalin dari "draft pustaka" lewat tabel nama yang bisa diedit. |
 | DraftCleaner | **Periksa draft rusak.** Hanya atas permintaan, tampil daftar dulu, dipindahkan ke trash, tidak dihapus. |
 | — | **Pulihkan backup** dan **log perintah root**. |
 
@@ -41,8 +41,10 @@ Yang sengaja tidak dibuat:
   F4 (300 komponen terbuka). Dengan mode root, Nexa Safe langsung bekerja
   di folder CapCut asli, jadi sandbox tidak diperlukan.
 - **Unduh proyek Alight Motion dari link.** Aplikasi asli memanggil cloud
-  function dan storage milik Alight Motion. Itu butuh izin internet; di sini
-  file AM dibuka dari penyimpanan HP.
+  function `requestProjectDownload` dan storage milik Alight Motion. Itu butuh
+  izin internet, dan saat dicoba (Desember 2026) server membalas
+  `500 INTERNAL` untuk link yang sah, jadi jalur itu sudah tidak bekerja.
+  Gantinya: import link di aplikasi AM, lalu ambil proyeknya lewat root.
 - **ID efek CapCut yang ditanam di program dan template "gelombang".**
   Efek diambil dari draft pustaka Anda sendiri, sehingga setiap efek yang
   ditulis memang pernah dibuat CapCut di HP itu.
@@ -83,6 +85,10 @@ olah, lalu salin kembali. Tutup CapCut sebelum menyalin kembali.
   buatan sendiri, belum dengan file AM sungguhan. Satuan posisi AM (piksel)
   diubah ke satuan CapCut (setengah kanvas dari tengah, y ke atas).
   Kirim satu contoh file AM bila hasilnya meleset.
+- "Ambil dari Alight Motion (root)" mencari file di bawah folder `files` AM
+  yang berakhiran `.xml`/`.zip`/`.amp` atau berisi `<scene` (maks. 20 MB),
+  karena letak pasti proyek AM belum dicek di perangkat. Folder AM hanya
+  dibaca (`find`, `stat`, `cat`); `AmRootCommandsTest` mengujinya dengan `sh`.
 - Tabel efek AM → CapCut bawaan hanya tebakan nama; sesuaikan dengan nama
   efek di draft pustaka Anda.
 - Skema draft CapCut tidak terdokumentasi resmi. Logika diuji pada draft
@@ -101,6 +107,7 @@ core/   logika draft murni Kotlin/JVM (Gson), dites dengan JUnit
         EffectBundle, MediaReplace, DraftScan, KeyframeEditor,
         Bezier, BeatPreset, AlightMotion, AmImport
 core/   RootCommands: semua perintah shell mode root + parser outputnya
+        AmRootCommands: baca-saja proyek Alight Motion lewat root
 app/    UI Android (Activity platform, tanpa AppCompat)
         DraftStore -> RootSource (su) atau SafSource (folder),
         BackupStore, RootShell, TimelineView, CurveView,
