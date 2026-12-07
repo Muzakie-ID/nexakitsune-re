@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Nexa Safe declares NO permissions: no INTERNET, no storage, no root.
+  Files are reached only through folders and files the user picks with the
+  system picker (Storage Access Framework).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".BeatSyncActivity" android:exported="false" />
+        <activity android:name=".EffectBundleActivity" android:exported="false" />
+        <activity android:name=".MediaActivity" android:exported="false" />
+        <activity android:name=".CleanerActivity" android:exported="false" />
+    </application>
+</manifest>

@@ -160,3 +160,11 @@ every function, but the C++ in the AM injector and AutoJJ is large
 inlined `nlohmann::json` code, so for those parts we document the
 data flow (keys read and written) and mark it as such, not the exact
 arithmetic.
+
+## Safe version
+
+[`safe-app/`](safe-app/README.md) is a clean-room Android rewrite of the
+NexaKitsune tools without F1 to F5: no permissions at all (no INTERNET),
+no licence, no BlackBox, a root mode with fixed quoted commands (no
+`rm -rf`, no `chmod`), a backup before every write, and nothing deleted
+outright.
