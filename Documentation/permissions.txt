@@ -1,0 +1,80 @@
+Manifest and permissions
+========================
+
+  res/AndroidManifest.xml (decoded by jadx)
+
+  package             com.nexa_kitsune
+  versionName/Code    1.0 / 1
+  minSdk / target     23 / 30      compileSdk 34
+  application         com.nexa_kitsune.MyApp
+  icon                @drawable/kernelsu
+  allowBackup         true
+  usesCleartextTraffic true
+  extractNativeLibs   true
+
+  components          162 activity, 103 service, 54 provider,
+                      2 receiver
+  exported="true"     304, of which 300 are BlackBox proxy slots
+                      (blackbox.txt section 5)
+
+
+Why the permission list looks hostile
+-------------------------------------
+
+  306 <uses-permission> entries:
+
+      189  android.permission.*
+       52  com.google.android.gms.permission.*  (not real permissions,
+           BlackBox declares them so GMS checks inside guests pass)
+       65  other vendor permissions, of which 36 are launcher and
+           badge permissions for HTC, Huawei, Oppo, Sony, Samsung,
+           Apex, Nova, Lenovo, ...
+
+  This is the BlackBox manifest template. A virtual engine cannot
+  grant a guest any permission the host does not hold, so it
+  declares every permission any guest might want. Declaring a
+  permission does nothing by itself:
+
+  - normal permissions (INTERNET, WAKE_LOCK, ...) are granted at
+    install,
+  - dangerous permissions (SMS, contacts, call log, location, camera,
+    microphone) are granted only after the user accepts a runtime
+    dialog,
+  - signature / privileged permissions (INSTALL_PACKAGES,
+    READ_LOGS, DUMP, SET_TIME, DELETE_PACKAGES, BATTERY_STATS, ...)
+    are never granted to a sideloaded app. They are dead entries.
+
+  targetSdk 30 is the minimum that allows the app to ask for
+  MANAGE_EXTERNAL_STORAGE ("All files access").
+
+
+What the app itself asks for at runtime
+---------------------------------------
+
+  From java/com/nexa_kitsune (HomeActivity, BoxActivity):
+
+      POST_NOTIFICATIONS
+      READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE
+      READ_MEDIA_IMAGES, READ_MEDIA_VIDEO, READ_MEDIA_AUDIO
+      "All files access" (Settings intent
+          MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
+
+  Guest apps can trigger further runtime prompts, shown on behalf of
+  com.nexa_kitsune. A grant then applies to the host and to every
+  guest, since they share one UID. Granting SMS or contacts to
+  "NexaKitsune" when CapCut asks gives it to the whole sandbox.
+
+
+Permissions used by the analysed code paths
+-------------------------------------------
+
+      INTERNET                     licence, telemetry, Alight Motion
+      ACCESS_NETWORK_STATE         WelcomeActivity connectivity check
+      storage / all files          drafts, media, sandbox storage
+      POST_NOTIFICATIONS           upload notification, daemon
+      FOREGROUND_SERVICE           DaemonService
+      root (su)                    optional root mode, outside the
+                                   permission system
+
+  No app code path uses SMS, contacts, call log, phone state,
+  accounts, camera or microphone (verdict.txt, "Non-findings").

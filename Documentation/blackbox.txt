@@ -1,0 +1,137 @@
+Embedded BlackBox engine
+========================
+
+  java/top/niunaijun/blackbox/     309 classes, the engine
+  java/black/                      1188 classes, reflection stubs
+                                   for framework internals (BR*)
+  res/lib/*/libblackbox.so         native hooks (native.txt)
+
+BlackBox is an open-source virtual app engine (successor of
+VirtualApp). It runs other APKs inside the host's own UID by stubbing
+every Android component and hooking the framework's binder
+interfaces. This build is a fork with extra crash handling, a log
+uploader and a TikTok OAuth bridge. The upstream identity is visible
+in package names, the "niunaijun" namespace and the native exports.
+
+
+1. Process model
+----------------
+
+      com.nexa_kitsune  (host UI, MyApp)
+      com.nexa_kitsune:black   (@string/black_box_service_name)
+          SystemCallProvider, DaemonService: the "virtual system
+          server". Fake PackageManager, ActivityManager, Account,
+          Location, Job, Notification services live here.
+      com.nexa_kitsune:p0 .. :p49
+          50 stub slots. Each has ProxyActivity, TransparentProxy-
+          Activity, ProxyPendingActivity, ProxyService,
+          ProxyJobService and ProxyContentProvider. A guest process
+          (CapCut) is started in a free slot.
+
+  Every guest runs with the host UID. Android sees one app. This is
+  why the guest's logcat lines are visible to the host and end up in
+  the crash upload (telemetry.txt).
+
+  MyApp.onCreate (java/com/nexa_kitsune/MyApp.java) calls
+  BlackBoxCore.doCreate() only in non-main processes. HomeActivity
+  calls it for the main process on first open.
+
+
+2. Framework hooks
+------------------
+
+  java/top/niunaijun/blackbox/fake/service/  89 files
+  491 @ProxyMethod classes in total. Each replaces one binder method
+  of one system service (IActivityManager, IPackageManager,
+  IContentProvider, ILocationManager, IAccountManager,
+  IClipboard, ...) with a version that answers from the virtual
+  system server or rewrites package names and UIDs before calling
+  the real service.
+
+  Notable behaviour in this fork:
+
+  - Permission grant. ActivityManagerCommonProxy.shouldGrant()
+    returns true for every permission request made by a guest
+    (java/top/niunaijun/blackbox/fake/service/
+    ActivityManagerCommonProxy.java). The real grant still depends
+    on the host having the permission at OS level. The guest only
+    gets what the user granted to com.nexa_kitsune.
+
+  - Storage. isStorageOrMediaPermission() groups the media
+    permissions so guests see storage as granted once the host has
+    MANAGE_EXTERNAL_STORAGE.
+
+  - TikTok OAuth bridge (ActivityManagerCommonProxy.java:51,
+    340-440). When a guest starts an intent to a tiktok.com URL whose
+    path contains "authorize", the host opens it in its own WebView
+    dialog (JavaScript and DOM storage on, the "; wv" marker removed
+    from the user agent so TikTok accepts the login, third-party
+    cookies on). When the WebView reaches
+    https://www.capcut.net/imlv/thirdparty-auth-redirect, the URL is
+    sent to the guest as ACTION_VIEW and the dialog closes. The
+    host does not read cookies, register a JavaScript interface or
+    log the URL. The login is still typed into a WebView owned by
+    com.nexa_kitsune, so the host could read it in a future version.
+
+  - Location. "Blocking location request from Google Play Services
+    to prevent crash" (BLocationManagerService and the GMS proxy):
+    some GMS location calls from guests are answered with nothing.
+
+
+3. Native layer
+---------------
+
+  NativeCore.init(sdk) in BlackBoxCore (line 175) and BActivityThread
+  (line 1020). IOCore builds path rules (addIORule) that the native
+  open/stat hooks apply:
+
+      /proc/self/cmdline           -> the guest's own cmdline file
+      /data/data/<guest>/...       -> <host>/blackbox/data/user/0/...
+      su paths                     -> *-fake   (only if hideRoot)
+
+  hideRoot (IOCore.java:34) maps ten common su paths to
+  non-existent names. isHideRoot() is false in this build, so it is
+  off. hideXposed is registered natively but never called.
+
+
+4. ProxyVpnService
+------------------
+
+  java/top/niunaijun/blackbox/proxy/ProxyVpnService.java
+
+      builder.addAddress("10.0.0.2", 32)
+      builder.addRoute("0.0.0.0", 0)
+      builder.addDnsServer("8.8.8.8"), ("8.8.4.4")
+      builder.addAllowedApplication(getPackageName())
+      establish()
+
+  Only the host package (and therefore its guests) would be routed,
+  and the network thread only sleeps and checks the fd. It never
+  reads or writes packets. Started from BlackBoxCore.initVpnService()
+  only when ClientConfiguration.isUseVpnNetwork() is true. It is
+  false by default and o2/o1.java does not override it, so the VPN is
+  never started.
+
+
+5. Exported components
+----------------------
+
+  The manifest exports 300 proxy components with no permission:
+  50 x ProxyActivity, TransparentProxyActivity, ProxyPendingActivity,
+  ProxyService, ProxyContentProvider (authorities
+  com.nexa_kitsune.proxy_content_provider_<n>), and 50
+  ProxyJobService guarded by BIND_JOB_SERVICE. They must be exported
+  so the real system can start them on behalf of guests. Any other
+  app on the phone can also start or query them. We list this as an
+  attack surface inherited from BlackBox. We did not test whether a
+  third-party app can reach guest data through them.
+
+
+6. Crash handling added by the fork
+-----------------------------------
+
+  SimpleCrashFix, CrashMonitor, DexCrashPrevention,
+  NativeCrashPrevention, "AttributionSource crash prevention" and
+  related classes catch and swallow exceptions inside guests so
+  CapCut keeps running in the sandbox. SimpleCrashFix is also the
+  trigger of the log upload (telemetry.txt).

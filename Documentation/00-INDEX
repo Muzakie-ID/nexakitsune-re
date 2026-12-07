@@ -1,0 +1,33 @@
+00-INDEX
+	- this file.
+verdict.txt
+	- findings ranked by impact, what is and is not malicious,
+	  recommendations for users.
+app.txt
+	- the application logic feature by feature: AutoJJ beat sync,
+	  NexSync template transplant, TimeLine copy/paste and effect
+	  editor, Alight Motion to CapCut injector, Box, MediaHelper.
+network.txt
+	- every outbound endpoint with request format, response format
+	  and the exact code location.
+licensing.txt
+	- licence activation protocol against Firebase RTDB, the native
+	  verdict state machine, feature gating and the APK integrity
+	  check.
+telemetry.txt
+	- BlackBox LogSender: trigger, payload, transport.
+native.txt
+	- libmyapplication.so: JNI table, obfuscated constants, every
+	  system()/popen() call and the shell commands it builds.
+	  libblackbox.so: hook framework summary.
+blackbox.txt
+	- the embedded BlackBox engine: process model, hooks, VPN service,
+	  hide-root, hide-Xposed, TikTok OAuth WebView.
+permissions.txt
+	- manifest summary and why the permission list looks hostile.
+sample.txt
+	- file hashes, signing certificate, build metadata.
+ioc.txt
+	- indicators of compromise in one place.
+reproduce.txt
+	- tools, versions and commands used to build this repository.

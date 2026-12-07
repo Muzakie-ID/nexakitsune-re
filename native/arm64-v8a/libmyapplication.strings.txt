@@ -1,0 +1,1541 @@
+00101b49 __cxa_finalize
+00101b58 __cxa_atexit
+00101b65 __register_atfork
+00101b77 Java_com_nexa_1kitsune_CapcutActivity_getDaftarEfek
+00101bab __stack_chk_fail
+00101bbc Java_com_nexa_1kitsune_CapcutActivity_dapatkanIdRahasia
+00101bf4 Java_com_nexa_1kitsune_CapcutActivity_samarkanJudul
+00101c28 memcmp
+00101c2f Java_com_nexa_1kitsune_CapcutActivity_initCacheAndLoadAll
+00101c69 strlen
+00101c70 memmove
+00101c78 memcpy
+00101c7f memchr
+00101c86 Java_com_nexa_1kitsune_CapcutActivity_getCachedJson
+00101cba Java_com_nexa_1kitsune_CapcutActivity_nativeInjectData
+00101cf1 system
+00101cf8 Java_com_nexa_1kitsune_NexSyncActivity_initRootWarmup
+00101d2e Java_com_nexa_1kitsune_NexSyncActivity_nativeReadRootFile
+00101d68 Java_com_nexa_1kitsune_NexSyncActivity_scanSources
+00101d9b Java_com_nexa_1kitsune_NexSyncActivity_scanTargets
+00101dce Java_com_nexa_1kitsune_NexSyncActivity_nativeExecuteSync
+00101e07 Java_com_nexa_1kitsune_NexSyncActivity_nativeJalankanTransplantasi
+00101e4a localeconv
+00101e55 memset
+00101e5c Java_com_nexa_1kitsune_AutoJJActivity_nativeJalankanSinkronisasi
+00101e9d __strlen_chk
+00101eaa Java_com_nexa_1kitsune_AutoJJActivity_scanTargets
+00101edc Java_com_nexa_1kitsune_AutoJJActivity_nativeReadRootFile
+00101f15 Java_com_nexa_1kitsune_AutoJJActivity_nativeExecuteSync
+00101f4d Java_com_nexa_1kitsune_DraftCleaner_bersihkanDraftNative
+00101f86 Java_com_nexa_1kitsune_DaftarProyekActivity_initRootWarmup
+00101fc1 Java_com_nexa_1kitsune_DaftarProyekActivity_scanTargets
+00101ff9 Java_com_nexa_1kitsune_TimeLineActivity_initTimelineNative
+00102034 Java_com_nexa_1kitsune_TimeLineActivity_getBeatsNative
+0010206b strtod
+00102072 _ZTVNSt6__ndk117bad_function_callE
+00102095 _ZTINSt6__ndk117bad_function_callE
+001020b8 __vsnprintf_chk
+001020c8 ldexp
+001020ce _ZTSNSt6__ndk117bad_function_callE
+001020f1 Java_com_nexa_1kitsune_CurveNative_sampleNative
+00102121 Java_com_nexa_1kitsune_CurveNative_evaluateNative
+00102153 Java_com_nexa_1kitsune_CurveNative_pathLengthNative
+00102187 Java_com_nexa_1kitsune_MediaHelper_nativeGetMediaPaths
+001021be Java_com_nexa_1kitsune_MediaHelper_nativeReplaceMedia
+001021f4 Java_com_nexa_1kitsune_MediaHelper_nativeReadRootFile
+0010222a Java_com_nexa_1kitsune_MediaHelper_nativeExecuteRoot
+0010225f Java_com_nexa_1kitsune_MediaHelper_nativeReplaceMediaBatch
+0010229a Java_com_nexa_1kitsune_RootEngine_nativeCekAksesRoot
+001022cf Java_com_nexa_1kitsune_RootEngine_nativeCopyFileDenganRoot
+0010230a Java_com_nexa_1kitsune_EditorEfekPopup_nativeInitEditor
+00102342 Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetParameterIds
+0010237f Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetParameterNames
+001023be Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetParameterValues
+001023fe Java_com_nexa_1kitsune_EditorEfekPopup_nativeUpdateParameter
+0010243b Java_com_nexa_1kitsune_EditorEfekPopup_nativeSaveChanges
+00102474 Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetInterpolatedValues
+001024b7 Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetKeyframeOffsets
+001024f7 Java_com_nexa_1kitsune_EditorEfekPopup_nativeDeleteKeyframe
+00102533 Java_com_nexa_1kitsune_EditorEfekPopup_nativeAddKeyframe
+0010256c Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetEffectHash
+001025a7 Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetCurrentCurve
+001025e4 Java_com_nexa_1kitsune_EditorEfekPopup_nativeUpdateKeyframeCurve
+00102625 Java_com_nexa_1kitsune_TimeLineActivity_getRenderDataNative
+00102661 Java_com_nexa_1kitsune_TimeLineActivity_initTimelineAsyncNative
+001026a1 pthread_create
+001026b0 Java_com_nexa_1kitsune_SettingPresetDialog_nativeGetPresetConfig
+001026f1 Java_com_nexa_1kitsune_SettingPresetDialog_nativeUpdatePresetConfig
+00102735 Java_com_nexa_1kitsune_EditorEfekPopup_nativeApplyPreset
+0010276e pthread_setspecific
+00102782 stat
+00102787 Java_com_nexa_1kitsune_SettingsActivity_setAndValidateAccessModeNative
+001027ce mkdir
+001027d4 Java_com_nexa_1kitsune_SettingsActivity_getCapCutFilesDirNative
+00102814 popen
+0010281a fgets
+00102820 pclose
+00102827 chmod
+0010282d remove
+00102834 _ZTVNSt6__ndk111__end_stateIcEE
+00102854 _ZTVNSt6__ndk113__empty_stateIcEE
+00102876 _ZTVNSt6__ndk120__shared_ptr_pointerIPNS_13__empty_stateIcEENS_10shared_ptrIS2_E27__shared_ptr_default_deleteIS2_S2_EENS_9allocatorIS2_EEEE
+00102902 _ZTVNSt6__ndk111__alternateIcEE
+00102922 _ZTVNSt6__ndk121__empty_non_own_stateIcEE
+0010294c _ZTVNSt6__ndk116__owns_one_stateIcEE
+00102971 _ZTVNSt6__ndk120__l_anchor_multilineIcEE
+0010299a _ZTVNSt6__ndk120__r_anchor_multilineIcEE
+001029c3 _ZTVNSt6__ndk115__word_boundaryIcNS_12regex_traitsIcEEEE
+001029fc _ZTVNSt6__ndk123__match_any_but_newlineIcEE
+00102a28 _ZTVNSt6__ndk128__begin_marked_subexpressionIcEE
+00102a59 _ZTVNSt6__ndk126__end_marked_subexpressionIcEE
+00102a88 _ZTVNSt6__ndk111__lookaheadIcNS_12regex_traitsIcEEEE
+00102abd _ZTVNSt6__ndk112__match_charIcEE
+00102ade _ZTVNSt6__ndk118__match_char_icaseIcNS_12regex_traitsIcEEEE
+00102b1a _ZTVNSt6__ndk120__match_char_collateIcNS_12regex_traitsIcEEEE
+00102b58 _ZTVNSt6__ndk110__back_refIcEE
+00102b77 _ZTVNSt6__ndk116__back_ref_icaseIcNS_12regex_traitsIcEEEE
+00102bb1 _ZTVNSt6__ndk118__back_ref_collateIcNS_12regex_traitsIcEEEE
+00102bed _ZTVNSt6__ndk120__bracket_expressionIcNS_12regex_traitsIcEEEE
+00102c2b _ZTVNSt6__ndk16__loopIcEE
+00102c45 _ZTVNSt6__ndk117__repeat_one_loopIcEE
+00102c6b _ZTVNSt6__ndk117__owns_two_statesIcEE
+00102c91 _ZTVNSt6__ndk111__match_anyIcEE
+00102cb1 exp2f
+00102cb7 sinf
+00102cbc Java_com_nexa_1kitsune_WelcomeActivity_alfamartDiGangPerempatan
+00102cfc Java_com_nexa_1kitsune_WelcomeActivity_makanSeblakMangKosong5k
+00102d3b fopen
+00102d41 strstr
+00102d48 __strchr_chk
+00102d55 fclose
+00102d5c fread
+00102d62 Java_com_nexa_1kitsune_HomeActivity_bayarParkirDuaRibu
+00102d99 Java_com_nexa_1kitsune_HomeActivity_cariAlamatTukangBakso
+00102dd3 __android_log_print
+00102de7 sincos
+00102dee vsnprintf
+00102df8 time
+00102dfd localtime_r
+00102e09 fprintf
+00102e11 fmod
+00102e16 Java_com_nexa_1kitsune_amTcc_NativeInjectorEngine_setWaveTemplateDir
+00102e5b atan2f
+00102e62 wmemchr
+00102e6a remainder
+00102e7c atan2
+00102e82 hypot
+00102e88 fgetc
+00102e8e fseek
+00102e94 Java_com_nexa_1kitsune_amTcc_NativeInjectorEngine_setKonfigurasiJson
+00102ed9 Java_com_nexa_1kitsune_amTcc_NativeInjectorEngine_bacaDaftarFotoXml
+00102f1d Java_com_nexa_1kitsune_amTcc_NativeInjectorEngine_prosesSuntikMagic
+00102f61 Java_com_nexa_1kitsune_amTcc_NativeInjectorEngine_prosesSuntikMagicDenganFoto
+00102faf Java_com_nexa_1kitsune_amTcc_NativeInjectorEngine_suntikSoundManual
+00102ff3 strftime
+00103000 Java_com_nexa_1kitsune_TimeLineActivity_nativeCopyEffectData
+0010303d Java_com_nexa_1kitsune_TimeLineActivity_nativePasteEffectData
+0010307b pthread_mutex_lock
+0010308e pthread_mutex_unlock
+001030a3 wcslen
+001030aa __errno
+001030b2 strtol
+001030b9 strtoul
+001030c1 strtoll
+001030c9 strtof
+001030d0 snprintf
+001030d9 strerror_r
+001030e4 abort
+001030ea pthread_mutex_destroy
+00103100 pthread_cond_broadcast
+00103117 pthread_cond_wait
+00103129 pthread_getspecific
+0010313d pthread_detach
+0010314c nanosleep
+00103156 pthread_key_create
+00103169 open
+0010316e close
+00103174 read
+00103179 realloc
+00103181 free
+00103186 malloc
+0010318d fwrite
+00103194 fseeko
+0010319b ftello
+001031a2 fflush
+001031a9 newlocale
+001031b3 uselocale
+001031bd vsscanf
+001031c5 strftime_l
+001031d0 mbsrtowcs
+001031da sscanf
+001031e1 vasprintf
+001031eb freelocale
+001031f6 iswlower_l
+00103201 wcsnrtombs
+0010320c wcrtomb
+00103214 mbsnrtowcs
+0010321f mbrtowc
+00103227 mbtowc
+0010322e __ctype_get_mb_cur_max
+00103245 mbrlen
+0010324c strcmp
+00103253 strtoll_l
+0010325d strtoull_l
+00103268 strtold_l
+00103272 syscall
+0010327a __sF
+0010327f vfprintf
+00103288 fputc
+0010328e android_set_abort_message
+001032a8 openlog
+001032b0 syslog
+001032b7 closelog
+001032c0 posix_memalign
+001032cf __cxa_thread_atexit_impl
+001032e8 pthread_once
+001032f5 pthread_key_delete
+00103308 getauxval
+00103312 __system_property_get
+00103328 strncmp
+00103330 pthread_rwlock_wrlock
+00103346 pthread_rwlock_unlock
+0010335c dl_iterate_phdr
+0010336c pthread_rwlock_rdlock
+00103382 libm.so
+0010338a LIBC
+0010338f libdl.so
+00103398 libc.so
+001033a0 libandroid.so
+001033ae liblog.so
+001033b8 libmyapplication.so
+001322a0 .AutoJJActivity
+00132380 /proc/self/maps
+00132390 .DaftarProyekAct1
+0013240f ?.amTcc.AmActivit
+00132a89 start
+00132a8f Kaca Pembesar
+00132a9d invalid string: control character U+0011 (DC1) must be escaped to \u0011
+00132ae6 while parsing 
+00132af5 rotation
+00132afe titik_tengah
+00132b0b panjang
+00132b13 /data/data/com.nexa_kitsune/cache
+00132b35 effects_adjust_glow
+00132b49 Filter
+00132b50 name="
+00132b57 NexaXmlMerger
+00132b65 jitter blur
+00132b71 7414192016289991942
+00132b85    !! DAFTAR TEMPLATE KOSONG: cek index.json (koma di akhir entri terakhir?) dan file kotak_1.json
+00132be8 TIPE   : MEDIA (kotak = kanvas %dx%d, loc=(%.1f, %.1f), rot=%.2f)
+00132c2a false
+00132c30 local_material_from
+00132c44 report_name
+00132c50 suntikSoundManual error: %s
+00132c6c exportWidth
+00132c78 Kanvas AM: %dx%d pusat=(%.1f, %.1f) skalaAmK=%.4f skalaAmKY=%.4f
+00132cb9 sdk_extra
+00132cc3 unspecified system_category error
+00132cec 0123456789
+00132cf7 locale not supported
+00132d0c The expression contained an invalid character class name.
+00132d46 period
+00132d4d slash
+00132d53 alnum
+00132d59 digit
+00132d5f VTT for 
+00132d68 operator+=
+00132d73 wchar_t
+00132d7b unsigned short
+00132d8a unsigned long long
+00132d9d  decltype(auto)
+00132db6 cannot use operator[] with a string argument with 
+00132de9 Posisi X
+00132df2 auto_lirik
+00132dfd mode_beat
+00132e07 /newdrafts/
+00132e13 416a2f55681bf6951f25fd3c7336025b
+00132e34 KUAH_BASI|Sesi berakhir.
+00132e4d PERINGATAN: registry efek %s kosong (initCapCutEffectPaths sudah dipanggil?)
+00132e9a RITME_LAYAR
+00132ea6 DBG pilih sumbu: t=%lldms sX=%.4f sY=%.4f dipilih=%.4f
+00132edd RIPPLE
+00132ee4 %Y%m%d%H%M%S
+00132ef1 elastic
+00132ef9 white
+00132f02 September
+00132f0e alert
+00132f14 apostrophe
+00132f21 newline
+00132f29 number-sign
+00132f35 %s failed to release mutex
+00132f50 %s:%d: %s
+00132f5f __float128
+00132f6a decltype(auto)
+00132f79  imaginary
+00132f84 libunwind: %s - %s\n
+00132f98 DW_EH_PE_funcrel pointer encoding not supported
+00132fd0 track_efek_auto
+00132fe0 Ritme Layer
+00132fec Pantulan Segala Arah
+00133001 invalid string: control character U+0004 (EOT) must be escaped to \u0004
+0013304a "subtype": 
+00133058 values
+0013305f KFTypePositionX
+0013306f 0.81,0.00,1.00,1.00
+00133083 kondisi
+0013308b \b00+\.
+00133093 (LEWAT)
+0013309b === MEMULAI SUNTIK GELOMBANG LIFT (GLOBAL / SHARED SANDWICH 40MS) ===
+001330e1 durMs
+001330e7 item_effect_type
+001330fd effects_adjust_range
+00133114 form-feed
+0013311e hyphen
+00133125 seven
+0013312b space
+00133131 punct
+0013313c typename 
+00133146 getSavedFloatRegister
+00133160 /attachment/patch/mini_draft.json
+00133182 tracks
+00133189 type must be number, but is 
+001331a6 invalid string: control character U+0016 (SYN) must be escaped to \u0016
+001331ef 0123456789ABCDEF
+00133200  && chmod 777 
+00133219 0.73,0.00,1.00,1.00
+0013322d semua
+00133238 Vertikal
+00133241 KUAH_BASI|Autentikasi gagal.
+0013325e parseAndMergeAmXml PASS2: %zu raw shape -> %zu segmen trek CapCut
+001332a0 |TXT_MAIN_SLOT
+001332b6 /vec_assets
+001332c2 NextPantulanXY
+001332d1 TIDAK valid (pakai proporsi template)
+001332f7 TEMPLATE TERPASANG
+0013330a source
+00133311 wave_points
+0013331d intensitas_gelombang
+00133332 7395471669403356421
+00133346 /artis_effect/0e68989382af0ece7e1e864cc2107c67
+00133375 "; do 
+0013337c size_layout
+00133388 27296
+0013338e segment
+0013339d left-curly-bracket
+001333b2 percent-sign
+001333bf right-parenthesis
+001333d8 operator=
+001333e2 operator,
+001333ec operator>=
+001333f7 __int128
+00133400 libunwind: malformed DW_CFA_def_cfa DWARF unwind, reg too big\n
+00133447 canvas_config
+00133455 ERROR: Akses tidak sah!
+0013346d material_id
+00133479 common_keyframes
+0013348a 0e68989382af0ece7e1e864cc2107c67
+001334ab Nexa Project Effect
+001334bf cannot use value() with 
+001334d8 invalid string: control character U+000A (LF) must be escaped to \u000A or \n
+00133526 invalid string: control character U+000E (SO) must be escaped to \u000E
+0013356e ; expected 
+0013357a \ufffd
+00133581 base_values
+0013358d Ukuran
+00133594 5f89a973e9cea025690bdb37a293a959
+001335b5 WARUNG_TUTUP|Parsing error.
+001335d1    pola %s: COCOK rumus#%d (dari %zu rumus)
+001335fd track_render_index
+00133610 suntik template %s: %d segmen, shape=%lldus, magnetRef=%.6f, titikAM=%s [%.4f, %.4f, %.4f]
+0013366b PERINGATAN: user_beats tidak berurutan, pakai fallback
+001336a2 PEREGANGAN_PIXEL
+001336b8 is_default_name
+001336c8 reverse_path
+001336d5 category_name
+001336e3 is_aigc_filter
+001336f2 third_resource_id
+00133704 {"error_path":"","error_text":"","id":"N9GSY79A-D201-E5P2-FGLJ-7G3Y9Z6Q39EN","meta_type":"none","res_path":"","res_text":"","type":"placeholder_info"}
+0013379b isVideo
+001337a3 for d in "
+001337b1 material
+001337ba __thread_specific_ptr construction failed
+001337e4 An invalid regex grammar has been requested.
+00133813 std::exception
+00133822 std::bad_cast
+00133830 operator.*
+0013383b sizeof 
+00133843  [enable_if:
+00133850 libunwind: malformed DW_CFA_val_offset DWARF unwind, reg (%lu) out of range\n\n
+001338b6 CIE version is not 1 or 3
+001338d0 duration
+001338d9 type_error
+001338e4 invalid string: control character U+0008 (BS) must be escaped to \u0008 or \b
+00133932 , column 
+0013393c '[', '{', or a literal
+00133953 point
+00133959 keyframes
+00133963 iterator out of range
+00133979 thread constructor failed
+00133993 Warna
+00133999 template %s: rumus=%zu flipX=%s flipY=%s kotak=%zu
+001339cc Ritme Layar
+001339d8 /artis_effect/73a6672123e58454fbdcbe84f6f11ffb
+00133a07 sub_category_id
+00133a17 {"ai_music_enter_from":"","ai_music_generate_scene":0,"ai_music_type":0,"aigc_audio_generate_info":null,"aigc_audio_type":"none","aigc_history_id":"","aigc_item_id":"","app_id":0,"category_id":"","category_name":"","check_flag":1,"cloned_model_type":"","copyright_limit_type":"none","duration":27541000,"effect_id":"","formula_id":"","id":"XRJA9APA-6TLZ-G2YG-9S9M-6S7I7IRVK3RV","intensifies_path":"","is_ai_clone_tone":false,"is_ai_clone_tone_post":false,"is_ai_generate_content":false,"is_text_edit_overdub":false,"is_ugc":false,"local_material_id":"","lyric_type":0,"mock_tone_speaker":"","moyin_emotion":"","music_id":"","music_source":"","name":"Diekstrak20261130-01","path":"/data/user/0/com.lemon.lvoverseas/files/newdrafts/audio/d88f80f682f9830d3b8c2af6c1009391/audio0.m4a","pgc_id":"","pgc_name":"","query":"","request_id":"","resource_id":"","search_id":"","similiar_music_info":{"original_song_id":"","original_song_name":""},"sound_separate_type":"","source_from":"","source_platform":0,"team_id":"","text_id":"","third_resource_id":"","tone_category_id":"","tone_category_name":"","tone_effect_id":"","tone_effect_name":"","tone_emotion_name_key":"","tone_emotion_role":"","tone_emotion_scale":0,"tone_emotion_selection":"","tone_emotion_style":"","tone_platform":"","tone_second_category_id":"","tone_second_category_name":"","tone_speaker":"","tone_type":"","tts_benefit_info":{"benefit_amount":-1,"benefit_log_extra":"","benefit_log_id":"","benefit_type":"none"},"tts_generate_scene":"","tts_language_info":null,"tts_task_id":"","type":"extract_music","unique_id":"","video_id":"","wave_points":[]}
+00134065 media_akhiran
+00134073 4b4575e679af24c4773d30855c7b422c
+00134094 /resources/effect/artists/
+001340af /artis_effect/
+001340c3 cubicBezier
+001340cf is_placeholder
+001340de template_scene
+001340ed track_attribute
+001340fd An empty regex is not allowed in the POSIX grammar.
+00134131 right-brace
+0013413d semicolon
+0013414b solidus
+00134153 bad_array_new_length
+00134168 out/llvm-project/libcxxabi/src/private_typeinfo.cpp
+0013419c operator&
+001341a6 operator<<
+001341b1 operator|
+001341bb operator>>
+001341c6 yptnk
+001341cc ::friend 
+001341d6 char8_t
+001341de std::nullptr_t
+001341ed _Unwind_Resume() can't return
+0013420b libunwind: malformed DW_CFA_def_cfa_sf DWARF unwind, reg too big\n
+0013424d Can't binary search on variable length encoded data.
+0013428c su -mm -c 'echo ROOT_OK'
+001342a5 material_animations
+001342b9 video
+001342bf invalid_iterator
+001342d0 invalid string: control character U+0002 (STX) must be escaped to \u0002
+00134319 invalid string: control character U+0013 (DC3) must be escaped to \u0013
+00134362 invalid string: control character U+0014 (DC4) must be escaped to \u0014
+001343ab {"bytes":[
+001343bb %.2f,%.2f,%.2f,%.2f
+001343cf nilai
+001343d5 transisi_dinamis
+001343e6 posisi_beat_ke
+001343f5 effects_adjust_intensity
+0013440e effects_adjust_size
+00134422 KUAH_BASI|Device ID tidak cocok.
+00134443 Tile aktif media key=%s: urutan=%d/%d posisi=%s kf=%zu beranimasi=%d
+00134488 com.alightcreative.effects.lumakey3
+001344ac    pola %s rumus#%zu: wave#%zu BEDA -> shape m1=%.1f a1d=%.1f a2d=%.1f | acuan m1=%.1f a1d=%.1f a2d=%.1f
+00134515 PERINGATAN: efek '%s' belum ada di kunciEfekDariNama, ID/path masih dari template
+00134567 Bingkai Elektrik
+00134591 id="com.alightcreative.effects.wavewarp2"
+001345bb === MEMULAI SUNTIK ZOOM UBIN (HARD STEP-CUT 1MS + NODE TREE) ===
+001345fc [Shape %s] Canvas=%dx%d | Box=%.1fx%.1f | Loc=(%.1f, %.1f) | alpha_p=%.1f | rawM1=%.2f -> effM1=%.2f | rawM2=%.2f -> effM2=%.2f (sgn=%.0f) | effPhase=%.3f | longFrac=%.3f
+001346a7 <bookmark t="
+001346b5 placeholder_infos
+001346c7 face_adjust_params
+001346da platform
+001346e3 media_trek_utama
+001346f4 /artis_effect/15153b69c032c89f4087d12ef7a613ca
+00134723 Sedang tren
+0013472f unspecified generic_category error
+00134755 There was insufficient memory to determine whether the regular expression could match the specified character sequence.
+001347cd comma
+001347d7 right-curly-bracket
+001347eb %s failed to acquire mutex
+00134806 operator==
+00134811 operator++
+0013481c static_cast
+0013482d ro.arch
+00134835 getULEB128
+00134847 time_offset
+00134853 invalid string: control character U+0012 (DC2) must be escaped to \u0012
+0013489c titik_paten
+001348a8 iterator does not fit current value
+001348d1 Cahaya
+001348d8 effects_adjust_texture
+001348ef SEBLAK_PEDAS|
+001348ff __AM_TEXT__
+0013490b ERROR: template pola %s tidak punya a1d
+00134933    kotak TIDAK cocok dgn %s. Acuan terdekat: cx=%.4f cy=%.4f rw=%.4f rh=%.4f rot=%.1f flipX=%s flipY=%s
+0013499e id="com.alightcreative.effects.stretch2"
+001349c7 NexaGelombangLift
+001349d9 ID     : %s   (mulai %lldms, durasi %lldms, m2 puncak %.3f, effM2 %.4f)
+00134a21 6758325170760323597
+00134a35 enable_mask_shadow
+00134a48 enable_smart_color_adjust
+00134a62 responsive_layout
+00134a74 horizontal_pos_layout
+00134a8a aigc_current_artifact_freeze_progress
+00134ab0 effect_mask
+00134abc intensity
+00134ac6 : no conversion
+00134ad6 ios_base::clear
+00134aef left-brace
+00134aff long double
+00134b0b  complex
+00134b14 unsigned 
+00134b1e libunwind: malformed DW_CFA_offset_extended DWARF unwind, reg too big\n
+00134b68 FDE has zero length
+00134b80 Template
+00134b89 ; if [ -d "$TARGET" ]; then cd "$TARGET"; for folder in */; do folder="${folder%/}"; if [ "$folder" = "audio" ]; then continue; fi; if [ -d "$folder" ]; then if [ -f "$folder/$folder.json" ]; then rm -f "$folder/attachment/patch/mini_draft.json"; else rm -rf "$folder"; fi; fi; done; fi;
+00134cae invalid string: control character U+001C (FS) must be escaped to \u001C
+00134cf6 invalid number; expected digit after '.'
+00134d1f invalid number; expected '+', '-', or digit after exponent
+00134d5a object key
+00134d65 number overflow parsing '
+00134d82 right_control
+00134d92 horizontal
+00134d9d /data/data/com.nexa_kitsune/cache/nexa_write_tmp_
+00134dcf Tekstur
+00134dd7 NexaTileScale
+00134de8 /index.json
+00134df4 tolUkuran
+00134dfe kotak
+00134e04 /vec_assets/
+00134e11 has_audio
+00134e1b startMs
+00134e23 target_image_path
+00134e35 NexaMagic
+00134e3f 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ
+00134e64 is_loop
+00134e6c is_tone_modify
+00134e7b state
+00134e81 disable_effect_faces
+00134e96 source_beats
+00134ea7 The expression contained an invalid character range, such as [b-a] in most encodings.
+00134f0c terminate_handler unexpectedly returned
+00134f34 catching a class without an object?
+00134f58 non-virtual thunk to 
+00134f6e Invalid access!
+00134f7e operator&&
+00134f89 dynamic_cast
+00134f96 Popping empty vector!
+00134fac noexcept
+00134fb5 truncated uleb128 expression
+00134fd2 libunwind: unsupported .eh_frame_hdr version: %u at %lx\n
+0013501b target_nexa_project_drat
+00135034 keyframe_list
+00135042 string
+00135049 invalid comment; expecting '/' or '*' after '/'
+00135079 invalid string: '\u' must be followed by 4 hex digits
+001350b9 Horizontal
+001350c4 2e8c70703d0bf2cf7119a3f49be9d57e
+001350e5 iterators out of range
+0013512c 52d5313d508ecf27
+0013513d BAWAH
+00135148 wajib-flip
+00135153 enable_color_wheels
+00135167 effects_adjust_number
+0013517d dampingSpace
+0013518a SPINDBG : finalStraightenVal=%.4f (canvasSpin=%.2fdeg)
+001351c1 ratio
+001351c7 photo
+001351cd canvases
+001351d6 material_colors
+001351e6 exportHeight
+001351f3 /resources/effect/artists/7399465767328156933/54e9e258d3272fed9c76bbc66723f88f
+00135242 digital_human_template_group_id
+00135262 speed
+0013526d circumflex
+0013527a __cxa_guard_release
+0013528e uncaught
+00135297 typeinfo name for 
+001352aa operator co_await
+001352bc reinterpret_cast
+001352d2 exynos9810
+001352dd unsupported arm64 register
+001352f8 unsupported restore location for register
+00135322 getTableEntrySize
+00135334 Pemutar 3
+0013533e boolean
+00135346 parse error
+00135356 curveType
+00135360 source_platform
+00135370 video_clip
+0013537d effects_adjust_horizontal_shift
+0013539d 0.00,0.00,0.37,1.00
+001353b1 kurva
+001353b7 blackbox/
+001353c1 sh -c 
+001353c8 54e9e258d3272fed9c76bbc66723f88f
+001353e9 startTime
+001353f3 flipX
+001353fd unordered_map::at: key not found
+0013541e keyframe_refs
+0013542c =================== SHAPE %d/%d ===================
+00135460 DBG norm: nX=%.4f nY=%.4f kX=%.4f kY=%.4f pilihY=%d
+00135494 beauty_face_auto_retouch_id
+001354b0 sub_category_name
+001354c2 2b3df5d27980949f8aee378b54f8cf38
+001354e3 /resources/effect/artists/7399466219721526533/2e8c70703d0bf2cf7119a3f49be9d57e
+00135532 /resources/effect/artists/7399483839392926982/21c91398cba50ea1d3ab84638a6cc2b2
+00135581 2db7bf49d9349e308ef0f46c39b14abf
+001355a2 /effect/
+001355ab bounce
+001355b2 lyric_keyframes
+001355c2 enable_video_mask_shadow
+001355e0 The expression contained mismatched ( and ).
+0013560f backspace
+00135619 commercial-at
+00135627 reverse-solidus
+00135637 std::bad_alloc
+00135646 operator&=
+00135651 operator[]
+0013565c operator<
+00135666 operator new[]
+00135675 operator|=
+00135684 decimal128
+0013568f union
+00135695 truncated sleb128 expression
+001356b2 DW_OP_piece not implemented
+001356dd invalid string: forbidden character after backslash
+00135711 end of input
+00135721 upper_left_y
+0013572e su -mm -c 'id'
+0013573d scale
+00135743 wajib-normal
+00135750 Gelombang Lift dilewati: intensitas 0 persen (multiplier 0.0x).
+00135790 template cocok tapi GAGAL disuntik
+001357b3 id="com.alightcreative.effects.pulsate
+001357da local_id
+001357e3 mix_mode
+001357ec /resources/effect/artists/7417723109924409873/bf6fa505f4a9e6ebe3685196fa35e3e5
+0013583b random_device got EOF
+0013585d carriage-return
+0013586d left-parenthesis
+0013587e terminating due to %s exception of type %s
+001358ac operator delete[]
+001358be sizeof...
+001358c8 out/llvm-project/libcxxabi/src/demangle/Utility.h
+001358fa evaluateExpression
+00135910  && chmod 666 
+0013591f Proyek
+00135926 .json
+0013592c materials
+00135936 0e96b6ecf8c8e9760797677f7d905f05
+00135957 source_timerange
+00135968 invalid string: control character U+000B (VT) must be escaped to \u000B
+001359b0 invalid string: control character U+0010 (DLE) must be escaped to \u0010
+001359f9 invalid string: control character U+0015 (NAK) must be escaped to \u0015
+00135a42 invalid string: control character U+001E (RS) must be escaped to \u001E
+00135a8a <U+%.4X>
+00135a93 ; last read: '
+00135aa6 KFTypeScaleX
+00135ab3 material_name
+00135ac1 rumus_aturan|
+00135acf Kromatik H
+00135ae1 PERINGATAN: template %s: elemen a1d bukan array dilewati (format banyak rumus)
+00135b45 Suntik Gelombang Lift Selesai: %d shape dipasang (pakai template: %d, jalur konversi biasa: %d).
+00135ba6 custom
+00135bb7 There was insufficient memory to convert the expression into a finite state machine.
+00135c0c left-square-bracket
+00135c20 right-square-bracket
+00135c35 sizeof... 
+00135c40 const_cast
+00135c4b operator~
+00135c55 operator>>=
+00135c61 short
+00135c67 unsigned __int128
+00135c79 unwind_phase2
+00135c87 malformed uleb128 expression
+00135ca4 unsupported restore location for float register
+00135cdb ERROR: Proyek Master tidak memiliki Titik Kuning!
+00135d0d target_timerange
+00135d1e invalid string: missing closing quote
+00135d44 invalid string: control character U+000F (SI) must be escaped to \u000F
+00135d8c invalid string: control character U+0019 (EM) must be escaped to \u0019
+00135dd4 cannot use push_back() with 
+00135df1 Skala X
+00135df9 rumus
+00135dff vertikal_turun_tajam
+00135e1e request_id
+00135e2c MAGNIFYING
+00135e37 curvy kanjut
+00135e44 Vec_placeholder.png
+00135e58 com.alightcreative.effects.stretch2
+00135e7c com.alightcreative.effects.wavewarp2
+00135ea1 NexaGaussBlur
+00135eaf local_material_id
+00135ec1 extract_music
+00135ecf mentahan.mp4
+00135edc intensity_key
+00135eea panel_id
+00135ef3 intensitas_buram_xy
+00135f07 /artis_effect/08c84b629af37ecf3a7de22bd9aac129
+00135f36 hdr_vivid_settings
+00135f49 thread::detach failed
+00135f65 vertical-line
+00135f73 upper
+00135f79 decltype
+00135f82 operator.
+00135f8c operator-
+00135f96 operator name does not start with 'operator'
+00135fc3 double
+00135fca libunwind: malformed DW_CFA_register DWARF unwind, reg2 too big\n
+0013600b DW_EH_PE_aligned pointer encoding not supported
+0013603b getSavedRegister
+00136050 beats
+00136056 invalid literal
+00136066 invalid string: control character U+0007 (BEL) must be escaped to \u0007
+001360af  at line 
+001360b9 ERROR
+001360bf resource_name
+001360cd Skala Y
+001360d5 aturan
+001360dc 0.42,0.00,0.58,1.00
+001360f0 pendek
+001360f7 offset_persen
+00136107  -mm -c 
+00136110 java/lang/String
+00136121 effects_adjust_horizontal_chromatic
+00136145 Bayangan Teks (Opsional)|Video BG Putih (Gelapkan)|
+00136179 vertical
+00136182 shape_
+00136189 </shape>
+00136197 DBG kanvas: W=%.0f H=%.0f cx=%.1f cy=%.1f k=%.4f scene=%dx%d
+001361d4 Roda P3 murni offset: skala P3 min=%.4f, skala KF induk maks=%.2f
+00136216 origin_material_id
+00136229 category_key
+00136236 reference_id
+00136249 initializer for module 
+00136261 (anonymous namespace)
+00136277 operator<=>
+00136287 getRegister
+0013629b FDE is really a CIE
+001362af cover
+001362b5 cannot compare iterators of different containers
+001362e6 invalid string: control character U+0009 (HT) must be escaped to \u0009 or \t
+00136334 invalid string: control character U+0018 (CAN) must be escaped to \u0018
+0013637d invalid string: control character U+001A (SUB) must be escaped to \u001A
+001363d1 Intensitas
+001363dc effects_adjust_blur
+001363f0  Hari
+001363fe PERINGATAN: folder template kosong (setWaveTemplateDir belum dipanggil dari Kotlin?)
+00136453 ERROR: index.json tidak valid di %s
+00136477 ERROR: file template %s tidak ditemukan
+0013649f tolPos
+001364a6    pola %s: flip BEDA -> shape scaleX=%.3f scaleY=%.3f (flipX=%d flipY=%d) | syarat flipX=%s flipY=%s
+0013650c fillType="media"
+0013651d HASIL  : TEMPLATE TERPASANG %s (magnetRef=%.6f magnetNow=%.6f rasio=%.4f)
+00136567 HASIL  : template %s cocok tapi gagal disuntik -> jalur konversi biasa
+001365ae Roda mode offset: %d zona, step %lld us di P3 dan KF
+001365e3 picture_from
+001365f0 category_id
+001365fc sub_type
+00136605 version
+0013660d zoom_diperkecil
+0013661d /resources/effect/artists/7399464929830423813/2db7bf49d9349e308ef0f46c39b14abf
+0013666c raw_segment_id
+0013667d terminating due to %s foreign exception
+001366a5 thread-local initialization routine for 
+001366ce guard variable for 
+001366e2 alignof 
+001366eb operator*
+001366f5 unsigned char
+00136703 > typename 
+00136712 video_effects
+00136720 Luminous Smear
+0013672f object
+00136736 binary
+0013673d number
+00136744 invalid string: control character U+0005 (ENQ) must be escaped to \u0005
+0013678d string literal
+0013679c lower_right_x
+001367aa upper_left_x
+001367b9 rumus_pola|
+001367c5 hitungan_beat
+001367d3 /tem_projects_root/
+001367e7 effects_adjust_rotate
+001367fd effects_adjust_luminance
+00136816 Foto 
+0013682b NextDispDirectionalBlur
+00136843 id="com.alightcreative.effects.oscillate
+0013686c bloom_params
+00136879 time_range
+00136884 {"audio_channel_mapping":0,"id":"9ROE8XOA-K455-IH9A-AIY5-2F3WO6QYI1CO","is_config_open":false,"type":""}
+001368ed setKonfigurasiJson: JSON tidak valid, konfigurasi lama dipertahankan
+00136932 if [ -d "
+0013693c enable_mask_stroke
+0013694f effects_adjust_background_animation
+00136973 graphs
+0013697a mutex lock failed
+0013698c %.0Lf
+00136992 The expression contained an invalid collating element name.
+001369d0 ampersand
+001369da grave-accent
+001369e7 less-than-sign
+001369f6 plus-sign
+00136a00 terminate_handler unexpectedly threw an exception
+00136a32 unexpected
+00136a3d vtable for 
+00136a4c operator*=
+00136a5c  noexcept
+00136a6a char32_t
+00136a73 libunwind: malformed DW_CFA_expression DWARF unwind, reg too big\n
+00136ae4 ERROR: Titik Kuning lagu barumu kurang!
+00136b0c TARGET=
+00136b14 discarded
+00136b1e is_sub_video
+00136b2b invalid string: control character U+0001 (SOH) must be escaped to \u0001
+00136b74 true literal
+00136b81 number literal
+00136b90 invalid UTF-8 byte at index 
+00136bad incomplete UTF-8 string; last byte: 0x
+00136bd4 KFType
+00136bdb graphID
+00136be5 Media
+00136beb durasi
+00136bf2 NON_ROOT
+00136bfb KUAH_BASI|Akses ditolak.
+00136c14 NexaOffsetTile
+00136c23 roda_subgrup_
+00136c31 %s#%zu[m1=%.1f a1d=%.1f a2d=%.1f]
+00136c53 visible
+00136c5b durUs
+00136c61 8d0ac7317989c677584f39f3b0909c28
+00136c82 7395470068928318726
+00136c96 last_nonzero_volume
+00136caa One of *?+{ was not preceded by a valid regular expression.
+00136ce6 Unknown error type
+00136d03 tilde
+00136d09 typeinfo for 
+00136d17 out/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h
+00136d51 shrinkToSize() can't expand!
+00136d6e libunwind: malformed DW_CFA_offset_extended_sf DWARF unwind, reg too big\n
+00136dbf ls -t 
+00136dc6 ERROR: Proyek Baru belum diberi Titik Kuning!
+00136df4 effects
+00136dfc is_default_mute
+00136e0c null}
+00136e12 lower_left_x
+00136e24 effects_adjust_color
+00136e48 __STANDALONE_SHAPES__
+00136e5e /embedScene
+00136e6a TEMPLATE TERMUAT: %zu
+00136e80    - %s | pola=%d seg=%d rumus=%zu wave=%zu kotak=%zu cekKotak=%d flipX=%s flipY=%s
+00136ed4 Kaca Pembesar disuntik: klip=%s slice=%zu jendela=%lld..%lld us zMax=%.3f kf=%zu render_index=%d
+00136f35 NexaBoxCalc
+00136f41 media_path
+00136f54 reference_name
+00136f63 formula_id
+00136f6e is_from_intelligent_quality
+00136f8a lumi_hub_path
+00136f98 {"choice":0,"enter_from":"","final_algorithm":"","id":"2OH9I33B-UMRT-7RH9-LF6M-PQ9PTCSBJJET","production_path":"","removed_sounds":[],"time_range":null,"type":"vocal_separation"}
+0013704b /artis_effect/0e96b6ecf8c8e9760797677f7d905f05
+0013707a 6791652175668843016
+0013708e /resources/effect/artists/"*"/
+001370ad enable_adjust_mask
+001370c0 default
+001370c8 aigc_current_artifact_freeze_time
+001370ea lower
+001370f3 operator<=
+00137103 out/llvm-project/libcxxabi/src/fallback_malloc.cpp
+00137136 unknown pointer encoding
+0013714f getSLEB128
+0013715a DW_OP_deref_size with bad size
+00137180 invalid string: control character U+0006 (ACK) must be escaped to \u0006
+001371c9 value
+001371cf parse_error
+001371df cannot use operator[] with a numeric argument with 
+00137218 lower_left_y
+00137225 string_value
+00137232 video_id
+0013723b rumus_pola
+0013724a 15153b69c032c89f4087d12ef7a613ca
+0013726b bf6fa505f4a9e6ebe3685196fa35e3e5
+0013728c iterators do not fit current value
+001372af <effect id="com.alightcreative.effects.tile"/>
+001372de ERROR: JSON template '%s' tidak valid
+00137304 template %s: durasi=%lld splitDiv=%d bit=[%lld,%lld,%lld]
+0013733e apply_target_type
+00137353 com.alightcreative.effects.lift
+00137373 animations
+00137388 %d/%d  cx=%.4f cy=%.4f rw=%.4f rh=%.4f rot=%.2f flipX=%s flipY=%s  | %s
+001373d0 SPINDBG : staticA1d=%.3f spinA1d=%.3f spinM2=%.4f targetSpin=%.2fdeg deltaSpin=%.2fdeg deltaSpinVal=%.4f
+00137439 Kaca Pembesar dilewati (zoom tidak pernah > 1): klip=%s slice=%zu
+0013747b Konfigurasi: zoom=%d buramXY=%d buramPutar=%d gelombang=%d trekUtama=%d akhiran=%d
+001374ce /artis_effect/ab8caff5408905d424c23bef34af0853
+001374fd 7131933214540567042
+00137511 LUMINOUS_SMEAR
+00137520 reverse elastic
+00137530 render_timerange
+00137541 target_follow
+0013754f video_effect
+0013755c random_device failed to open 
+0013757a The expression contained mismatched [ and ].
+001375a7 equals-sign
+001375b5 full-stop
+001375bf print
+001375c5 operator--
+001375d0 <char, std::char_traits<char>
+001375ee during phase1 personality function said it would stop here, but now in phase2 it did not stop here
+00137651 libunwind: unsupported .eh_frame_hdr at %lx: need at least 4 bytes of data but only got %zd\n
+001376be resource_id
+001376ca Jitter Blur
+001376d6 invalid string: control character U+0017 (ETB) must be escaped to \u0017
+0013771f null literal
+00137730 "bytes": [
+0013773b crop_ratio
+00137746 KFTypePositionY
+00137758 7002055543216935426
+0013776c magnet_persen
+0013777a 0.00,0.00,0.27,1.00
+0013778e incompatible ReferenceType for get_ref, actual type is 
+001377c6 effects_adjust_distortion
+001377e0 Putar
+001377e6 PASS 1 Selesai: %zu Universal Node terdaftar di g_nodeTree (maxMediaEndMs=%lld)
+00137836 __AM_VEC_SLOT__
+00137846 |TXT_SHDW_SLOT
+00137855 %s=%+.4f%s
+00137860 HASIL  : tidak ada template cocok -> jalur konversi biasa
+0013789a screenSpace
+001378a6 <scene
+001378ad volume
+001378b4 vocal_separations
+001378c6 covering_relation_change
+001378df {"ai_beats":{"beat_speed_infos":[],"beats_path":"","beats_url":"","melody_path":"","melody_percents":[0.6],"melody_url":""},"enable_ai_beats":false,"gear":404,"gear_count":0,"id":"KZ2MKYUM-CEOB-01EA-LK8G-CTZ94OMSQCLS","mode":404,"type":"beats","user_beats":[],"user_delete_ai_beats":null}
+00137a00 intensitas_buram_putar
+00137a17 intensifies_audio
+00137a29 enable_mask
+00137a39 hyphen-minus
+00137a4b blank
+00137a51 __cxa_guard_abort
+00137a67 decimal32
+00137a71 setRegister
+00137a81 audios
+00137a88 audio
+00137a8e ERROR: JSON Parsing Gagal!
+00137aa9 attribute
+00137ab3 is_personal_use
+00137ac3 invalid string: surrogate U+D800..U+DBFF must be followed by U+DC00..U+DFFF
+00137b0f <uninitialized>
+00137b1f cannot create object from initializer list
+00137b4a width
+00137b50 height
+00137b57 lower_right_y
+00137b65 upper_right_y
+00137b73 Posisi Y
+00137b7c rumus_aturan
+00137b89 sinkron_beat_custom
+00137b9f  Detik
+00137ba8 embedScene
+00137bb7 daftarTemplate: %zu template dimuat dari %s
+00137be3 TITIK AM : %s awal=%.4f puncak=%.4f akhir=%.4f (m2 kf=%zu)
+00137c1e id="com.alightcreative.effects.shake2"
+00137c45 evolution
+00137c4f unique_id
+00137c59 intensifies_path
+00137c6f JITTER_BLUR
+00137c7b 7399483839392926982
+00137c8f " ]; then echo "
+00137ca0 enable_color_adjust_pro
+00137cb8 reverse
+00137cc0 template_id
+00137ccc Cermin
+00137cd7 asterisk
+00137ce5 greater-than-sign
+00137cf7 thread-local wrapper routine for 
+00137d19 operator()
+00137d24 libunwind: malformed DW_CFA_restore_extended DWARF unwind, reg too big\n
+00137d6c DW_EH_PE_textrel pointer encoding not supported
+00137d9c DWARF opcode not implemented
+00137dc4 LOCKED
+00137dcb is_hidden
+00137dd5 false literal
+00137de7 adjust_params
+00137df5 KFTypeScaleY
+00137e07 horizontal_pantulan_tengah
+00137e22 vertikal_naik_pelan
+00137e36 cannot use erase() with 
+00137e51 Kromatik V
+00137e5f NexaWaveTpl
+00137e6b flipY
+00137e71 %02d:%02d:%02d [%s] %s\n
+00137e89 enable_lut
+00137e94 roda_blur_
+00137e9f NextPetaPemindahan
+00137eb5 dampingOrigin
+00137ec3 id="com.alightcreative.effects.swing
+00137ee8 6758325895519277582
+00137efc /artis_effect/2c949ebf728f05c41ff96868b5f73c93
+00137f2b aktif
+00137f31 Error JSON: %s
+00137f40 7399468404941344005
+00137f54 RECORDER
+00137f5d cartoon
+00137f65 anchor_duration
+00137f75 Unknown error %d
+00137f8a three
+00137f90 __cxa_guard_acquire
+00137fa4 noexcept 
+00137fae operator delete
+00137fbe  at offset 
+00137fca allocator
+00137fd4 unsigned int
+00137fe1 libunwind: malformed DW_CFA_val_expression DWARF unwind, reg too big\n
+00138040 effect
+00138047 vector
+0013804e invalid comment; missing closing '*/'
+00138074 attempting to parse an empty input; check that your input string or stream contains the expected JSON
+001380de upper_right_x
+001380ec crop_scale
+001380f7 Rotasi
+001380fe transform
+00138108 sinkron_beat_dinamis
+0013811d /data/data/com.lemon.lvoverseas/files
+00138145 /data/data/com.nexa_kitsune/files
+00138167 effects_adjust_filter
+0013817d </nullobj>
+00138191    pola %s rumus#%zu: jumlah wave beda (shape=%zu, template=%zu)
+001381d2 effect_id
+001381df <property name="
+001381f0 Ruang berputar
+001381ff contentOnly
+0013820b Stretch AM 1
+00138218 DBG zoom: amScale=%.4f k=%.4f canvasW=%.0f norm=%.4f cc=%.5f zoomKecil=%d
+00138262 speeds
+00138269 beauty_face_auto_preset_id
+00138284 smart_color_mode
+00138295 CURVY_BLUR
+001382a0 7399470005798178054
+001382b4 PANTULAN_ARAH
+001382c2 random_device got an unexpected error
+001382ec w+bxe
+001382f2 Wednesday
+00138308 'block-literal'
+00138318 basic_iostream
+00138331 unknown register
+00138347 track_overlay_auto
+0013835a ERROR: 
+00138362 array
+00138368 object separator
+00138379 syntax error 
+00138387 linear
+0013838e pola_beat
+00138398 ui_edit
+001383a0 effects_adjust_sharpen
+001383b7 Pertajam
+001383c0 /dev/urandom
+001383cd </property>
+001383dc tolRot
+001383e3 group_id
+001383ec Belt roda: Kaca Pembesar disuntik jendela=%lld..%lld us anggota=%zu kf=%zu render_index=%d
+00138447 Stretch AM 2
+00138457 WAVE   : %zu wave -> %s
+0013846f id="com.alightcreative.effects.randomdisplace"
+0013849e beauty_face_auto_retouch_info
+001384bc transparent_params
+001384cf  at byte 
+001384d9 /effect/0736478f60e481067bdeadeb1c620e00
+00138502 7417723109924409873
+00138516 : out of range
+00138525 iostream
+0013852e The expression contained mismatched { and }.
+00138560 quotation-mark
+0013856f terminating due to %s exception of type %s: %s
+001385a3 invocation function for block in 
+001385c5 covariant return thunk to 
+001385e3 operator%
+001385ed signed char
+001385f9 long long
+00138603 decimal64
+00138612 DW_EH_PE_datarel is invalid with a datarelBase of 0
+00138646 Unknown DWARF encoding for search table.
+00138678 basic_string
+00138685 excessive object size: 
+0013869d out_of_range
+001386aa property_type
+001386b8 target
+001386bf kompatibilitas
+001386ce looping_delta
+001386e1 /data/user/0/com.nexa_kitsune/blackbox/data/user/0/com.lemon.lvoverseas/files
+0013872f Kecepatan
+00138739 Bersinar
+00138742 effects_adjust_vertical_chromatic
+00138764 com.alightcreative.effects.tile
+00138784 Teks (Opsional)|Video BG Hitam (Filter)|
+001387b2 RUANG_PUTAR
+001387be enable_color_curves
+001387d5 Suntik Zoom Ubin Selesai: %d efek Pemutar 3, %d Kaca Pembesar (tile.scale ubin bawah) berhasil dipasang.
+0013883e direction
+00138848 custom_target_feature_path
+00138863 PEMUTAR3
+0013886c /artis_effect/5f89a973e9cea025690bdb37a293a959
+0013889b /artis_effect/4b4575e679af24c4773d30855c7b422c
+001388ca default_value
+001388d8 aigc_current_artifact_cnt
+001388f2 enable_video_mask_stroke
+00138916 low-line
+00138925 vertical-tab
+00138932 template parameter object for 
+00138951 construction vtable for 
+0013896a operator/=
+00138975 operator!
+0013897f operator->*
+0013898b , std::allocator<char>
+001389a2 libunwind: malformed DW_CFA_GNU_negative_offset_extended DWARF unwind, reg too big\n
+001389f6 Recorder
+001389ff invalid string: control character U+001D (GS) must be escaped to \u001D
+00138a47 excessive array size: 
+00138a5e unexpected 
+00138a6a <parse error>
+00138a7f graph_points
+00138a91    flip BEDA (kotak): shape flipX=%d flipY=%d | acuan flipX=%s%s flipY=%s%s
+00138add blur direksional
+00138aee cannot use offsets with object iterators
+00138b17 KOTAK  : cx=%.4f  cy=%.4f  rw=%.4f  rh=%.4f  rot=%.2f  flipX=%s  flipY=%s  (scaleX=%.3f scaleY=%.3f)
+00138b7c SALIN  : { "id": "%s", "cx": %.4f, "cy": %.4f, "rw": %.4f, "rh": %.4f, "rot": %.2f, "flipX": %s, "flipY": %s },
+00138bec Ubin atas dipakai: klip=%s slice=%zu tileAktif=%d ubinAtasBeranimasi=%d delta(min=%.3f maks=%.3f) -> digabung ke zoom P3
+00138c65 Geser
+00138c6b custom_reference_id
+00138c7f enable_skin_tone_correction
+00138c9b 7399464929830423813
+00138caf "; fi; 
+00138cb7 if [ -d "$d" ]; then echo "
+00138cd3 color_correct_alg_result
+00138cec enable_hsl_curves
+00138cfe apply_time_range
+00138d0f bind_segment_id
+00138d1f /inner_resource/black_white
+00138d3b orig_dur
+00138d44 __next_prime overflow
+00138d5a circumflex-accent
+00138d6c dollar-sign
+00138d78 underscore
+00138d86 throw
+00138d8f operator
+00138d98 operator/
+00138da2 operator?
+00138dac nullptr
+00138db4  typename 
+00138dbf operator"" 
+00138dcb float
+00138dd1 libunwind: malformed DW_CFA_register DWARF unwind, reg too big\n
+00138e11 libunwind: malformed DW_CFA_def_cfa_register DWARF unwind, reg too big\n
+00138e5d /extra.json
+00138e69 transitions
+00138e75 Border Elektrik
+00138e85 invalid string: control character U+0003 (ETX) must be escaped to \u0003
+00138ece invalid string: control character U+000C (FF) must be escaped to \u000C or \f
+00138f1c invalid number; expected digit after exponent sign
+00138f4f <discarded>
+00138f5b 0123456789abcdef
+00138f6c left_control
+00138f79 sinkron_beat
+00138f86 onTimelineLoaded
+00138f97 cannot use key() for non-object iterators
+00138fc1 /artis_effect
+00138fcf Putar Distorsi
+00138fde WARUNG_TUTUP|Sinkronisasi waktu gagal.
+00139005 fillImage
+0013900f tolSudut
+00139018 cekKotak
+00139021 tidak
+00139029 Gaussian Blur: %d efek Blur disuntik
+0013904e /vec_assets/Vec_placeholder.png
+0013906e endMs
+00139074 algorithm_artifact_path
+0013908c color_match_info
+0013909d BORDER_ELEK
+001390a9 MIRROR
+001390b0 /artis_effect/2b3df5d27980949f8aee378b54f8cf38
+001390df 7399465767328156933
+001390f3 hdr_settings
+00139100 system
+0013910b The expression contained an invalid back reference.
+00139141 __cxa_guard_acquire detected recursive initialization: do you have a function-local static variable whose initialization depends on that function?
+001391d4 operator<<=
+001391e0 operator%=
+001391eb operator 
+001391f5 basic_ostream
+00139203  volatile
+0013920d  auto
+00139213 _Unwind_Resume
+00139222 libunwind: malformed DW_CFA_undefined DWARF unwind, reg too big\n
+00139266 CIE ID is not zero
+00139279 Ruang Berputar
+00139288 invalid string: control character U+001B (ESC) must be escaped to \u001B
+001392d1 invalid string: control character U+001F (US) must be escaped to \u001F
+0013931c videos
+00139323 KFTypeAlpha
+0013932f Garis lurus
+0013933b base_values|
+00139348 aturan|
+00139350 vertikal
+00139359 persen
+00139360 xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx
+00139385 TAMBAH_KERUPUK|
+0013939a shape
+001393a3 render_index
+001393b0 /storage/emulated/0/Download/nexa_wave_log.txt
+001393e3 id="com.alightcreative.effects.lift"
+00139408 id="com.alightcreative.effects.displacemap
+00139433 =============== RINGKASAN KOTAK (%zu shape) ===============
+0013946f parseLiftWaveShapesFromXml: %zu shape gelombang ditemukan
+001394a9 beauty_body_auto_preset_id
+001394c4 custom_target_image_path
+001394dd target_feature_path
+001394f1 exclusion_group
+00139501 enable_color_match_adjust
+0013951b lumi_occlusion
+0013952a unspecified iostream_category error
+0013954e The expression contained an invalid escaped character, or a trailing escape.
+0013959d backslash
+001395a7 cntrl
+001395ad graph
+001395b3 %s failed to broadcast
+001395ca operator^
+001395d4 operator!=
+001395e2  restrict
+001395f1 unsigned long
+001395ff std::__libcpp_tls_create() failed in __cxa_thread_atexit()
+0013963a CIE start does not match
+00139653  && rm -f 
+0013965e [json.exception.
+0013966f invalid string: control character U+000D (CR) must be escaped to \u000D or \r
+001396c0 Opasitas
+001396d3 com.alightcreative.effects.dblur
+001396f4 extra_material_refs
+00139708 Curvy Blur
+00139713 Kaca pembesar
+00139721 enable_hsl
+0013972c /Vec_placeholder.png
+00139741 NexaZoomUbin
+0013974e id="com.alightcreative.effects.shake"
+00139774 face_id
+0013977c multi_language_current
+00139793 {"curve_speed":null,"id":"OITKHZ6D-ATAW-GSZF-JI0M-Z91Z0FFD20HF","mode":0,"speed":1,"type":"speed"}
+001397f6 /artis_effect/416a2f55681bf6951f25fd3c7336025b
+00139825 7399471232170609925
+00139839 7399472757014007046
+0013984d caption_info
+0013985a rel_start
+00139866 colon
+0013986c question-mark
+00139883 libc++abi
+0013988d operator>
+00139897 template<
+001398a1 basic_istream
+001398af pixel vector[
+001398cc keyframe_graph_list
+001398e0 invalid
+001398e8 invalid BOM; must be 0xEF 0xBB 0xBF if given
+00139915 invalid string: surrogate U+DC00..U+DFFF must follow U+D800..U+DBFF
+00139959 invalid string: control character U+0000 (NUL) must be escaped to \u0000
+001399a2 invalid number; expected digit after '-'
+001399cb unknown token
+001399d9 ],"subtype":
+001399e6 cp -f 
+001399ed KFTypeRotation
+001399fc alpha
+00139a02 ui_label
+00139a0b param_id
+00139a14 /data/user/0/com.lemon.lvoverseas/files
+00139a40 su -c 'id | grep uid=0' > /dev/null 2>&1
+00139a69 ab8caff5408905d424c23bef34af0853
+00139a8a 21c91398cba50ea1d3ab84638a6cc2b2
+00139ab3 bebas
+00139ab9 uniform_scale
+00139ac7 enable_adjust
+00139ad5 cannot use insert() with 
+00139aef KFTypeWhite
+00139afb endTime
+00139b03 valid
+00139b09 Segmen video hilang setelah suntik Kaca Pembesar: %s
+00139b3e title
+00139b44 check_flag
+00139b4f aigc_current_artifact_path
+00139b6e {"caption_info":null,"cartoon":false,"clip":null,"color_correct_alg_result":"","common_keyframes":[],"desc":"","digital_human_template_group_id":"","enable_adjust":false,"enable_adjust_mask":false,"enable_color_adjust_pro":false,"enable_color_correct_adjust":false,"enable_color_curves":true,"enable_color_match_adjust":false,"enable_color_wheels":true,"enable_hsl":false,"enable_hsl_curves":true,"enable_lut":false,"enable_mask_shadow":false,"enable_mask_stroke":false,"enable_smart_color_adjust":false,"enable_video_mask":true,"extra_material_refs":["OITKHZ6D-ATAW-GSZF-JI0M-Z91Z0FFD20HF","N9GSY79A-D201-E5P2-FGLJ-7G3Y9Z6Q39EN","KZ2MKYUM-CEOB-01EA-LK8G-CTZ94OMSQCLS","9ROE8XOA-K455-IH9A-AIY5-2F3WO6QYI1CO","2OH9I33B-UMRT-7RH9-LF6M-PQ9PTCSBJJET"],"group_id":"","hdr_settings":null,"hdr_vivid_settings":null,"id":"QR2MQ190-CSDR-NPRN-ZLCF-ZTE-AQ6PTN0J","intensifies_audio":false,"is_loop":false,"is_placeholder":false,"is_tone_modify":false,"keyframe_refs":[],"last_nonzero_volume":1,"lumi_occlusion":null,"lyric_keyframes":null,"material_id":"XRJA9APA-6TLZ-G2YG-9S9M-6S7I7IRVK3RV","raw_segment_id":"","render_index":0,"render_timerange":{"duration":0,"start":0},"responsive_layout":{"enable":false,"horizontal_pos_layout":0,"size_layout":0,"target_follow":"","vertical_pos_layout":0},"reverse":false,"segment_color_tag":"","source":"segmentsourcenormal","source_timerange":{"duration":27541000,"start":0},"speed":1,"state":0,"target_timerange":{"duration":27541000,"start":0},"template_id":"","template_scene":"default","track_attribute":0,"track_render_index":0,"uniform_scale":null,"visible":true,"volume":1}
+0013a1bb 08c84b629af37ecf3a7de22bd9aac129
+0013a1dc enable
+0013a1e3 vertical_pos_layout
+0013a1f7 WHITE
+0013a207 The parser did not consume the entire regular expression.
+0013a241 eight
+0013a247 exclamation-mark
+0013a260 libc++abi: 
+0013a26c virtual thunk to 
+0013a27e operator new
+0013a28b operator||
+0013a296 operator+
+0013a2a0 typeid 
+0013a2a8  requires 
+0013a2b8 char16_t
+0013a2c1 libunwind: malformed DW_CFA_val_offset_sf DWARF unwind, reg too big\n
+0013a306 getEncodedP
+0013a312 DW_OP_fbreg not implemented
+0013a33a sound_channel_mappings
+0013a351 segments
+0013a35a Peregangan Pixel
+0013a36b type must be string, but is 
+0013a388 cannot get value
+0013a399 invalid string: ill-formed UTF-8 byte
+0013a3bf user_beats
+0013a3ca effects_adjust_vertical_shift
+0013a3e8 /data/data/com.nexa_kitsune/blackbox/data/user/0/com.lemon.lvoverseas/files
+0013a434 effects_adjust_speed
+0013a449 0736478f60e481067bdeadeb1c620e00
+0013a46a /template.json
+0013a479 /data/data/com.nexa_kitsune/files/.access_mode
+0013a4a8 type must be boolean, but is 
+0013a4c6 tolM1
+0013a4cc    selisih (shape - acuan): %s %s %s %s %s
+0013a4f7 enable_color_correct_adjust
+0013a513 tidak ada template cocok
+0013a52c source_feature_path
+0013a540 7399470005798063366
+0013a554 COMMON_MASK
+0013a560 7399466219721526533
+0013a574 |$d"; break; fi; done; 
+0013a58c enable_video_mask
+0013a59e segment_color_tag
+0013a5b0 segmentsourcenormal
+0013a5c4 generic
+0013a5cc money_get error
+0013a5dc The expression contained an invalid range in a {} expression.
+0013a61a The complexity of an attempted match against a regular expression exceeded a pre-set level.
+0013a676 terminating
+0013a682 out/llvm-project/libcxxabi/src/cxa_demangle.cpp
+0013a6b2 reference temporary for 
+0013a6cb operator^=
+0013a6d6 operator-=
+0013a6e1 operator->
+0013a6ec struct
+0013a6f3 libunwind: malformed DW_CFA_same_value DWARF unwind, reg too big\n
+0013a73d N8nlohmann16json_abi_v3_12_06detail11parse_errorE
+0013a76f N8nlohmann16json_abi_v3_12_06detail9exceptionE
+0013a79e N8nlohmann16json_abi_v3_12_06detail10type_errorE
+0013a7cf N8nlohmann16json_abi_v3_12_06detail16invalid_iteratorE
+0013a8c0 NSt6__ndk117bad_function_callE
+0013a8df N8nlohmann16json_abi_v3_12_06detail12out_of_rangeE
+0013ab6a 00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899
+0013b1c8 0123456789abcdef
+0013b795 NSt6__ndk114__shared_countE
+0013b949 NSt6__ndk112__do_messageE
+0013b963 NSt6__ndk112system_errorE
+0013b97d NSt6__ndk124__generic_error_categoryE
+0013b9a3 NSt6__ndk123__system_error_categoryE
+0013b9c9 NSt6__ndk114error_categoryE
+0013b9ee NSt6__ndk18ios_baseE
+0013ba03 NSt6__ndk18ios_base7failureE
+0013ba20 NSt6__ndk119__iostream_categoryE
+0013babe NSt6__ndk113basic_istreamIcNS_11char_traitsIcEEEE
+0013baf0 NSt6__ndk19basic_iosIcNS_11char_traitsIcEEEE
+0013bb1d NSt6__ndk114basic_ifstreamIcNS_11char_traitsIcEEEE
+0013bb50 NSt6__ndk113basic_ostreamIcNS_11char_traitsIcEEEE
+0013bb82 NSt6__ndk114basic_ofstreamIcNS_11char_traitsIcEEEE
+0013bbb5 NSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+0013bbfa NSt6__ndk115basic_streambufIcNS_11char_traitsIcEEEE
+0013bc2e NSt6__ndk114basic_iostreamIcNS_11char_traitsIcEEEE
+0013bc61 NSt6__ndk118basic_stringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+0013bca9 NSt6__ndk119basic_ostringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+0013bcf2 NSt6__ndk119basic_istringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+0013bd3b NSt6__ndk113basic_filebufIcNS_11char_traitsIcEEEE
+0013bec2 0123456789abcdefABCDEFxX+-pPiInN
+0013bee3 %I:%M:%S %p
+0013c790 Tuesday
+0013c7b0 August
+0013c810 January
+0013c830 September
+0013c858 December
+0013c87c April
+0013c8b8 Sunday
+0013c8d4 November
+0013c8f8 Friday
+0013c914 %a %b %d %H:%M:%S %Y
+0013c968 Thursday
+0013c98c Saturday
+0013c9b0 February
+0013c9d4 October
+0013ca08 Monday
+0013ca48 Wednesday
+0013ca70 false
+0013ca88 March
+0013cab4 NSt6__ndk16locale5facetE
+0013cacd NSt6__ndk15ctypeIwEE
+0013cae2 NSt6__ndk110ctype_baseE
+0013cafa NSt6__ndk17codecvtIcc9mbstate_tEE
+0013cb1c NSt6__ndk112codecvt_baseE
+0013cb36 NSt6__ndk17codecvtIDsc9mbstate_tEE
+0013cb59 NSt6__ndk17codecvtIDsDu9mbstate_tEE
+0013cb7d NSt6__ndk17codecvtIDic9mbstate_tEE
+0013cba0 NSt6__ndk17codecvtIDiDu9mbstate_tEE
+0013cbc4 NSt6__ndk17codecvtIwc9mbstate_tEE
+0013cbe6 NSt6__ndk16locale5__impE
+0013cbff NSt6__ndk17collateIcEE
+0013cc16 NSt6__ndk17collateIwEE
+0013cc2d NSt6__ndk15ctypeIcEE
+0013cc42 NSt6__ndk18numpunctIcEE
+0013cc5a NSt6__ndk18numpunctIwEE
+0013cc72 NSt6__ndk17num_getIcNS_19istreambuf_iteratorIcNS_11char_traitsIcEEEEEE
+0013ccb9 NSt6__ndk19__num_getIcEE
+0013ccd2 NSt6__ndk114__num_get_baseE
+0013ccee NSt6__ndk17num_getIwNS_19istreambuf_iteratorIwNS_11char_traitsIwEEEEEE
+0013cd35 NSt6__ndk19__num_getIwEE
+0013cd4e NSt6__ndk17num_putIcNS_19ostreambuf_iteratorIcNS_11char_traitsIcEEEEEE
+0013cd95 NSt6__ndk19__num_putIcEE
+0013cdae NSt6__ndk114__num_put_baseE
+0013cdca NSt6__ndk17num_putIwNS_19ostreambuf_iteratorIwNS_11char_traitsIwEEEEEE
+0013ce11 NSt6__ndk19__num_putIwEE
+0013ce2a NSt6__ndk18time_getIcNS_19istreambuf_iteratorIcNS_11char_traitsIcEEEEEE
+0013ce72 NSt6__ndk19time_baseE
+0013ce88 NSt6__ndk120__time_get_c_storageIcEE
+0013cead NSt6__ndk18time_getIwNS_19istreambuf_iteratorIwNS_11char_traitsIwEEEEEE
+0013cef5 NSt6__ndk120__time_get_c_storageIwEE
+0013cf1a NSt6__ndk18time_putIcNS_19ostreambuf_iteratorIcNS_11char_traitsIcEEEEEE
+0013cf62 NSt6__ndk110__time_putE
+0013cf7a NSt6__ndk18time_putIwNS_19ostreambuf_iteratorIwNS_11char_traitsIwEEEEEE
+0013cfc2 NSt6__ndk110moneypunctIcLb0EEE
+0013cfe1 NSt6__ndk110money_baseE
+0013cff9 NSt6__ndk110moneypunctIcLb1EEE
+0013d018 NSt6__ndk110moneypunctIwLb0EEE
+0013d037 NSt6__ndk110moneypunctIwLb1EEE
+0013d056 NSt6__ndk19money_getIcNS_19istreambuf_iteratorIcNS_11char_traitsIcEEEEEE
+0013d09f NSt6__ndk111__money_getIcEE
+0013d0bb NSt6__ndk19money_getIwNS_19istreambuf_iteratorIwNS_11char_traitsIwEEEEEE
+0013d104 NSt6__ndk111__money_getIwEE
+0013d120 NSt6__ndk19money_putIcNS_19ostreambuf_iteratorIcNS_11char_traitsIcEEEEEE
+0013d169 NSt6__ndk111__money_putIcEE
+0013d185 NSt6__ndk19money_putIwNS_19ostreambuf_iteratorIwNS_11char_traitsIwEEEEEE
+0013d1ce NSt6__ndk111__money_putIwEE
+0013d1ea NSt6__ndk18messagesIcEE
+0013d202 NSt6__ndk113messages_baseE
+0013d21d NSt6__ndk18messagesIwEE
+0013d237 NSt6__ndk111regex_errorE
+0013d29d St9exception
+0013d2aa St20bad_array_new_length
+0013d2c3 St9bad_alloc
+0013d2d1 St11logic_error
+0013d2e1 St16invalid_argument
+0013d2f6 St12length_error
+0013d307 St12out_of_range
+0013d318 St13runtime_error
+0013d32a St14overflow_error
+0013d33e St9type_info
+0013d34b St8bad_cast
+0013d359 N10__cxxabiv116__shim_type_infoE
+0013d37a N10__cxxabiv117__class_type_infoE
+0013d39c N10__cxxabiv120__si_class_type_infoE
+0013d3c1 N10__cxxabiv121__vmi_class_type_infoE
+0013d556 N12_GLOBAL__N_116itanium_demangle11SpecialNameE
+0013d586 N12_GLOBAL__N_116itanium_demangle4NodeE
+0013d5ae N12_GLOBAL__N_116itanium_demangle21CtorVtableSpecialNameE
+0013d5e8 N12_GLOBAL__N_116itanium_demangle8NameTypeE
+0013d614 N12_GLOBAL__N_116itanium_demangle10ModuleNameE
+0013d643 N12_GLOBAL__N_116itanium_demangle24ForwardTemplateReferenceE
+0013d680 N12_GLOBAL__N_116itanium_demangle10BinaryExprE
+0013d6af N12_GLOBAL__N_116itanium_demangle10PrefixExprE
+0013d6de N12_GLOBAL__N_116itanium_demangle11PostfixExprE
+0013d70e N12_GLOBAL__N_116itanium_demangle18ArraySubscriptExprE
+0013d745 N12_GLOBAL__N_116itanium_demangle10MemberExprE
+0013d774 N12_GLOBAL__N_116itanium_demangle7NewExprE
+0013d79f N12_GLOBAL__N_116itanium_demangle10DeleteExprE
+0013d7ce N12_GLOBAL__N_116itanium_demangle8CallExprE
+0013d7fa N12_GLOBAL__N_116itanium_demangle14ConversionExprE
+0013d82d N12_GLOBAL__N_116itanium_demangle15ConditionalExprE
+0013d861 N12_GLOBAL__N_116itanium_demangle8CastExprE
+0013d88d N12_GLOBAL__N_116itanium_demangle13EnclosingExprE
+0013d8bf N12_GLOBAL__N_116itanium_demangle14IntegerLiteralE
+0013d8f2 N12_GLOBAL__N_116itanium_demangle8BoolExprE
+0013d91e N12_GLOBAL__N_116itanium_demangle16FloatLiteralImplIfEE
+0013d956 N12_GLOBAL__N_116itanium_demangle16FloatLiteralImplIdEE
+0013d98e N12_GLOBAL__N_116itanium_demangle16FloatLiteralImplIeEE
+0013d9c6 N12_GLOBAL__N_116itanium_demangle13StringLiteralE
+0013d9f8 N12_GLOBAL__N_116itanium_demangle15UnnamedTypeNameE
+0013da2c N12_GLOBAL__N_116itanium_demangle26SyntheticTemplateParamNameE
+0013da6b N12_GLOBAL__N_116itanium_demangle21TypeTemplateParamDeclE
+0013daa5 N12_GLOBAL__N_116itanium_demangle32ConstrainedTypeTemplateParamDeclE
+0013daea N12_GLOBAL__N_116itanium_demangle24NonTypeTemplateParamDeclE
+0013db27 N12_GLOBAL__N_116itanium_demangle25TemplateTemplateParamDeclE
+0013db65 N12_GLOBAL__N_116itanium_demangle21TemplateParamPackDeclE
+0013db9f N12_GLOBAL__N_116itanium_demangle15ClosureTypeNameE
+0013dbd3 N12_GLOBAL__N_116itanium_demangle10LambdaExprE
+0013dc02 N12_GLOBAL__N_116itanium_demangle11EnumLiteralE
+0013dc32 N12_GLOBAL__N_116itanium_demangle13FunctionParamE
+0013dc64 N12_GLOBAL__N_116itanium_demangle8FoldExprE
+0013dc90 N12_GLOBAL__N_116itanium_demangle22ParameterPackExpansionE
+0013dccb N12_GLOBAL__N_116itanium_demangle10BracedExprE
+0013dcfa N12_GLOBAL__N_116itanium_demangle15BracedRangeExprE
+0013dd2e N12_GLOBAL__N_116itanium_demangle12InitListExprE
+0013dd5f N12_GLOBAL__N_116itanium_demangle29PointerToMemberConversionExprE
+0013dda1 N12_GLOBAL__N_116itanium_demangle15ExprRequirementE
+0013ddd5 N12_GLOBAL__N_116itanium_demangle15TypeRequirementE
+0013de09 N12_GLOBAL__N_116itanium_demangle17NestedRequirementE
+0013de3f N12_GLOBAL__N_116itanium_demangle12RequiresExprE
+0013de70 N12_GLOBAL__N_116itanium_demangle13SubobjectExprE
+0013dea2 N12_GLOBAL__N_116itanium_demangle19SizeofParamPackExprE
+0013deda N12_GLOBAL__N_116itanium_demangle13NodeArrayNodeE
+0013df0c N12_GLOBAL__N_116itanium_demangle9ThrowExprE
+0013df39 N12_GLOBAL__N_116itanium_demangle13QualifiedNameE
+0013df6b N12_GLOBAL__N_116itanium_demangle8DtorNameE
+0013df97 N12_GLOBAL__N_116itanium_demangle22ConversionOperatorTypeE
+0013dfd2 N12_GLOBAL__N_116itanium_demangle15LiteralOperatorE
+0013e006 N12_GLOBAL__N_116itanium_demangle19GlobalQualifiedNameE
+0013e03e N12_GLOBAL__N_116itanium_demangle19SpecialSubstitutionE
+0013e076 N12_GLOBAL__N_116itanium_demangle27ExpandedSpecialSubstitutionE
+0013e0b6 N12_GLOBAL__N_116itanium_demangle10AbiTagAttrE
+0013e0e5 N12_GLOBAL__N_116itanium_demangle21StructuredBindingNameE
+0013e11f N12_GLOBAL__N_116itanium_demangle12CtorDtorNameE
+0013e150 N12_GLOBAL__N_116itanium_demangle12ModuleEntityE
+0013e181 N12_GLOBAL__N_116itanium_demangle20MemberLikeFriendNameE
+0013e1ba N12_GLOBAL__N_116itanium_demangle10NestedNameE
+0013e1e9 N12_GLOBAL__N_116itanium_demangle9LocalNameE
+0013e216 N12_GLOBAL__N_116itanium_demangle13ParameterPackE
+0013e248 N12_GLOBAL__N_116itanium_demangle12TemplateArgsE
+0013e279 N12_GLOBAL__N_116itanium_demangle20NameWithTemplateArgsE
+0013e2b2 N12_GLOBAL__N_116itanium_demangle20TemplateArgumentPackE
+0013e2eb N12_GLOBAL__N_116itanium_demangle25TemplateParamQualifiedArgE
+0013e329 N12_GLOBAL__N_116itanium_demangle12EnableIfAttrE
+0013e35a N12_GLOBAL__N_116itanium_demangle23ExplicitObjectParameterE
+0013e396 N12_GLOBAL__N_116itanium_demangle16FunctionEncodingE
+0013e3cb N12_GLOBAL__N_116itanium_demangle9DotSuffixE
+0013e3f8 N12_GLOBAL__N_116itanium_demangle12NoexceptSpecE
+0013e429 N12_GLOBAL__N_116itanium_demangle20DynamicExceptionSpecE
+0013e462 N12_GLOBAL__N_116itanium_demangle12FunctionTypeE
+0013e493 N12_GLOBAL__N_116itanium_demangle13ObjCProtoNameE
+0013e4c5 N12_GLOBAL__N_116itanium_demangle17VendorExtQualTypeE
+0013e4fb N12_GLOBAL__N_116itanium_demangle8QualTypeE
+0013e527 N12_GLOBAL__N_116itanium_demangle15TransformedTypeE
+0013e55b N12_GLOBAL__N_116itanium_demangle12BinaryFPTypeE
+0013e58c N12_GLOBAL__N_116itanium_demangle10BitIntTypeE
+0013e5bb N12_GLOBAL__N_116itanium_demangle20PostfixQualifiedTypeE
+0013e5f4 N12_GLOBAL__N_116itanium_demangle15PixelVectorTypeE
+0013e628 N12_GLOBAL__N_116itanium_demangle10VectorTypeE
+0013e657 N12_GLOBAL__N_116itanium_demangle9ArrayTypeE
+0013e684 N12_GLOBAL__N_116itanium_demangle19PointerToMemberTypeE
+0013e6bc N12_GLOBAL__N_116itanium_demangle22ElaboratedTypeSpefTypeE
+0013e6f7 N12_GLOBAL__N_116itanium_demangle11PointerTypeE
+0013e727 N12_GLOBAL__N_116itanium_demangle13ReferenceTypeE
+001569b9 zPLR
+00376d60 (%a %b %d %H:%M:%S %Y
+.comment::00000000 Linker: LLD 19.0.0
+.comment::00000014 Android (13624864, +pgo, +bolt, +lto, +mlgo, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)
+.comment::000000cc Android clang version 19.0.0 (https://github.com/HomuHomu833/llvm-custom 0faa4120fe88d652dee572714f45b6924b026f8b)
+.shstrtab::00000001 .init_array
+.shstrtab::0000000d .fini_array
+.shstrtab::00000019 .text
+.shstrtab::0000001f .got
+.shstrtab::00000024 .comment
+.shstrtab::0000002d .note.android.ident
+.shstrtab::00000041 .got.plt
+.shstrtab::0000004a .rela.plt
+.shstrtab::00000054 .bss
+.shstrtab::00000059 .dynstr
+.shstrtab::00000061 .eh_frame_hdr
+.shstrtab::0000006f .gnu.version_r
+.shstrtab::0000007e .data.rel.ro
+.shstrtab::0000008b .rela.dyn
+.shstrtab::00000095 .gnu.version
+.shstrtab::000000a2 .dynsym
+.shstrtab::000000aa .gnu.hash
+.shstrtab::000000b4 .relro_padding
+.shstrtab::000000c3 .eh_frame
+.shstrtab::000000cd .gcc_except_table
+.shstrtab::000000df __lcxx_override
+.shstrtab::000000ef .note.gnu.build-id
+.shstrtab::00000102 .dynamic
+.shstrtab::0000010b .shstrtab
+.shstrtab::00000115 .rodata
+.shstrtab::0000011d .data

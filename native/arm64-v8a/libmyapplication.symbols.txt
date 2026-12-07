@@ -1,0 +1,250 @@
+# exports
+0013a8c0 _ZTSNSt6__ndk117bad_function_callE
+0013a8c0 std::__ndk1::bad_function_call::typeinfo-name
+001664c0 _FINI_1
+001664d8 _FINI_0
+00166520 Java_com_nexa_1kitsune_CapcutActivity_getDaftarEfek
+00166720 Java_com_nexa_1kitsune_CapcutActivity_dapatkanIdRahasia
+00166884 Java_com_nexa_1kitsune_CapcutActivity_samarkanJudul
+00166a88 Java_com_nexa_1kitsune_CapcutActivity_initCacheAndLoadAll
+001672bc Java_com_nexa_1kitsune_CapcutActivity_getCachedJson
+001673e4 Java_com_nexa_1kitsune_CapcutActivity_nativeInjectData
+00167b34 Java_com_nexa_1kitsune_NexSyncActivity_initRootWarmup
+00167b80 Java_com_nexa_1kitsune_NexSyncActivity_nativeReadRootFile
+00167ce4 Java_com_nexa_1kitsune_NexSyncActivity_scanSources
+00168014 Java_com_nexa_1kitsune_NexSyncActivity_scanTargets
+00168344 Java_com_nexa_1kitsune_NexSyncActivity_nativeExecuteSync
+00168d70 Java_com_nexa_1kitsune_NexSyncActivity_nativeJalankanTransplantasi
+0016a0d8 Java_com_nexa_1kitsune_AutoJJActivity_nativeJalankanSinkronisasi
+0017058c Java_com_nexa_1kitsune_AutoJJActivity_scanTargets
+00170590 Java_com_nexa_1kitsune_AutoJJActivity_nativeReadRootFile
+00170594 Java_com_nexa_1kitsune_AutoJJActivity_nativeExecuteSync
+00170598 Java_com_nexa_1kitsune_DraftCleaner_bersihkanDraftNative
+00170790 Java_com_nexa_1kitsune_DaftarProyekActivity_initRootWarmup
+001707dc Java_com_nexa_1kitsune_DaftarProyekActivity_scanTargets
+001707e0 Java_com_nexa_1kitsune_TimeLineActivity_initTimelineNative
+00170cc0 Java_com_nexa_1kitsune_TimeLineActivity_getBeatsNative
+0018ba5c Java_com_nexa_1kitsune_CurveNative_sampleNative
+0018be2c Java_com_nexa_1kitsune_CurveNative_evaluateNative
+0018bf48 Java_com_nexa_1kitsune_CurveNative_pathLengthNative
+0018c220 Java_com_nexa_1kitsune_MediaHelper_nativeGetMediaPaths
+0018cbcc Java_com_nexa_1kitsune_MediaHelper_nativeReplaceMedia
+0018d4cc Java_com_nexa_1kitsune_MediaHelper_nativeReadRootFile
+0018d5f0 Java_com_nexa_1kitsune_MediaHelper_nativeExecuteRoot
+0018dd08 Java_com_nexa_1kitsune_MediaHelper_nativeReplaceMediaBatch
+0018ee08 Java_com_nexa_1kitsune_RootEngine_nativeCekAksesRoot
+0018ee3c Java_com_nexa_1kitsune_RootEngine_nativeCopyFileDenganRoot
+0018f2fc Java_com_nexa_1kitsune_EditorEfekPopup_nativeInitEditor
+001917e0 Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetParameterIds
+0019256c Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetParameterNames
+00193a64 Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetParameterValues
+001951d4 Java_com_nexa_1kitsune_EditorEfekPopup_nativeUpdateParameter
+001975ac Java_com_nexa_1kitsune_EditorEfekPopup_nativeSaveChanges
+00197744 Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetInterpolatedValues
+00198bb0 Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetKeyframeOffsets
+00199440 Java_com_nexa_1kitsune_EditorEfekPopup_nativeDeleteKeyframe
+00199ea4 Java_com_nexa_1kitsune_EditorEfekPopup_nativeAddKeyframe
+00199ea8 Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetEffectHash
+0019a34c Java_com_nexa_1kitsune_EditorEfekPopup_nativeGetCurrentCurve
+0019b8d0 Java_com_nexa_1kitsune_EditorEfekPopup_nativeUpdateKeyframeCurve
+0019e090 Java_com_nexa_1kitsune_TimeLineActivity_getRenderDataNative
+001a1b48 Java_com_nexa_1kitsune_TimeLineActivity_initTimelineAsyncNative
+001a1d84 Java_com_nexa_1kitsune_SettingPresetDialog_nativeGetPresetConfig
+001a474c Java_com_nexa_1kitsune_SettingPresetDialog_nativeUpdatePresetConfig
+001a5444 Java_com_nexa_1kitsune_EditorEfekPopup_nativeApplyPreset
+001b3a34 _INIT_2
+001b4f04 Java_com_nexa_1kitsune_SettingsActivity_setAndValidateAccessModeNative
+001b52c8 Java_com_nexa_1kitsune_SettingsActivity_getCapCutFilesDirNative
+001c9904 _INIT_3
+001ca7f0 Java_com_nexa_1kitsune_WelcomeActivity_alfamartDiGangPerempatan
+001ca888 Java_com_nexa_1kitsune_WelcomeActivity_makanSeblakMangKosong5k
+001cbe1c Java_com_nexa_1kitsune_HomeActivity_bayarParkirDuaRibu
+001cbe30 Java_com_nexa_1kitsune_HomeActivity_cariAlamatTukangBakso
+001f6f00 _INIT_4
+002042ac _INIT_5
+002042d0 Java_com_nexa_1kitsune_amTcc_NativeInjectorEngine_setWaveTemplateDir
+00211344 _INIT_6
+00241bec _INIT_7
+00261edc _INIT_8
+002796a8 _INIT_9
+002c2c50 Java_com_nexa_1kitsune_amTcc_NativeInjectorEngine_setKonfigurasiJson
+002c39ac Java_com_nexa_1kitsune_amTcc_NativeInjectorEngine_bacaDaftarFotoXml
+002c3a4c Java_com_nexa_1kitsune_amTcc_NativeInjectorEngine_prosesSuntikMagic
+002c4ca8 Java_com_nexa_1kitsune_amTcc_NativeInjectorEngine_prosesSuntikMagicDenganFoto
+002c510c Java_com_nexa_1kitsune_amTcc_NativeInjectorEngine_suntikSoundManual
+002c6074 _INIT_10
+003120c4 _INIT_11
+003120f0 Java_com_nexa_1kitsune_TimeLineActivity_nativeCopyEffectData
+00315360 Java_com_nexa_1kitsune_TimeLineActivity_nativePasteEffectData
+00321e60 _INIT_12
+00362b30 _INIT_0
+00362e74 _INIT_1
+0036b950 _ZTINSt6__ndk117bad_function_callE
+0036b950 std::__ndk1::bad_function_call::typeinfo
+0036b968 _ZTVNSt6__ndk117bad_function_callE
+0036b968 std::__ndk1::bad_function_call::vtable
+0036bac8 _ZTVNSt6__ndk111__end_stateIcEE
+0036bac8 std::__ndk1::__end_state<char>::vtable
+0036baf8 _ZTVNSt6__ndk120__shared_ptr_pointerIPNS_13__empty_stateIcEENS_10shared_ptrIS2_E27__shared_ptr_default_deleteIS2_S2_EENS_9allocatorIS2_EEEE
+0036baf8 std::__ndk1::__shared_ptr_pointer<std::__ndk1::__empty_state<char>*,std::__ndk1::shared_ptr<std::__ndk1::__empty_state<char>>::__shared_ptr_default_delete<std::__ndk1::__empty_state<char>,std::__ndk1::__empty_state<char>>,std::__ndk1::allocator<std::__ndk1::__empty_state<char>>>::vtable
+0036bb30 _ZTVNSt6__ndk113__empty_stateIcEE
+0036bb30 std::__ndk1::__empty_state<char>::vtable
+0036bb60 _ZTVNSt6__ndk116__owns_one_stateIcEE
+0036bb60 std::__ndk1::__owns_one_state<char>::vtable
+0036bb90 _ZTVNSt6__ndk120__l_anchor_multilineIcEE
+0036bb90 std::__ndk1::__l_anchor_multiline<char>::vtable
+0036bbc0 _ZTVNSt6__ndk120__r_anchor_multilineIcEE
+0036bbc0 std::__ndk1::__r_anchor_multiline<char>::vtable
+0036bbf0 _ZTVNSt6__ndk115__word_boundaryIcNS_12regex_traitsIcEEEE
+0036bbf0 std::__ndk1::__word_boundary<char,std::__ndk1::regex_traits<char>>::vtable
+0036bc20 _ZTVNSt6__ndk111__lookaheadIcNS_12regex_traitsIcEEEE
+0036bc20 std::__ndk1::__lookahead<char,std::__ndk1::regex_traits<char>>::vtable
+0036bc50 _ZTVNSt6__ndk123__match_any_but_newlineIcEE
+0036bc50 std::__ndk1::__match_any_but_newline<char>::vtable
+0036bc80 _ZTVNSt6__ndk118__match_char_icaseIcNS_12regex_traitsIcEEEE
+0036bc80 std::__ndk1::__match_char_icase<char,std::__ndk1::regex_traits<char>>::vtable
+0036bcb0 _ZTVNSt6__ndk120__match_char_collateIcNS_12regex_traitsIcEEEE
+0036bcb0 std::__ndk1::__match_char_collate<char,std::__ndk1::regex_traits<char>>::vtable
+0036bce0 _ZTVNSt6__ndk112__match_charIcEE
+0036bce0 std::__ndk1::__match_char<char>::vtable
+0036bd10 _ZTVNSt6__ndk116__back_ref_icaseIcNS_12regex_traitsIcEEEE
+0036bd10 std::__ndk1::__back_ref_icase<char,std::__ndk1::regex_traits<char>>::vtable
+0036bd40 _ZTVNSt6__ndk118__back_ref_collateIcNS_12regex_traitsIcEEEE
+0036bd40 std::__ndk1::__back_ref_collate<char,std::__ndk1::regex_traits<char>>::vtable
+0036bd70 _ZTVNSt6__ndk110__back_refIcEE
+0036bd70 std::__ndk1::__back_ref<char>::vtable
+0036bda0 _ZTVNSt6__ndk120__bracket_expressionIcNS_12regex_traitsIcEEEE
+0036bda0 std::__ndk1::__bracket_expression<char,std::__ndk1::regex_traits<char>>::vtable
+0036bdd0 _ZTVNSt6__ndk128__begin_marked_subexpressionIcEE
+0036bdd0 std::__ndk1::__begin_marked_subexpression<char>::vtable
+0036be00 _ZTVNSt6__ndk126__end_marked_subexpressionIcEE
+0036be00 std::__ndk1::__end_marked_subexpression<char>::vtable
+0036be30 _ZTVNSt6__ndk16__loopIcEE
+0036be30 std::__ndk1::__loop<char>::vtable
+0036be60 _ZTVNSt6__ndk117__owns_two_statesIcEE
+0036be60 std::__ndk1::__owns_two_states<char>::vtable
+0036be90 _ZTVNSt6__ndk117__repeat_one_loopIcEE
+0036be90 std::__ndk1::__repeat_one_loop<char>::vtable
+0036bec0 _ZTVNSt6__ndk111__alternateIcEE
+0036bec0 std::__ndk1::__alternate<char>::vtable
+0036bef0 _ZTVNSt6__ndk121__empty_non_own_stateIcEE
+0036bef0 std::__ndk1::__empty_non_own_state<char>::vtable
+0036bf20 _ZTVNSt6__ndk111__match_anyIcEE
+0036bf20 std::__ndk1::__match_any<char>::vtable
+# imports
+<EXTERNAL>::__cxa_finalize
+<EXTERNAL>::__cxa_atexit
+<EXTERNAL>::__register_atfork
+<EXTERNAL>::__stack_chk_fail
+<EXTERNAL>::memcmp
+<EXTERNAL>::strlen
+<EXTERNAL>::memmove
+<EXTERNAL>::memcpy
+<EXTERNAL>::memchr
+<EXTERNAL>::system
+<EXTERNAL>::localeconv
+<EXTERNAL>::memset
+<EXTERNAL>::__strlen_chk
+<EXTERNAL>::strtod
+<EXTERNAL>::__vsnprintf_chk
+<EXTERNAL>::ldexp
+<EXTERNAL>::pthread_create
+<EXTERNAL>::pthread_setspecific
+<EXTERNAL>::stat
+<EXTERNAL>::mkdir
+<EXTERNAL>::popen
+<EXTERNAL>::fgets
+<EXTERNAL>::pclose
+<EXTERNAL>::chmod
+<EXTERNAL>::remove
+<EXTERNAL>::exp2f
+<EXTERNAL>::sinf
+<EXTERNAL>::fopen
+<EXTERNAL>::strstr
+<EXTERNAL>::__strchr_chk
+<EXTERNAL>::fclose
+<EXTERNAL>::fread
+<EXTERNAL>::__android_log_print
+<EXTERNAL>::sincos
+<EXTERNAL>::vsnprintf
+<EXTERNAL>::time
+<EXTERNAL>::localtime_r
+<EXTERNAL>::fprintf
+<EXTERNAL>::fmod
+<EXTERNAL>::atan2f
+<EXTERNAL>::wmemchr
+<EXTERNAL>::remainder
+<EXTERNAL>::sin
+<EXTERNAL>::cos
+<EXTERNAL>::atan2
+<EXTERNAL>::hypot
+<EXTERNAL>::fgetc
+<EXTERNAL>::fseek
+<EXTERNAL>::strftime
+<EXTERNAL>::pow
+<EXTERNAL>::pthread_mutex_lock
+<EXTERNAL>::pthread_mutex_unlock
+<EXTERNAL>::wcslen
+<EXTERNAL>::__errno
+<EXTERNAL>::strtol
+<EXTERNAL>::strtoul
+<EXTERNAL>::strtoll
+<EXTERNAL>::strtof
+<EXTERNAL>::snprintf
+<EXTERNAL>::strerror_r
+<EXTERNAL>::abort
+<EXTERNAL>::pthread_mutex_destroy
+<EXTERNAL>::pthread_cond_broadcast
+<EXTERNAL>::pthread_cond_wait
+<EXTERNAL>::pthread_getspecific
+<EXTERNAL>::pthread_detach
+<EXTERNAL>::nanosleep
+<EXTERNAL>::pthread_key_create
+<EXTERNAL>::open
+<EXTERNAL>::close
+<EXTERNAL>::read
+<EXTERNAL>::realloc
+<EXTERNAL>::free
+<EXTERNAL>::malloc
+<EXTERNAL>::fwrite
+<EXTERNAL>::fseeko
+<EXTERNAL>::ftello
+<EXTERNAL>::fflush
+<EXTERNAL>::newlocale
+<EXTERNAL>::uselocale
+<EXTERNAL>::vsscanf
+<EXTERNAL>::strftime_l
+<EXTERNAL>::mbsrtowcs
+<EXTERNAL>::sscanf
+<EXTERNAL>::vasprintf
+<EXTERNAL>::freelocale
+<EXTERNAL>::iswlower_l
+<EXTERNAL>::wcsnrtombs
+<EXTERNAL>::wcrtomb
+<EXTERNAL>::mbsnrtowcs
+<EXTERNAL>::mbrtowc
+<EXTERNAL>::mbtowc
+<EXTERNAL>::__ctype_get_mb_cur_max
+<EXTERNAL>::mbrlen
+<EXTERNAL>::strcmp
+<EXTERNAL>::strtoll_l
+<EXTERNAL>::strtoull_l
+<EXTERNAL>::strtold_l
+<EXTERNAL>::syscall
+<EXTERNAL>::vfprintf
+<EXTERNAL>::fputc
+<EXTERNAL>::android_set_abort_message
+<EXTERNAL>::openlog
+<EXTERNAL>::syslog
+<EXTERNAL>::closelog
+<EXTERNAL>::posix_memalign
+<EXTERNAL>::__cxa_thread_atexit_impl
+<EXTERNAL>::pthread_once
+<EXTERNAL>::pthread_key_delete
+<EXTERNAL>::getauxval
+<EXTERNAL>::__system_property_get
+<EXTERNAL>::strncmp
+<EXTERNAL>::pthread_rwlock_wrlock
+<EXTERNAL>::pthread_rwlock_unlock
+<EXTERNAL>::dl_iterate_phdr
+<EXTERNAL>::pthread_rwlock_rdlock

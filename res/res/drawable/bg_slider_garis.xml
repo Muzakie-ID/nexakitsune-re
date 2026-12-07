@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="40dp"
+    android:width="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="40">
+    <path
+        android:pathData="M10,10 v20 M20,10 v20 M30,10 v20 M40,10 v20 M50,10 v20 M60,10 v20 M70,10 v20 M80,10 v20 M90,10 v20 M110,10 v20 M120,10 v20 M130,10 v20 M140,10 v20 M150,10 v20 M160,10 v20 M170,10 v20 M180,10 v20 M190,10 v20"
+        android:strokeColor="#555555"
+        android:strokeWidth="1.5"/>
+</vector>

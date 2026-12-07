@@ -1,0 +1,146 @@
+NexaKitsune 1.0: verdict
+========================
+
+Summary
+-------
+
+The sample is a CapCut / Alight Motion editing helper built on a fork
+of the BlackBox virtual app engine. It is not classic malware: there is
+no credential theft, no SMS or contact access in app code, no dynamic
+code download, no C2 channel, and neither native library imports a
+socket API. Three behaviours are undisclosed and matter to a user
+(F1 to F3). F4 is an inherited attack surface we did not test, F5 is
+the app protecting itself.
+
+Findings
+--------
+
+F1. Silent crash telemetry to a Telegram chat            impact: HIGH
+
+  Where   java/top/niunaijun/blackbox/utils/SimpleCrashFix.java:28-53
+          java/top/niunaijun/blackbox/BlackBoxCore.java:805-834, 2022
+          java/top/niunaijun/blackbox/utils/LogSender.java:14
+          java/top/niunaijun/blackbox/app/configuration/
+              ClientConfiguration.java:9
+  What    Any uncaught exception, and five classes of "recovered"
+          exception (null context, GMS, WebView, AttributionSource,
+          social media app), call BlackBoxCore.sendLogs(). It writes
+          device build info plus the full output of
+          "logcat -d -v threadtime" to a temp file and POSTs it to
+          https://logs-sender-api.vercel.app/api/-1003719573856/upload.
+          The chat id is a hardcoded default in the base class. The
+          app's subclass o2/o1.java does not override it, so the
+          feature is always on.
+  Why     logcat without READ_LOGS returns the caller UID's buffer.
+          Guest apps run in the host UID, so CapCut's own log lines
+          are part of the upload. Whatever CapCut logs (account
+          state, URLs, file names, tokens if it ever logs them) leaves
+          the device. There is no consent prompt and no setting. The
+          user only sees a "BlackBox Log Upload" notification or toast
+          after the upload is done.
+
+F2. Device binding through an open Firebase RTDB         impact: MEDIUM
+
+  Where   java/com/nexa_kitsune/WelcomeActivity.java:61-90, 151-156
+          java/o2/u2.java:65-76
+          native/arm64-v8a/libmyapplication.c
+              Java_com_nexa_1kitsune_WelcomeActivity_* (0x1ca7f0,
+              0x1ca888)
+  What    The licence key is checked against
+          https://keamanan-d6151-default-rtdb.firebaseio.com/ with no
+          auth token. On first activation the app PUTs Settings.Secure
+          ANDROID_ID into keys/<key>/hwid. The base URL is XOR-0x5a
+          obfuscated in native code to hide it from string scans.
+  Why     ANDROID_ID is a per-app-signing-key, per-user identifier on
+          Android 8+, so the exposure is limited to this developer.
+          The database must accept unauthenticated access to that
+          path, so other parties who know or guess a key can read or
+          overwrite the binding.
+
+F3. Root shell over CapCut data                          impact: MEDIUM
+
+  Where   native.txt section "Shell commands"
+  What    In root mode (/data/data/com.nexa_kitsune/files/.access_mode
+          contains "ROOT") the native code runs su -mm -c with
+          strings built from draft paths, including a loop that runs
+          rm -rf on every CapCut draft folder lacking <name>/<name>.json
+          (DraftCleaner.bersihkanDraftNative). Java runs that sweep
+          automatically after every successful AutoJJ, NexSync,
+          MediaHelper and Alight Motion operation, not only from a
+          button. Paths are wrapped in
+          double quotes only, and TARGET= is assigned unquoted. A path
+          containing a quote, a space or $() is interpreted by the
+          root shell.
+  Why     Data loss of CapCut drafts is possible. Injection needs a
+          crafted draft folder name, which requires write access to
+          CapCut's private storage, so it is not remotely exploitable.
+
+F4. Exported proxy components                           impact: UNTESTED
+
+  Where   res/AndroidManifest.xml, blackbox.txt section 5
+  What    300 BlackBox stub components are exported with no
+          permission, among them 50 content providers
+          (com.nexa_kitsune.proxy_content_provider_0..49).
+  Why     Any app on the phone can start or query them. They proxy
+          into guest components, so a malicious app might reach
+          CapCut data inside the sandbox. Inherited from BlackBox.
+          We did not test exploitability.
+
+F5. Anti-tamper with silent sabotage                     impact: LOW
+
+  Where   native FUN_001cb0a4 (0x1cb0a4), cariAlamatTukangBakso
+          (0x1cbe30)
+  What    SHA-256 of the first 0x19000 bytes of the installed APK is
+          compared with 517ff9e5...508ecf27. On mismatch every tool
+          opens BoxActivity after a random 0..7000 ms sleep, and the
+          licence verdict never reports SEBLAK_PEDAS with time left.
+  Why     Not harmful to the user. Documented so a repacked build is
+          not mistaken for a bug.
+
+Non-findings
+------------
+
+  - Permission list (306 entries, SMS, contacts, call log, location):
+    BlackBox manifest template, see permissions.txt. App code never
+    calls SmsManager, ContactsContract, AccountManager or
+    TelephonyManager. The only LocationManager use outside the engine
+    is AppCompat's TwilightManager (java/f/c.java:290), which reads the
+    last known location for automatic night mode if, and only if, the
+    location permission was granted.
+  - ProxyVpnService: disabled (isUseVpnNetwork() returns false). Even
+    when enabled it only routes the host package and never reads the
+    tun fd. It cannot intercept other apps.
+  - hideRoot: disabled (isHideRoot() returns false). It only remaps
+    ten su paths inside the sandbox.
+  - hideXposed: JNI exists in libblackbox.so, no Java caller.
+  - BlackBoxCore.startLogcat(): no caller.
+  - TikTok OAuth WebView: shows tiktok.com authorize pages in a
+    dialog and hands the capcut.net redirect to the guest. It enables
+    cookies but never reads them and injects no JavaScript.
+  - Java_com_nexa_1kitsune_CapcutActivity_*: exported, but the class
+    is not in the dex. Dead code from an older build.
+  - Alight Motion download: uses Alight's public cloud function and
+    storage bucket to fetch shared projects. It sends only the
+    project uid/pid from the share link.
+
+Recommendations
+---------------
+
+  1. Do not sign into a valuable TikTok/CapCut account inside the app.
+     Assume CapCut log output has been sent to the Telegram chat.
+  2. If you used it while logged in, sign out of other sessions in
+     the CapCut / TikTok account settings and change the password.
+  3. Prefer non-root mode. Back up
+     /data/data/com.lemon.lvoverseas/files/newdrafts before any
+     sync or import, because each one ends with the draft sweep.
+  4. Block logs-sender-api.vercel.app with a DNS blocker if you keep
+     using the app.
+
+Not verified
+------------
+
+  - Runtime traffic (no device attached).
+  - Database rules of keamanan-d6151 and the Vercel relay behaviour
+    (not queried, out of scope and not authorised).
+  - armeabi-v7a libraries were not decompiled. Exported symbol sets
+    match arm64-v8a.

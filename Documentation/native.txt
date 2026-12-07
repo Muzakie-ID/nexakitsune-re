@@ -1,0 +1,285 @@
+Native libraries
+================
+
+  file                          bytes    functions  role
+  ----------------------------  -------  ---------  ---------------------
+  libmyapplication.so arm64     2553736  1951       app logic, licence,
+                                                    CapCut draft engine
+  libmyapplication.so armv7a    1810864  -          same JNI export set
+  libblackbox.so arm64           331344   451       BlackBox runtime
+  libblackbox.so armv7a          209268  -          not decompiled
+
+  Ghidra 12.2 headless decompiled every function of both arm64
+  libraries with no failure. Output is in native/arm64-v8a/:
+  <lib>.c (functions in address order, each headed by
+  "/* <address> <name> */"), <lib>.symbols.txt, <lib>.strings.txt.
+
+  Addresses in this repository are Ghidra addresses. Ghidra maps the
+  file at image base 0x100000 and the first PT_LOAD has vaddr 0 at
+  offset 0, so:
+
+      file offset = vaddr = Ghidra address - 0x100000
+
+  Neither library imports socket, connect, getaddrinfo, a TLS library
+  or an HTTP library. libmyapplication.so imports system() and
+  popen(). Static symbols are stripped. JNI exports keep their names.
+
+  The armv7a libmyapplication.so exports the same 63 Java_* symbols
+  as arm64 (checked with nm and diff).
+
+
+libmyapplication.so
+===================
+
+Toolchain strings: Android clang 19.0.1 (r530567e) and a custom
+"HomuHomu833/llvm-custom" clang 19.0.0. libc++ and libc++abi are
+linked statically, so most of the 1951 functions are library code
+(iostream, locale, nlohmann::json, exception handling). The JNI entry
+points sit in 0x166520..0x1cbe30, 0x2042d0, 0x2c2c50..0x2c510c and
+0x3120f0..0x315360.
+
+
+1. JNI exports
+--------------
+
+  "java" column: called = declared in Java and called, no decl = the
+  symbol exists but no Java class declares it. Generated from nm and
+  a scan of java/.
+
+  ghidra    class.method                                       java
+  --------  -------------------------------------------------  ------
+  00170594  AutoJJActivity.nativeExecuteSync                   called
+  0016a0d8  AutoJJActivity.nativeJalankanSinkronisasi          called
+  00170590  AutoJJActivity.nativeReadRootFile                  called
+  0017058c  AutoJJActivity.scanTargets                         called
+  00166720  CapcutActivity.dapatkanIdRahasia                   no decl
+  001672bc  CapcutActivity.getCachedJson                       no decl
+  00166520  CapcutActivity.getDaftarEfek                       no decl
+  00166a88  CapcutActivity.initCacheAndLoadAll                 no decl
+  001673e4  CapcutActivity.nativeInjectData                    no decl
+  00166884  CapcutActivity.samarkanJudul                       no decl
+  0018be2c  CurveNative.evaluateNative                         called
+  0018bf48  CurveNative.pathLengthNative                       no decl
+  0018ba5c  CurveNative.sampleNative                           called
+  00170790  DaftarProyekActivity.initRootWarmup                called
+  001707dc  DaftarProyekActivity.scanTargets                   called
+  00170598  DraftCleaner.bersihkanDraftNative                  called
+  00199ea4  EditorEfekPopup.nativeAddKeyframe                  called
+  001a5444  EditorEfekPopup.nativeApplyPreset                  called
+  00199440  EditorEfekPopup.nativeDeleteKeyframe               called
+  0019a34c  EditorEfekPopup.nativeGetCurrentCurve              called
+  00199ea8  EditorEfekPopup.nativeGetEffectHash                called
+  00197744  EditorEfekPopup.nativeGetInterpolatedValues        called
+  00198bb0  EditorEfekPopup.nativeGetKeyframeOffsets           called
+  001917e0  EditorEfekPopup.nativeGetParameterIds              called
+  0019256c  EditorEfekPopup.nativeGetParameterNames            called
+  00193a64  EditorEfekPopup.nativeGetParameterValues           called
+  0018f2fc  EditorEfekPopup.nativeInitEditor                   called
+  001975ac  EditorEfekPopup.nativeSaveChanges                  called
+  0019b8d0  EditorEfekPopup.nativeUpdateKeyframeCurve          called
+  001951d4  EditorEfekPopup.nativeUpdateParameter              called
+  001cbe1c  HomeActivity.bayarParkirDuaRibu                    called
+  001cbe30  HomeActivity.cariAlamatTukangBakso                 called
+  0018d5f0  MediaHelper.nativeExecuteRoot                      called
+  0018c220  MediaHelper.nativeGetMediaPaths                    called
+  0018d4cc  MediaHelper.nativeReadRootFile                     called
+  0018cbcc  MediaHelper.nativeReplaceMedia                     no decl
+  0018dd08  MediaHelper.nativeReplaceMediaBatch                called
+  00167b34  NexSyncActivity.initRootWarmup                     called
+  00168344  NexSyncActivity.nativeExecuteSync                  called
+  00168d70  NexSyncActivity.nativeJalankanTransplantasi        called
+  00167b80  NexSyncActivity.nativeReadRootFile                 called
+  00167ce4  NexSyncActivity.scanSources                        called
+  00168014  NexSyncActivity.scanTargets                        called
+  0018ee08  RootEngine.nativeCekAksesRoot                      called
+  0018ee3c  RootEngine.nativeCopyFileDenganRoot                called
+  001a1d84  SettingPresetDialog.nativeGetPresetConfig          called
+  001a474c  SettingPresetDialog.nativeUpdatePresetConfig       called
+  001b52c8  SettingsActivity.getCapCutFilesDirNative           no decl
+  001b4f04  SettingsActivity.setAndValidateAccessModeNative    called
+  00170cc0  TimeLineActivity.getBeatsNative                    called
+  0019e090  TimeLineActivity.getRenderDataNative               called
+  001a1b48  TimeLineActivity.initTimelineAsyncNative           called
+  001707e0  TimeLineActivity.initTimelineNative                no decl
+  003120f0  TimeLineActivity.nativeCopyEffectData              called
+  00315360  TimeLineActivity.nativePasteEffectData             called
+  001ca7f0  WelcomeActivity.alfamartDiGangPerempatan           called
+  001ca888  WelcomeActivity.makanSeblakMangKosong5k            called
+  002c39ac  amTcc.NativeInjectorEngine.bacaDaftarFotoXml       called
+  002c3a4c  amTcc.NativeInjectorEngine.prosesSuntikMagic       called
+  002c4ca8  amTcc.NativeInjectorEngine.prosesSuntikMagicDenganFoto  called
+  002c2c50  amTcc.NativeInjectorEngine.setKonfigurasiJson      called
+  002042d0  amTcc.NativeInjectorEngine.setWaveTemplateDir      called
+  002c510c  amTcc.NativeInjectorEngine.suntikSoundManual       called
+
+  The three AutoJJActivity methods at 0x17058c, 0x170590 and
+  0x170594 are 4-byte stubs, each a single "b" to the NexSyncActivity
+  method of the same name. CapcutActivity has no Java class in this
+  build. Its exports are leftovers of an older version.
+
+
+2. Obfuscated constants
+-----------------------
+
+  Decoded by tools/consts.py.
+
+  what                 Ghidra address          encoding / value
+  -------------------  ----------------------  -----------------------
+  licence base URL     0x132220, 0x132340,     XOR 0x5a, 52 bytes,
+                       0x1322e0, 0x1325c0      stops at decoded NUL
+                       -> https://keamanan-d6151-default-rtdb
+                          .firebaseio.com/
+  JSON keys            0x132780 + 'f'          "aktif"
+                       0x1326f8 + "at"         "expired_at"
+                       0x132698                "hwid"
+  APK path needles     0x132450, 0x132548      "com.nexa_kitsune", ".apk"
+  APK SHA-256          0x1350fc                517ff9e52f71e308...
+                                               ...52d5313d508ecf27
+  activity names       0x1322a0, 0x132390,     ".AutoJJActivity",
+                       0x13240f                ".DaftarProyekAct",
+                                               ".amTcc.AmActivit"
+  tamper delay         0x1326d8                int32 pair {0, 7000}
+
+  The method names themselves are the other layer of obfuscation:
+  alfamartDiGangPerempatan, makanSeblakMangKosong5k,
+  bayarParkirDuaRibu, cariAlamatTukangBakso, and the verdict tokens
+  WARUNG_TUTUP, KUAH_BASI, TAMBAH_KERUPUK, SEBLAK_PEDAS. See
+  licensing.txt.
+
+
+3. Global state
+---------------
+
+  Ghidra addr  meaning                    written by
+  -----------  -------------------------  ----------------------------
+  0x3770d8     LICENSED (byte)            makanSeblakMangKosong5k
+  0x3770dc     TAMPER (byte)              FUN_001cb0a4
+  0x3770e0     MT19937 state, 624 words   cariAlamatTukangBakso
+  0x376aec     cached access mode         FUN_001b40f0
+               (-1 unread, 0, 1)
+  0x376e48     static set of two effect   AutoJJ sync, first use
+               resource ids
+
+  LICENSED is reached through the GOT slot 0x372190
+  (R_AARCH64_RELATIVE -> vaddr 0x2770d8). 15 JNI functions read it
+  and return "ERROR: Akses tidak sah!", false or an empty result
+  when it is 0. The two initRootWarmup functions read it directly.
+
+
+4. Shell layer
+--------------
+
+  Mode. FUN_001b40f0 reads /data/data/com.nexa_kitsune/files/
+  .access_mode once and caches it. "ROOT" means root mode, anything
+  else (the app writes "NON_ROOT") means sandbox mode.
+
+  Command prefix chosen by the callers and FUN_001b4e20:
+
+      ROOT       su -mm -c '<cmd>'     mount-master namespace
+                 su -c '<cmd>'         fallback
+      NON_ROOT   sh -c '<cmd>'
+
+  The string is then handed to system() or popen(cmd, "r").
+
+  system() call sites:
+
+      function                                      command
+      --------------------------------------------  ---------------------
+      NexSync/DaftarProyek initRootWarmup           su -mm -c 'echo ROOT_OK'
+      RootEngine.nativeCekAksesRoot                 su -mm -c 'id'
+      SettingsActivity.setAndValidateAccessMode     su -c 'id | grep uid=0'
+                                                      > /dev/null 2>&1
+      RootEngine.nativeCopyFileDenganRoot           cp -f A B && chmod 777 B
+      NexSyncActivity.nativeExecuteSync             cp -f A B && chmod 666 B
+                                                      && rm -f A, and
+                                                    rm -f <draft>/attachment/
+                                                      patch/mini_draft.json
+      FUN_001b65e0 (shared writer: TimeLine paste,  cp -f <cache>/nexa_write_tmp_*
+        Editor save, AM injector, sound inject)       B && chmod 666 B
+                                                      && rm -f <tmp>
+      DraftCleaner.bersihkanDraftNative             draft sweep, below
+      MediaHelper.nativeExecuteRoot                 string from Java
+      CapcutActivity.nativeInjectData               (dead)
+
+  popen() readers: FUN_001b6224, FUN_001baa50 (used by NexSync
+  scanSources / scanTargets, runs "ls -t <dir>"), FUN_002c6120
+  (AM injector, runs a "for d in ...; do if [ -d ... ]; then echo
+  ...; fi; done" probe over the artis_effect / effect directories).
+
+  Draft sweep. bersihkanDraftNative builds
+
+      TARGET=<CapCut newdrafts dir>; if [ -d "$TARGET" ]; then
+      cd "$TARGET"; for folder in */; do folder="${folder%/}";
+      if [ "$folder" = "audio" ]; then continue; fi;
+      if [ -d "$folder" ]; then
+        if [ -f "$folder/$folder.json" ]; then
+          rm -f "$folder/attachment/patch/mini_draft.json";
+        else rm -rf "$folder"; fi;
+      fi; done; fi;
+
+  and runs it with the mode prefix. Every draft folder without a
+  <name>/<name>.json is deleted recursively, every remaining draft
+  loses its mini_draft.json. TARGET is assigned without quotes, and
+  draft names are interpolated by the shell. Java calls this after
+  each successful AutoJJ, NexSync, MediaHelper and AM operation
+  (app.txt section 0).
+
+  Java has one more root path: g2.j.J0(cmd) (java/g2/j.java:697)
+  starts `su -mm` and types two lines into its stdin:
+
+      <cmd>
+      exit
+
+  Only AmProjectActivity uses it, for `ls -t "<newdrafts>/"` and
+  `cat "<file>"`.
+
+
+5. Files touched
+----------------
+
+      /data/data/com.nexa_kitsune/files/.access_mode
+      /data/data/com.nexa_kitsune/cache/nexa_write_tmp_*
+      <files>/newdrafts/<id>/<id>.json                       read, write
+      <files>/newdrafts/<id>/attachment/patch/mini_draft.json  delete
+      <files>/newdrafts/<id>/                                 rm -rf (sweep)
+      <files>/tem_projects_root/<id>/template.json            read
+      <files>/artis_effect/<md5>, <files>/effect/<md5>        probe
+      assets_wave_templates/index.json, kotak_*.json          read
+      /proc/self/maps, the installed base.apk                 integrity
+
+  <files> = /data/data/com.lemon.lvoverseas/files (root) or
+  <app data>/blackbox/data/user/0/com.lemon.lvoverseas/files.
+  Nothing else on the device is opened.
+
+
+libblackbox.so
+==============
+
+  Exports: JNI_OnLoad, DobbyHook, DobbySymbolResolver, CodePatch,
+  linker_dlopen, xdl_* (the xDL library), log_*.
+
+  JNI_OnLoad registers natives for
+      top.niunaijun.blackbox.core.NativeCore
+          init, enableIO, addIORule, disableHiddenApi,
+          disableResourceLoading, hideXposed, ...
+      top.niunaijun.jnihook.jni.JniHook / MethodUtils
+  The signature table includes java.io.File based methods
+  ((Ljava/io/File;)J, (Ljava/io/File;)[Ljava/lang/String; ...) and
+  (Ljava/lang/String;)Landroid/system/StructStatVfs;, which are the
+  UnixFileSystem and Linux.statvfs natives BlackBox replaces to
+  redirect guest paths.
+
+  Native hooks (Dobby inline hooks, symbol lookup through xDL):
+    - libc open / __open_2 / stat / fstat path redirection using the
+      IO rules from IOCore (guest data dirs, /proc/self/cmdline, and
+      su paths when hide-root is on)
+    - openDexFileNative, to load guest dex files
+    - linker internals (__loader_dlopen, do_dlopen, dlopen_ext) to
+      load guest .so files across namespaces
+    - hidden API restriction bypass
+    - hideXposed: hides de/robv/android/xposed and
+      me/weishu/exposed (no Java caller in this build)
+
+  No network, no shell, no file access beyond the redirect logic.
+  This matches upstream BlackBox (github.com/FBlackBox/BlackBox) and
+  its public forks.

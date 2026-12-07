@@ -1,0 +1,70 @@
+Sample
+======
+
+  file      apk/NexaKitsune_1.0.apk
+  size      9827646 bytes
+  sha256    c53b7c1438e3e2b42617e86a132fd1e382dd192c13d6e666240de0704a1f1528
+  sha1      980a2ce6ba72e0bd7f529a43ef92f431afae6cc3
+  md5       497c5334f00936217c80a80bf8e78f8e
+
+  package   com.nexa_kitsune  1.0 (1)
+  sdk       min 23, target 30, compile 34
+  build     Gradle 8.5, Kotlin 1.9.22, R8 (obfuscated, Kotlin
+            classes kept as com.nexa_kitsune.*), core library
+            desugaring (j$.*)
+
+
+Signing certificate
+-------------------
+
+  scheme    v1 signature present (META-INF/CERT.RSA), self-signed.
+            The v2/v3 signing block was not inspected.
+  subject   CN=nexa, OU=Development, O=nexa kitsune, C=ID
+  serial    802ca4849b5600a1
+  valid     2026-07-28 .. 2053-12-13
+  algo      SHA384withRSA
+  sha256    BB:FF:D2:4A:E7:B2:0E:27:CD:1D:CF:9A:89:B6:32:BA:
+            E4:CA:54:0C:40:02:36:57:29:77:C0:1D:B0:5F:A8:86
+  sha1      63:52:E2:FD:EB:3A:1A:FE:16:73:76:49:5B:C6:34:6A:
+            2E:E7:B9:32
+
+
+Contents
+--------
+
+  classes.dex           2978732
+  classes2.dex           582220
+  resources.arsc        1021616
+  AndroidManifest.xml    144148  (binary)
+  lib/arm64-v8a/libblackbox.so          331344
+      sha256 0d21f21881431fd12043646931ff27ab4b58c8d051bc66bfb0a291b32f5d48d8
+  lib/arm64-v8a/libmyapplication.so    2553736
+      sha256 19664500cbfc303884656883db38ef4cce7e1b5c312018285efe4c95960c2a1a
+  lib/armeabi-v7a/libblackbox.so        209268
+      sha256 b46fe3a5105e5b58062a15c7deb4afc437b65ab83cea025cf3c9b5d23dfe4091
+  lib/armeabi-v7a/libmyapplication.so  1810864
+      sha256 70700a304a60ad4811459a4d7bd16def3f0158f0e5090e29ea1185a725128abb
+  assets/assets_wave_templates/{index,kotak_1,kotak_2}.json
+                        AM wave-animation fingerprints (app.txt 4)
+  assets/mentahan.mp4   3540397, placeholder footage
+  assets/vec_placeholder.png
+  assets/empty.jar, assets/junit.jar
+                        BlackBox helpers (empty dex used to obtain
+                        DexFile cookies, java/top/niunaijun/blackbox/
+                        core/NativeCore.java:66, 215)
+  assets/dexopt/baseline.prof[m]  ART baseline profile
+
+
+Developer identifiers inside the app
+------------------------------------
+
+  AboutActivity (java/com/nexa_kitsune/AboutActivity.java:48-52) and
+  the certificate. Listed because they appear in the binary, not
+  because they are suspicious:
+
+      CN=nexa / O=nexa kitsune
+      delthakitsune01@gmail.com
+      instagram  nickname_is_hid
+      tiktok     @nexaqueent
+      capcut     @nexanext
+      github     vexaqueent

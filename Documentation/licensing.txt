@@ -1,0 +1,174 @@
+Licensing and integrity
+=======================
+
+Everything that decides whether a user may use the app lives in
+libmyapplication.so. The Java side only moves strings. Function names
+in that path are deliberately meaningless Indonesian food and street
+phrases. The table maps them.
+
+  JNI symbol (Java_com_nexa_1kitsune_...)   addr      role
+  -------------------------------------------------------------------
+  WelcomeActivity_alfamartDiGangPerempatan 0x1ca7f0  returns base URL
+  WelcomeActivity_makanSeblakMangKosong5k  0x1ca888  licence verdict
+  HomeActivity_bayarParkirDuaRibu          0x1cbe1c  runs integrity
+                                                     check, returns 1
+  HomeActivity_cariAlamatTukangBakso       0x1cbe30  tool name -> class
+  FUN_001cb0a4 (static)                    0x1cb0a4  APK SHA-256 check
+
+  Verdict strings ("STATUS|message"):
+
+  WARUNG_TUTUP    "closed stall"        hard fail / feature locked
+  KUAH_BASI       "stale broth"         rejected
+  TAMBAH_KERUPUK  "add crackers"        valid, device not bound yet
+  SEBLAK_PEDAS    "spicy seblak"        valid, bound to this device
+
+  Addresses are Ghidra addresses (image base 0x100000). The decompiled
+  bodies are in native/arm64-v8a/libmyapplication.c. Search for the
+  "/* <addr> <name> */" header.
+
+
+1. Activation sequence
+----------------------
+
+  WelcomeActivity            u2 (worker thread)          libmyapplication
+  ---------------            ------------------          ----------------
+  onCreate()
+   | USER_KEY in prefs?
+   +-> r(key)
+       sanitize [A-Za-z0-9_-]
+       base = alfamartDi...()  ------------------------>  XOR 0x5a decode
+       id   = Settings.Secure.ANDROID_ID
+       start u2(base, key, id) ---->
+                                 GET base+"keys/"+key+".json"
+                                 body = 200 ? text : "null"
+                                 date = Date header / 1000
+                                 v = makanSeblak...(body, id, date) ->
+                                                          verdict (below)
+                                 split v on "|"
+                                 if v[0] == TAMBAH_KERUPUK:
+                                    PUT base+"keys/"+key+"/hwid.json"
+                                        body: the id as a JSON
+                                        string, e.g. "9f2c41a07be3d815"
+                                 runOnUiThread(t2(v[0], key, v[1]))
+  t2:
+   SEBLAK_PEDAS or TAMBAH_KERUPUK -> prefs USER_KEY = key,
+                                     start HomeActivity
+   anything else                  -> show key dialog with v[1]
+
+  Code: java/com/nexa_kitsune/WelcomeActivity.java:61-156,
+        java/o2/u2.java:56-81, java/o2/t2.java.
+
+
+2. Verdict state machine (makanSeblakMangKosong5k, 0x1ca888)
+------------------------------------------------------------
+
+  inputs: body (String), hwid (String), now (long, server Date)
+
+        FUN_001cb0a4()          (integrity check, sets TAMPER flag)
+             |
+        now < 1735689600 ? ---- yes --> "WARUNG_TUTUP|Sinkronisasi
+             | no                        waktu gagal."   (2025-01-01)
+             |
+        body empty or "null" ? - yes --> "KUAH_BASI|Autentikasi gagal."
+             | no
+        json = parse(body)
+             |
+        json["aktif"] true ? --- no ---> "KUAH_BASI|Akses ditolak."
+             | yes
+        json["expired_at"] < now ? yes -> "KUAH_BASI|Sesi berakhir."
+             | no
+        left = expired_at - now
+        text = left < 3600 ? "<left> Detik" : "<left/86400+1> Hari"
+             |
+        json["hwid"] empty ? --- yes --> LICENSED = 1
+             | no                        "TAMBAH_KERUPUK|<text>"
+             |
+        json["hwid"] == hwid ? - no ---> "KUAH_BASI|Device ID tidak
+             | yes                        cocok."
+        LICENSED = 1
+        TAMPER == 0 ? "SEBLAK_PEDAS|<text>" : "SEBLAK_PEDAS|"
+
+  LICENSED is the global byte at 0x3770d8. It is reset to 0 on the
+  WARUNG_TUTUP path. 15 JNI functions check it through the GOT slot
+  0x372190 and refuse to work when it is 0 (AutoJJ sync, all
+  NexSync methods, DraftCleaner, TimeLine beats and init, the dead
+  CapcutActivity set). NexSyncActivity.initRootWarmup and
+  DaftarProyekActivity.initRootWarmup read it directly. See
+  native.txt section 3.
+
+  Trust model: the only inputs are an unauthenticated JSON document
+  and the response Date header. Anyone who controls DNS or a proxy
+  with a trusted CA can answer {"aktif":true,"expired_at":<future>,
+  "hwid":""}. This is a weakness of the licence, not a risk to the
+  user.
+
+
+3. Feature gating (cariAlamatTukangBakso, 0x1cbe30)
+---------------------------------------------------
+
+  HomeActivity tiles call cariAlamatTukangBakso(tileName) and start the
+  returned class by reflection (java/o2/w0.java:45-55). "Box" is
+  handled in Java and always opens BoxActivity.
+
+      tile        label     returned class
+      ---------   -------   -------------------------------------
+      "Box"       Virtual   (Java) com.nexa_kitsune.BoxActivity
+      "Xml"       D         com.nexa_kitsune.amTcc.AmActivity
+      "Style"     A         com.nexa_kitsune.AutoJJActivity
+      "TimeLine"  C         com.nexa_kitsune.DaftarProyekActivity
+      "NexSync"   REUP      com.nexa_kitsune.NexSyncActivity
+      other       -         "WARUNG_TUTUP" -> toast "Fitur ...
+                            belum tersedia"
+
+  Tiles: java/com/nexa_kitsune/HomeActivity.java:268. The class
+  names are assembled from .rodata fragments (".AutoJJActivity" at
+  0x1322a0, ".DaftarProyekAct" at 0x132390, ".amTcc.AmActivit" at
+  0x132410) so they do not appear as whole strings.
+
+  This function does not read LICENSED. Licensing is enforced by
+  WelcomeActivity deciding whether HomeActivity is started, and by
+  the LICENSED check inside the feature JNI functions.
+
+  When TAMPER is set, every name returns "com.nexa_kitsune.BoxActivity"
+  after a random delay: an MT19937 generator (FUN_001c8a04, 624-word
+  state at 0x3770e0) draws from {0, 7000} (.rodata 0x1326d8), and the
+  result times 1000000 is passed to FUN_00327758 (libc++ sleep_for in
+  nanoseconds, so 0..7 s).
+
+
+4. APK integrity check (FUN_001cb0a4, 0x1cb0a4)
+-----------------------------------------------
+
+  1. fopen("/proc/self/maps") and find the first line containing both
+     "com.nexa_kitsune" and ".apk". Take the path from the first '/'.
+  2. fopen(path, "rb"), read at most 0x19000 (102400) bytes.
+  3. SHA-256 (own implementation, FUN_001cc28c / FUN_001cc600 /
+     FUN_001cc3e8), lower-case hex.
+  4. Compare case-insensitively with the constant at 0x1350fc:
+
+        517ff9e52f71e30822f33551dc93ee7367467926a3d1804452d5313d508ecf27
+
+     Verified: sha256(apk/NexaKitsune_1.0.apk[0:0x19000]) is equal.
+  5. Mismatch or unreadable APK -> TAMPER (byte at 0x3770dc) = 1.
+
+  The first 100 KiB of an APK built by this toolchain covers the zip
+  local headers of the manifest and early dex entries, so a repack or
+  resign almost always changes it. The check does not look at the
+  signing certificate.
+
+  Reproduce: python -I tools/consts.py \
+                 res/lib/arm64-v8a/libmyapplication.so \
+                 apk/NexaKitsune_1.0.apk
+
+
+5. Root mode flag
+-----------------
+
+  SettingsActivity.setAndValidateAccessModeNative(bool) (0x1b4f04)
+  mkdir()s /data/data/com.nexa_kitsune/files, then:
+    false -> writes "NON_ROOT" to files/.access_mode
+    true  -> runs  su -c 'id | grep uid=0' > /dev/null 2>&1
+             exit 0 -> writes "ROOT", otherwise "NON_ROOT"
+  FUN_001b40f0 caches that file (global 0x376aec) and every shell
+  helper picks "su -mm -c " / "su -c " / "su " when it reads "ROOT",
+  "sh -c " / "sh " otherwise. See native.txt.

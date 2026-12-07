@@ -1,0 +1,178 @@
+Network endpoints
+=================
+
+Method: every call site of java.net.URL, URLConnection,
+HttpURLConnection and every http(s) literal in java/ was listed with
+grep. Native libraries were checked for socket, connect, getaddrinfo,
+curl and SSL imports: none in libmyapplication.so or libblackbox.so.
+All traffic therefore originates from the Java call sites below. All
+use HttpURLConnection. There is no OkHttp, no WebSocket, no custom TLS
+trust manager and no certificate pinning.
+
+The manifest sets android:usesCleartextTraffic="true", but every
+endpoint below is https. AmActivity also upgrades a pasted http:// link
+to https:// (java/p2/m.java:282).
+
+
+1. Licence check (GET)
+----------------------
+
+  URL      https://keamanan-d6151-default-rtdb.firebaseio.com/keys/<KEY>.json
+  Code     java/o2/u2.java:65
+  Caller   WelcomeActivity.r() -> new u2(...).start()  (WelcomeActivity.java:156)
+  Trigger  app start if prefs USER_KEY is set, or "Aktifkan" button.
+  Auth     none (Firebase RTDB REST, no ?auth= parameter)
+  Timeout  connect 7000 ms, read 7000 ms, no cache.
+
+  <KEY> is the user input with every char outside [A-Za-z0-9_-]
+  removed (WelcomeActivity.java:139-145).
+
+  The base URL is not in the dex. It is returned by the JNI method
+  WelcomeActivity.alfamartDiGangPerempatan() which XORs 52 bytes of
+  .rodata with 0x5a (native.txt, "Obfuscated constants").
+
+  Expected response body (JSON object, read by native code):
+
+      {
+        "aktif":      true,
+        "expired_at": <unix seconds>,
+        "hwid":       "<ANDROID_ID>" | ""
+      }
+
+  The body, the device's ANDROID_ID and the HTTP Date header of the
+  response (seconds) go to the native verdict function. See
+  licensing.txt for the state machine.
+
+
+2. Device binding (PUT)
+-----------------------
+
+  URL      https://keamanan-d6151-default-rtdb.firebaseio.com/keys/<KEY>/hwid.json
+  Code     java/com/nexa_kitsune/WelcomeActivity.java:69-79
+  Trigger  verdict == "TAMBAH_KERUPUK" (key valid, hwid empty)
+  Header   Content-Type: application/json
+  Body     "<ANDROID_ID>"           (a JSON string literal)
+  Auth     none
+  Result   response code read and ignored. All exceptions swallowed.
+
+
+3. Crash telemetry (POST)
+-------------------------
+
+  URL      https://logs-sender-api.vercel.app/api/-1003719573856/upload
+  Code     java/top/niunaijun/blackbox/utils/LogSender.java:14-90
+  Caller   BlackBoxCore.sendLogs()  (BlackBoxCore.java:2022)
+  Trigger  SimpleCrashFix uncaught-exception handler, see telemetry.txt
+  Header   Content-Type: multipart/form-data;boundary=*****<millis>*****
+           Connection: Keep-Alive
+  Body
+
+      --*****<millis>*****
+      Content-Disposition: form-data; name="caption"
+
+      <device info block>
+      --*****<millis>*****
+      Content-Disposition: form-data; name="file"; filename="crash_log_<n>.txt"
+      Content-Type: text/plain
+
+      Caption: <reason>
+
+      <device info block>
+
+      --- LOGCAT ---
+      <output of: logcat -d -v threadtime>
+      --*****<millis>*****--
+
+  Success  HTTP 200 or 201. The path layout /api/<chat id>/upload and
+           the negative "-100..." id match a Telegram supergroup or
+           channel id behind a Vercel function that relays to the
+           Telegram Bot API.
+
+
+4. Alight Motion project resolve (POST)
+---------------------------------------
+
+  URL      https://us-central1-alight-creative.cloudfunctions.net/requestProjectDownload
+  Code     java/p2/m.java:55-195  (static b(uid, pid))
+  Trigger  user pastes an Alight Motion share link in AmActivity
+  Header   Content-Type: application/json
+           User-Agent: Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36
+                       Chrome/120 Mobile Safari/537.36
+  Timeout  connect 15000 ms, read 30000 ms
+  Body     tried twice, liteVersion false then true:
+
+      {"data": {"uid": "<uid>", "pid": "<pid>",
+                "platform": "android", "appBuild": 1028425,
+                "liteVersion": <bool>, "acctTestMode": "normal"}}
+
+  Response {"result": {"result": "success", ...}} with the storage
+           object path. Error text taken from result.errorMessage,
+           result.message, error.message or message.
+
+
+5. Alight Motion package download (GET)
+---------------------------------------
+
+  URL      https://firebasestorage.googleapis.com/v0/b/alight-creative.appspot.com/o/<urlencoded path>?alt=media
+  Code     java/p2/m.java:197-266  (static d(path, file, progress))
+  Timeout  connect 15000 ms, read 60000 ms
+  Result   streamed to a local file. 404 -> "Paket proyek tidak
+           ditemukan di server".
+
+
+6. Share link resolution (GET)
+------------------------------
+
+  URL      whatever the user pasted (alightcreative share link)
+  Code     java/p2/m.java:268-387  (c(activity, link, progress))
+  Notes    follows up to 10 redirects by hand
+           (setInstanceFollowRedirects(false), reads Location), stops
+           as soon as a URL matches the regex /u/([^/?#\s]+)/p/([^/?#\s]+) (p2/m.java:31),
+           otherwise reads at most 300000 bytes of HTML and searches it.
+
+
+7. TikTok OAuth redirect (intercept only)
+-----------------------------------------
+
+  Prefix   https://www.capcut.net/imlv/thirdparty-auth-redirect
+  Code     java/top/niunaijun/blackbox/fake/service/
+               ActivityManagerCommonProxy.java:51, 356-440
+  Notes    When the guest (CapCut) opens a tiktok.com/*authorize* URL,
+           the host shows it in its own WebView dialog. When the
+           WebView navigates to the prefix above, the URL is sent back
+           to the guest as ACTION_VIEW with setPackage(guest). Nothing
+           is sent to a third party. Cookies are enabled, not read.
+
+
+8. Links that are only opened in a browser
+------------------------------------------
+
+  AboutActivity.java:48-52 (developer contact, user click only):
+      mailto:delthakitsune01@gmail.com
+      https://www.instagram.com/nickname_is_hid
+      https://www.tiktok.com/@nexaqueent
+      https://mobile.capcutshare.com/sv2/ZSp4ewTMc/
+      https://github.com/vexaqueent
+
+
+Request timeline on a normal launch
+-----------------------------------
+
+      app start
+         |
+         +-- no network: toast "Koneksi internet diperlukan!", exit
+         |
+         +-- GET  rtdb/keys/<KEY>.json ............................. 1
+         |      |
+         |      +-- verdict TAMBAH_KERUPUK
+         |      |      PUT rtdb/keys/<KEY>/hwid.json ............... 2
+         |      |      save USER_KEY, -> HomeActivity
+         |      +-- verdict SEBLAK_PEDAS: save USER_KEY, -> HomeActivity
+         |      +-- verdict KUAH_BASI / WARUNG_TUTUP -> key dialog
+         |
+         +-- (later, any crash in host or guest)
+                POST logs-sender-api.vercel.app ..................... 3
+
+      user action in AmActivity
+         POST cloudfunctions requestProjectDownload ................ 4
+         GET  firebasestorage alight-creative ...................... 5

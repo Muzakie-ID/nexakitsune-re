@@ -1,0 +1,799 @@
+# exports
+00115274 __llvm_fs_discriminator__
+0011527a _ZTSSt9exception
+0011527a std::exception::typeinfo-name
+00115287 _ZTSSt13bad_exception
+00115287 std::bad_exception::typeinfo-name
+00115299 _ZTSSt20bad_array_new_length
+00115299 std::bad_array_new_length::typeinfo-name
+001152b2 _ZTSSt9bad_alloc
+001152b2 std::bad_alloc::typeinfo-name
+001152c0 _ZTSSt12domain_error
+001152c0 std::domain_error::typeinfo-name
+001152d1 _ZTSSt11logic_error
+001152d1 std::logic_error::typeinfo-name
+001152e1 _ZTSSt16invalid_argument
+001152e1 std::invalid_argument::typeinfo-name
+001152f6 _ZTSSt12length_error
+001152f6 std::length_error::typeinfo-name
+00115307 _ZTSSt12out_of_range
+00115307 std::out_of_range::typeinfo-name
+00115318 _ZTSSt11range_error
+00115318 std::range_error::typeinfo-name
+00115328 _ZTSSt13runtime_error
+00115328 std::runtime_error::typeinfo-name
+0011533a _ZTSSt14overflow_error
+0011533a std::overflow_error::typeinfo-name
+0011534d _ZTSSt15underflow_error
+0011534d std::underflow_error::typeinfo-name
+00115363 _ZTSN10__cxxabiv116__shim_type_infoE
+00115363 __cxxabiv1::__shim_type_info::typeinfo-name
+00115384 _ZTSN10__cxxabiv117__class_type_infoE
+00115384 __cxxabiv1::__class_type_info::typeinfo-name
+001153a6 _ZTSN10__cxxabiv117__pbase_type_infoE
+001153a6 __cxxabiv1::__pbase_type_info::typeinfo-name
+001153c8 _ZTSN10__cxxabiv119__pointer_type_infoE
+001153c8 __cxxabiv1::__pointer_type_info::typeinfo-name
+001153ec _ZTSN10__cxxabiv120__function_type_infoE
+001153ec __cxxabiv1::__function_type_info::typeinfo-name
+00115411 _ZTSN10__cxxabiv129__pointer_to_member_type_infoE
+00115411 __cxxabiv1::__pointer_to_member_type_info::typeinfo-name
+00115458 _ZTSN10__cxxabiv123__fundamental_type_infoE
+00115458 __cxxabiv1::__fundamental_type_info::typeinfo-name
+00115480 _ZTSv
+00115480 void::typeinfo-name
+00115482 _ZTSPv
+00115482 void*::typeinfo-name
+00115485 _ZTSPKv
+00115485 void_const*::typeinfo-name
+00115489 _ZTSDn
+00115489 decltype(nullptr)::typeinfo-name
+0011548c _ZTSPDn
+0011548c decltype(nullptr)*::typeinfo-name
+00115490 _ZTSPKDn
+00115490 decltype(nullptr)_const*::typeinfo-name
+00115495 _ZTSb
+00115495 bool::typeinfo-name
+00115497 _ZTSPb
+00115497 bool*::typeinfo-name
+0011549a _ZTSPKb
+0011549a bool_const*::typeinfo-name
+0011549e _ZTSw
+0011549e wchar_t::typeinfo-name
+001154a0 _ZTSPw
+001154a0 wchar_t*::typeinfo-name
+001154a3 _ZTSPKw
+001154a3 wchar_t_const*::typeinfo-name
+001154a7 _ZTSc
+001154a7 char::typeinfo-name
+001154a9 _ZTSPc
+001154a9 char*::typeinfo-name
+001154ac _ZTSPKc
+001154ac char_const*::typeinfo-name
+001154b0 _ZTSh
+001154b0 unsigned_char::typeinfo-name
+001154b2 _ZTSPh
+001154b2 unsigned_char*::typeinfo-name
+001154b5 _ZTSPKh
+001154b5 unsigned_char_const*::typeinfo-name
+001154b9 _ZTSa
+001154b9 signed_char::typeinfo-name
+001154bb _ZTSPa
+001154bb signed_char*::typeinfo-name
+001154be _ZTSPKa
+001154be signed_char_const*::typeinfo-name
+001154c2 _ZTSs
+001154c2 short::typeinfo-name
+001154c4 _ZTSPs
+001154c4 short*::typeinfo-name
+001154c7 _ZTSPKs
+001154c7 short_const*::typeinfo-name
+001154cb _ZTSt
+001154cb unsigned_short::typeinfo-name
+001154cd _ZTSPt
+001154cd unsigned_short*::typeinfo-name
+001154d0 _ZTSPKt
+001154d0 unsigned_short_const*::typeinfo-name
+001154d4 _ZTSi
+001154d4 int::typeinfo-name
+001154d6 _ZTSPi
+001154d6 int*::typeinfo-name
+001154d9 _ZTSPKi
+001154d9 int_const*::typeinfo-name
+001154dd _ZTSj
+001154dd unsigned_int::typeinfo-name
+001154df _ZTSPj
+001154df unsigned_int*::typeinfo-name
+001154e2 _ZTSPKj
+001154e2 unsigned_int_const*::typeinfo-name
+001154e6 _ZTSl
+001154e6 long::typeinfo-name
+001154e8 _ZTSPl
+001154e8 long*::typeinfo-name
+001154eb _ZTSPKl
+001154eb long_const*::typeinfo-name
+001154ef _ZTSm
+001154ef unsigned_long::typeinfo-name
+001154f1 _ZTSPm
+001154f1 unsigned_long*::typeinfo-name
+001154f4 _ZTSPKm
+001154f4 unsigned_long_const*::typeinfo-name
+001154f8 _ZTSx
+001154f8 long_long::typeinfo-name
+001154fa _ZTSPx
+001154fa long_long*::typeinfo-name
+001154fd _ZTSPKx
+001154fd long_long_const*::typeinfo-name
+00115501 _ZTSy
+00115501 unsigned_long_long::typeinfo-name
+00115503 _ZTSPy
+00115503 unsigned_long_long*::typeinfo-name
+00115506 _ZTSPKy
+00115506 unsigned_long_long_const*::typeinfo-name
+0011550a _ZTSn
+0011550a __int128::typeinfo-name
+0011550c _ZTSPn
+0011550c __int128*::typeinfo-name
+0011550f _ZTSPKn
+0011550f __int128_const*::typeinfo-name
+00115513 _ZTSo
+00115513 unsigned___int128::typeinfo-name
+00115515 _ZTSPo
+00115515 unsigned___int128*::typeinfo-name
+00115518 _ZTSPKo
+00115518 unsigned___int128_const*::typeinfo-name
+0011551c _ZTSDh
+0011551c half::typeinfo-name
+0011551f _ZTSPDh
+0011551f half*::typeinfo-name
+00115523 _ZTSPKDh
+00115523 half_const*::typeinfo-name
+00115528 _ZTSf
+00115528 float::typeinfo-name
+0011552a _ZTSPf
+0011552a float*::typeinfo-name
+0011552d _ZTSPKf
+0011552d float_const*::typeinfo-name
+00115531 _ZTSd
+00115531 double::typeinfo-name
+00115533 _ZTSPd
+00115533 double*::typeinfo-name
+00115536 _ZTSPKd
+00115536 double_const*::typeinfo-name
+0011553a _ZTSe
+0011553a long_double::typeinfo-name
+0011553c _ZTSPe
+0011553c long_double*::typeinfo-name
+0011553f _ZTSPKe
+0011553f long_double_const*::typeinfo-name
+00115543 _ZTSg
+00115543 __float128::typeinfo-name
+00115545 _ZTSPg
+00115545 __float128*::typeinfo-name
+00115548 _ZTSPKg
+00115548 __float128_const*::typeinfo-name
+0011554c _ZTSDu
+0011554c char8_t::typeinfo-name
+0011554f _ZTSPDu
+0011554f char8_t*::typeinfo-name
+00115553 _ZTSPKDu
+00115553 char8_t_const*::typeinfo-name
+00115558 _ZTSDs
+00115558 char16_t::typeinfo-name
+0011555b _ZTSPDs
+0011555b char16_t*::typeinfo-name
+0011555f _ZTSPKDs
+0011555f char16_t_const*::typeinfo-name
+00115564 _ZTSDi
+00115564 char32_t::typeinfo-name
+00115567 _ZTSPDi
+00115567 char32_t*::typeinfo-name
+0011556b _ZTSPKDi
+0011556b char32_t_const*::typeinfo-name
+00115570 _ZTSN10__cxxabiv117__array_type_infoE
+00115570 __cxxabiv1::__array_type_info::typeinfo-name
+00115592 _ZTSN10__cxxabiv116__enum_type_infoE
+00115592 __cxxabiv1::__enum_type_info::typeinfo-name
+001155b3 _ZTSN10__cxxabiv120__si_class_type_infoE
+001155b3 __cxxabiv1::__si_class_type_info::typeinfo-name
+001155d8 _ZTSN10__cxxabiv121__vmi_class_type_infoE
+001155d8 __cxxabiv1::__vmi_class_type_info::typeinfo-name
+001155ff _ZTSSt9type_info
+001155ff std::type_info::typeinfo-name
+0011560c _ZTSSt8bad_cast
+0011560c std::bad_cast::typeinfo-name
+00115618 _ZTSSt10bad_typeid
+00115618 std::bad_typeid::typeinfo-name
+001212e0 _FINI_1
+001212f8 _FINI_0
+001218c8 JNI_OnLoad
+00121f84 _INIT_2
+00123c40 _INIT_3
+00123cd8 _INIT_4
+00124ff0 DobbyHook
+00126774 CodePatch
+00126ddc log_set_level
+00126de8 log_switch_to_syslog
+00126df8 log_switch_to_file
+00126e30 log_internal_impl
+001273e4 linker_dlopen
+00127604 _INIT_5
+00127cdc DobbySymbolResolver
+00127d18 xdl_open
+00127e74 xdl_close
+00127ed0 xdl_sym
+00128250 xdl_dsym
+00128664 xdl_addr
+0012895c xdl_addr_clean
+001289cc xdl_iterate_phdr
+001289d8 xdl_info
+001290ec xdl_iterate_phdr_impl
+0012928c xdl_iterate_get_full_pathname
+00129584 xdl_linker_lock
+001296e8 xdl_linker_unlock
+001296fc xdl_linker_force_dlopen
+00129a44 xdl_lzma_decompress
+00129d30 xdl_util_starts_with
+00129d64 xdl_util_ends_with
+00129dc0 xdl_util_trim_ending
+00129e20 xdl_util_get_api_level
+00129f60 std::__ndk1::__next_prime
+00129f60 _ZNSt6__ndk112__next_primeEm
+0012a70c std::logic_error::logic_error
+0012a70c _ZNSt11logic_errorC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+0012a70c _ZNSt11logic_errorC1ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+0012a7a0 std::logic_error::logic_error
+0012a7a0 _ZNSt11logic_errorC2EPKc
+0012a7a0 _ZNSt11logic_errorC1EPKc
+0012a828 std::logic_error::logic_error
+0012a828 _ZNSt11logic_errorC2ERKS_
+0012a828 _ZNSt11logic_errorC1ERKS_
+0012a860 std::logic_error::operator=
+0012a860 _ZNSt11logic_erroraSERKS_
+0012a8bc std::runtime_error::runtime_error
+0012a8bc _ZNSt13runtime_errorC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+0012a8bc _ZNSt13runtime_errorC1ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+0012a950 std::runtime_error::runtime_error
+0012a950 _ZNSt13runtime_errorC2EPKc
+0012a950 _ZNSt13runtime_errorC1EPKc
+0012a9d8 std::runtime_error::runtime_error
+0012a9d8 _ZNSt13runtime_errorC2ERKS_
+0012a9d8 _ZNSt13runtime_errorC1ERKS_
+0012aa10 std::runtime_error::operator=
+0012aa10 _ZNSt13runtime_erroraSERKS_
+0012aa6c std::__ndk1::__throw_runtime_error
+0012aa6c _ZNSt6__ndk121__throw_runtime_errorEPKc
+0012aac0 std::get_unexpected
+0012aac0 _ZSt14get_unexpectedv
+0012aad4 std::terminate
+0012aad4 _ZSt9terminatev
+0012ab30 std::unexpected
+0012ab30 _ZSt10unexpectedv
+0012ab4c std::get_terminate
+0012ab4c _ZSt13get_terminatev
+0012ab90 std::get_new_handler
+0012ab90 _ZSt15get_new_handlerv
+0012ad10 std::set_unexpected
+0012ad10 _ZSt14set_unexpectedPFvvE
+0012ad44 std::set_terminate
+0012ad44 _ZSt13set_terminatePFvvE
+0012ad78 std::set_new_handler
+0012ad78 _ZSt15set_new_handlerPFvvE
+0012adac __cxa_get_globals
+0012add0 __cxa_get_globals_fast
+0012adf4 __cxa_pure_virtual
+0012ae0c __cxa_deleted_virtual
+0012ae24 std::bad_array_new_length::~bad_array_new_length
+0012ae24 _ZNSt13bad_exceptionD1Ev
+0012ae24 _ZNSt13bad_exceptionD2Ev
+0012ae24 _ZNSt9bad_allocD1Ev
+0012ae24 _ZNSt9bad_allocD2Ev
+0012ae24 _ZNSt9exceptionD2Ev
+0012ae24 _ZNSt9exceptionD1Ev
+0012ae24 _ZNSt20bad_array_new_lengthD1Ev
+0012ae24 _ZNSt20bad_array_new_lengthD2Ev
+0012ae24 std::bad_exception::~bad_exception
+0012ae24 std::bad_alloc::~bad_alloc
+0012ae24 std::exception::~exception
+0012ae2c std::exception::~exception
+0012ae2c _ZNSt9exceptionD0Ev
+0012ae58 std::exception::what
+0012ae58 _ZNKSt9exception4whatEv
+0012ae68 std::bad_exception::~bad_exception
+0012ae68 _ZNSt13bad_exceptionD0Ev
+0012ae94 std::bad_exception::what
+0012ae94 _ZNKSt13bad_exception4whatEv
+0012aea4 std::bad_alloc::bad_alloc
+0012aea4 _ZNSt9bad_allocC2Ev
+0012aea4 _ZNSt9bad_allocC1Ev
+0012aebc std::bad_alloc::~bad_alloc
+0012aebc _ZNSt9bad_allocD0Ev
+0012aee8 std::bad_alloc::what
+0012aee8 _ZNKSt9bad_alloc4whatEv
+0012aef8 std::bad_array_new_length::bad_array_new_length
+0012aef8 _ZNSt20bad_array_new_lengthC1Ev
+0012aef8 _ZNSt20bad_array_new_lengthC2Ev
+0012af10 std::bad_array_new_length::~bad_array_new_length
+0012af10 _ZNSt20bad_array_new_lengthD0Ev
+0012af3c std::bad_array_new_length::what
+0012af3c _ZNKSt20bad_array_new_length4whatEv
+0012af4c std::invalid_argument::~invalid_argument
+0012af4c _ZNSt11logic_errorD2Ev
+0012af4c _ZNSt11logic_errorD1Ev
+0012af4c _ZNSt12length_errorD1Ev
+0012af4c _ZNSt12length_errorD2Ev
+0012af4c _ZNSt12out_of_rangeD1Ev
+0012af4c _ZNSt12out_of_rangeD2Ev
+0012af4c _ZNSt12domain_errorD1Ev
+0012af4c _ZNSt12domain_errorD2Ev
+0012af4c _ZNSt16invalid_argumentD1Ev
+0012af4c _ZNSt16invalid_argumentD2Ev
+0012af4c std::logic_error::~logic_error
+0012af4c std::length_error::~length_error
+0012af4c std::out_of_range::~out_of_range
+0012af4c std::domain_error::~domain_error
+0012afa4 std::logic_error::~logic_error
+0012afa4 _ZNSt11logic_errorD0Ev
+0012afd0 std::logic_error::what
+0012afd0 _ZNKSt11logic_error4whatEv
+0012afdc std::range_error::~range_error
+0012afdc _ZNSt13runtime_errorD1Ev
+0012afdc _ZNSt13runtime_errorD2Ev
+0012afdc _ZNSt15underflow_errorD1Ev
+0012afdc _ZNSt15underflow_errorD2Ev
+0012afdc _ZNSt14overflow_errorD1Ev
+0012afdc _ZNSt14overflow_errorD2Ev
+0012afdc _ZNSt11range_errorD1Ev
+0012afdc _ZNSt11range_errorD2Ev
+0012afdc std::runtime_error::~runtime_error
+0012afdc std::underflow_error::~underflow_error
+0012afdc std::overflow_error::~overflow_error
+0012b034 std::runtime_error::~runtime_error
+0012b034 _ZNSt13runtime_errorD0Ev
+0012b060 std::runtime_error::what
+0012b060 _ZNKSt13runtime_error4whatEv
+0012b06c std::domain_error::~domain_error
+0012b06c _ZNSt12domain_errorD0Ev
+0012b098 std::invalid_argument::~invalid_argument
+0012b098 _ZNSt16invalid_argumentD0Ev
+0012b0c4 std::length_error::~length_error
+0012b0c4 _ZNSt12length_errorD0Ev
+0012b0f0 std::out_of_range::~out_of_range
+0012b0f0 _ZNSt12out_of_rangeD0Ev
+0012b11c std::range_error::~range_error
+0012b11c _ZNSt11range_errorD0Ev
+0012b148 std::overflow_error::~overflow_error
+0012b148 _ZNSt14overflow_errorD0Ev
+0012b174 std::underflow_error::~underflow_error
+0012b174 _ZNSt15underflow_errorD0Ev
+0012b5b0 __dynamic_cast
+0012cc14 std::type_info::~type_info
+0012cc14 _ZNSt9type_infoD2Ev
+0012cc14 _ZNSt9type_infoD1Ev
+0012cc1c std::type_info::~type_info
+0012cc1c _ZNSt9type_infoD0Ev
+0012cc48 std::bad_cast::bad_cast
+0012cc48 _ZNSt8bad_castC2Ev
+0012cc48 _ZNSt8bad_castC1Ev
+0012cc60 std::bad_cast::~bad_cast
+0012cc60 _ZNSt8bad_castD2Ev
+0012cc60 _ZNSt8bad_castD1Ev
+0012cc68 std::bad_cast::~bad_cast
+0012cc68 _ZNSt8bad_castD0Ev
+0012cc94 std::bad_cast::what
+0012cc94 _ZNKSt8bad_cast4whatEv
+0012cca4 std::bad_typeid::bad_typeid
+0012cca4 _ZNSt10bad_typeidC2Ev
+0012cca4 _ZNSt10bad_typeidC1Ev
+0012ccbc std::bad_typeid::~bad_typeid
+0012ccbc _ZNSt10bad_typeidD2Ev
+0012ccbc _ZNSt10bad_typeidD1Ev
+0012ccc4 std::bad_typeid::~bad_typeid
+0012ccc4 _ZNSt10bad_typeidD0Ev
+0012ccf0 std::bad_typeid::what
+0012ccf0 _ZNKSt10bad_typeid4whatEv
+0012cd00 __cxa_demangle
+00144fa0 operator.new
+00144fa0 _ZnwmRKSt9nothrow_t
+00144fd0 operator.new[]
+00144fd0 _ZnamRKSt9nothrow_t
+00145000 operator.delete
+00145000 _ZdlPv
+00145008 operator.delete
+00145008 _ZdlPvRKSt9nothrow_t
+00145010 operator.delete
+00145010 _ZdlPvm
+00145018 operator.delete[]
+00145018 _ZdaPv
+00145020 operator.delete[]
+00145020 _ZdaPvRKSt9nothrow_t
+00145028 operator.delete[]
+00145028 _ZdaPvm
+00145030 operator.new
+00145030 _ZnwmSt11align_val_tRKSt9nothrow_t
+00145060 operator.new[]
+00145060 _ZnamSt11align_val_tRKSt9nothrow_t
+00145090 operator.delete
+00145090 _ZdlPvSt11align_val_t
+00145098 operator.delete
+00145098 _ZdlPvSt11align_val_tRKSt9nothrow_t
+001450a0 operator.delete
+001450a0 _ZdlPvmSt11align_val_t
+001450ac operator.delete[]
+001450ac _ZdaPvSt11align_val_t
+001450b4 operator.delete[]
+001450b4 _ZdaPvSt11align_val_tRKSt9nothrow_t
+001450bc operator.delete[]
+001450bc _ZdaPvmSt11align_val_t
+001450f8 __cxa_allocate_exception
+00145148 __cxa_begin_catch
+001451e4 __cxa_free_exception
+00145208 __cxa_init_primary_exception
+001452e0 __cxa_allocate_dependent_exception
+0014531c __cxa_free_dependent_exception
+00145324 __cxa_throw
+001453a4 __cxa_get_exception_ptr
+001453b0 __cxa_end_catch
+0014549c __cxa_decrement_exception_refcount
+001454f8 __cxa_current_exception_type
+00145548 __cxa_rethrow
+0014562c __cxa_increment_exception_refcount
+00145658 __cxa_current_primary_exception
+001456d8 __cxa_rethrow_primary_exception
+0014586c __cxa_uncaught_exception
+0014589c __cxa_uncaught_exceptions
+00145bc8 __gxx_personality_v0
+00146164 __cxa_call_unexpected
+00146648 __emutls_get_address
+0014696c _INIT_0
+00146cb0 _INIT_1
+0014af34 operator.new
+0014af34 _Znwm
+0014afa0 operator.new[]
+0014afa0 _Znam
+0014afa8 operator.new
+0014afa8 _ZnwmSt11align_val_t
+0014b038 operator.new[]
+0014b038 _ZnamSt11align_val_t
+0014fdf8 _ZTVSt9bad_alloc
+0014fdf8 std::bad_alloc::vtable
+0014fe20 _ZTVSt20bad_array_new_length
+0014fe20 std::bad_array_new_length::vtable
+0014fe48 _ZTVSt9exception
+0014fe48 std::exception::vtable
+0014fe70 _ZTISt9exception
+0014fe70 std::exception::typeinfo
+0014fe80 _ZTVSt13bad_exception
+0014fe80 std::bad_exception::vtable
+0014fea8 _ZTISt13bad_exception
+0014fea8 std::bad_exception::typeinfo
+0014fec0 _ZTISt9bad_alloc
+0014fec0 std::bad_alloc::typeinfo
+0014fed8 _ZTISt20bad_array_new_length
+0014fed8 std::bad_array_new_length::typeinfo
+0014fef0 _ZTVSt11logic_error
+0014fef0 std::logic_error::vtable
+0014ff18 _ZTVSt13runtime_error
+0014ff18 std::runtime_error::vtable
+0014ff40 _ZTVSt12domain_error
+0014ff40 std::domain_error::vtable
+0014ff68 _ZTISt11logic_error
+0014ff68 std::logic_error::typeinfo
+0014ff80 _ZTISt12domain_error
+0014ff80 std::domain_error::typeinfo
+0014ff98 _ZTVSt16invalid_argument
+0014ff98 std::invalid_argument::vtable
+0014ffc0 _ZTISt16invalid_argument
+0014ffc0 std::invalid_argument::typeinfo
+0014ffd8 _ZTVSt12length_error
+0014ffd8 std::length_error::vtable
+00150000 _ZTISt12length_error
+00150000 std::length_error::typeinfo
+00150018 _ZTVSt12out_of_range
+00150018 std::out_of_range::vtable
+00150040 _ZTISt12out_of_range
+00150040 std::out_of_range::typeinfo
+00150058 _ZTVSt11range_error
+00150058 std::range_error::vtable
+00150080 _ZTISt13runtime_error
+00150080 std::runtime_error::typeinfo
+00150098 _ZTISt11range_error
+00150098 std::range_error::typeinfo
+001500b0 _ZTVSt14overflow_error
+001500b0 std::overflow_error::vtable
+001500d8 _ZTISt14overflow_error
+001500d8 std::overflow_error::typeinfo
+001500f0 _ZTVSt15underflow_error
+001500f0 std::underflow_error::vtable
+00150118 _ZTISt15underflow_error
+00150118 std::underflow_error::typeinfo
+00150130 _ZTIN10__cxxabiv116__shim_type_infoE
+00150130 __cxxabiv1::__shim_type_info::typeinfo
+00150148 _ZTIN10__cxxabiv117__class_type_infoE
+00150148 __cxxabiv1::__class_type_info::typeinfo
+00150160 _ZTIN10__cxxabiv117__pbase_type_infoE
+00150160 __cxxabiv1::__pbase_type_info::typeinfo
+00150178 _ZTIN10__cxxabiv119__pointer_type_infoE
+00150178 __cxxabiv1::__pointer_type_info::typeinfo
+00150190 _ZTIN10__cxxabiv120__function_type_infoE
+00150190 __cxxabiv1::__function_type_info::typeinfo
+001501a8 _ZTIN10__cxxabiv129__pointer_to_member_type_infoE
+001501a8 __cxxabiv1::__pointer_to_member_type_info::typeinfo
+001501c0 _ZTVN10__cxxabiv116__shim_type_infoE
+001501c0 __cxxabiv1::__shim_type_info::vtable
+001501f8 _ZTVN10__cxxabiv123__fundamental_type_infoE
+001501f8 __cxxabiv1::__fundamental_type_info::vtable
+00150230 _ZTIN10__cxxabiv123__fundamental_type_infoE
+00150230 __cxxabiv1::__fundamental_type_info::typeinfo
+00150248 _ZTIv
+00150248 void::typeinfo
+00150258 _ZTIPv
+00150258 void*::typeinfo
+00150278 _ZTIPKv
+00150278 void_const*::typeinfo
+00150298 _ZTIDn
+00150298 decltype(nullptr)::typeinfo
+001502a8 _ZTIPDn
+001502a8 decltype(nullptr)::typeinfo
+001502c8 _ZTIPKDn
+001502c8 decltype(nullptr)::typeinfo
+001502e8 _ZTIb
+001502e8 bool::typeinfo
+001502f8 _ZTIPb
+001502f8 bool*::typeinfo
+00150318 _ZTIPKb
+00150318 bool_const*::typeinfo
+00150338 _ZTIw
+00150338 wchar_t::typeinfo
+00150348 _ZTIPw
+00150348 wchar_t*::typeinfo
+00150368 _ZTIPKw
+00150368 wchar_t_const*::typeinfo
+00150388 _ZTIc
+00150388 char::typeinfo
+00150398 _ZTIPc
+00150398 char*::typeinfo
+001503b8 _ZTIPKc
+001503b8 char_const*::typeinfo
+001503d8 _ZTIh
+001503d8 unsigned_char::typeinfo
+001503e8 _ZTIPh
+001503e8 unsigned_char*::typeinfo
+00150408 _ZTIPKh
+00150408 unsigned_char_const*::typeinfo
+00150428 _ZTIa
+00150428 signed_char::typeinfo
+00150438 _ZTIPa
+00150438 signed_char*::typeinfo
+00150458 _ZTIPKa
+00150458 signed_char_const*::typeinfo
+00150478 _ZTIs
+00150478 short::typeinfo
+00150488 _ZTIPs
+00150488 short*::typeinfo
+001504a8 _ZTIPKs
+001504a8 short_const*::typeinfo
+001504c8 _ZTIt
+001504c8 unsigned_short::typeinfo
+001504d8 _ZTIPt
+001504d8 unsigned_short*::typeinfo
+001504f8 _ZTIPKt
+001504f8 unsigned_short_const*::typeinfo
+00150518 _ZTIi
+00150518 int::typeinfo
+00150528 _ZTIPi
+00150528 int*::typeinfo
+00150548 _ZTIPKi
+00150548 int_const*::typeinfo
+00150568 _ZTIj
+00150568 unsigned_int::typeinfo
+00150578 _ZTIPj
+00150578 unsigned_int*::typeinfo
+00150598 _ZTIPKj
+00150598 unsigned_int_const*::typeinfo
+001505b8 _ZTIl
+001505b8 long::typeinfo
+001505c8 _ZTIPl
+001505c8 long*::typeinfo
+001505e8 _ZTIPKl
+001505e8 long_const*::typeinfo
+00150608 _ZTIm
+00150608 unsigned_long::typeinfo
+00150618 _ZTIPm
+00150618 unsigned_long*::typeinfo
+00150638 _ZTIPKm
+00150638 unsigned_long_const*::typeinfo
+00150658 _ZTIx
+00150658 long_long::typeinfo
+00150668 _ZTIPx
+00150668 long_long*::typeinfo
+00150688 _ZTIPKx
+00150688 long_long_const*::typeinfo
+001506a8 _ZTIy
+001506a8 unsigned_long_long::typeinfo
+001506b8 _ZTIPy
+001506b8 unsigned_long_long*::typeinfo
+001506d8 _ZTIPKy
+001506d8 unsigned_long_long_const*::typeinfo
+001506f8 _ZTIn
+001506f8 __int128::typeinfo
+00150708 _ZTIPn
+00150708 __int128*::typeinfo
+00150728 _ZTIPKn
+00150728 __int128_const*::typeinfo
+00150748 _ZTIo
+00150748 unsigned___int128::typeinfo
+00150758 _ZTIPo
+00150758 unsigned___int128*::typeinfo
+00150778 _ZTIPKo
+00150778 unsigned___int128_const*::typeinfo
+00150798 _ZTIDh
+00150798 half::typeinfo
+001507a8 _ZTIPDh
+001507a8 half*::typeinfo
+001507c8 _ZTIPKDh
+001507c8 half_const*::typeinfo
+001507e8 _ZTIf
+001507e8 float::typeinfo
+001507f8 _ZTIPf
+001507f8 float*::typeinfo
+00150818 _ZTIPKf
+00150818 float_const*::typeinfo
+00150838 _ZTId
+00150838 double::typeinfo
+00150848 _ZTIPd
+00150848 double*::typeinfo
+00150868 _ZTIPKd
+00150868 double_const*::typeinfo
+00150888 _ZTIe
+00150888 long_double::typeinfo
+00150898 _ZTIPe
+00150898 long_double*::typeinfo
+001508b8 _ZTIPKe
+001508b8 long_double_const*::typeinfo
+001508d8 _ZTIg
+001508d8 __float128::typeinfo
+001508e8 _ZTIPg
+001508e8 __float128*::typeinfo
+00150908 _ZTIPKg
+00150908 __float128_const*::typeinfo
+00150928 _ZTIDu
+00150928 char8_t::typeinfo
+00150938 _ZTIPDu
+00150938 char8_t*::typeinfo
+00150958 _ZTIPKDu
+00150958 char8_t_const*::typeinfo
+00150978 _ZTIDs
+00150978 char16_t::typeinfo
+00150988 _ZTIPDs
+00150988 char16_t*::typeinfo
+001509a8 _ZTIPKDs
+001509a8 char16_t_const*::typeinfo
+001509c8 _ZTIDi
+001509c8 char32_t::typeinfo
+001509d8 _ZTIPDi
+001509d8 char32_t*::typeinfo
+001509f8 _ZTIPKDi
+001509f8 char32_t_const*::typeinfo
+00150a18 _ZTVN10__cxxabiv117__array_type_infoE
+00150a18 __cxxabiv1::__array_type_info::vtable
+00150a50 _ZTIN10__cxxabiv117__array_type_infoE
+00150a50 __cxxabiv1::__array_type_info::typeinfo
+00150a68 _ZTVN10__cxxabiv120__function_type_infoE
+00150a68 __cxxabiv1::__function_type_info::vtable
+00150aa0 _ZTVN10__cxxabiv116__enum_type_infoE
+00150aa0 __cxxabiv1::__enum_type_info::vtable
+00150ad8 _ZTIN10__cxxabiv116__enum_type_infoE
+00150ad8 __cxxabiv1::__enum_type_info::typeinfo
+00150af0 _ZTVN10__cxxabiv117__class_type_infoE
+00150af0 __cxxabiv1::__class_type_info::vtable
+00150b40 _ZTVN10__cxxabiv120__si_class_type_infoE
+00150b40 __cxxabiv1::__si_class_type_info::vtable
+00150b90 _ZTIN10__cxxabiv120__si_class_type_infoE
+00150b90 __cxxabiv1::__si_class_type_info::typeinfo
+00150ba8 _ZTVN10__cxxabiv121__vmi_class_type_infoE
+00150ba8 __cxxabiv1::__vmi_class_type_info::vtable
+00150bf8 _ZTIN10__cxxabiv121__vmi_class_type_infoE
+00150bf8 __cxxabiv1::__vmi_class_type_info::typeinfo
+00150c10 _ZTVN10__cxxabiv117__pbase_type_infoE
+00150c10 __cxxabiv1::__pbase_type_info::vtable
+00150c48 _ZTVN10__cxxabiv119__pointer_type_infoE
+00150c48 __cxxabiv1::__pointer_type_info::vtable
+00150c80 _ZTVN10__cxxabiv129__pointer_to_member_type_infoE
+00150c80 __cxxabiv1::__pointer_to_member_type_info::vtable
+00150cb8 _ZTVSt8bad_cast
+00150cb8 std::bad_cast::vtable
+00150ce0 _ZTVSt10bad_typeid
+00150ce0 std::bad_typeid::vtable
+00150d08 _ZTVSt9type_info
+00150d08 std::type_info::vtable
+00150d28 _ZTISt9type_info
+00150d28 std::type_info::typeinfo
+00150d38 _ZTISt8bad_cast
+00150d38 std::bad_cast::typeinfo
+00150d50 _ZTISt10bad_typeid
+00150d50 std::bad_typeid::typeinfo
+00158348 __cxa_terminate_handler
+00158350 __cxa_unexpected_handler
+001585c8 __cxa_new_handler
+# imports
+<EXTERNAL>::__cxa_finalize
+<EXTERNAL>::__cxa_atexit
+<EXTERNAL>::__register_atfork
+<EXTERNAL>::__stack_chk_fail
+<EXTERNAL>::__system_property_get
+<EXTERNAL>::strtol
+<EXTERNAL>::__android_log_print
+<EXTERNAL>::strlen
+<EXTERNAL>::strstr
+<EXTERNAL>::malloc
+<EXTERNAL>::memcpy
+<EXTERNAL>::strdup
+<EXTERNAL>::memmove
+<EXTERNAL>::__open_2
+<EXTERNAL>::lseek
+<EXTERNAL>::__errno
+<EXTERNAL>::strerror
+<EXTERNAL>::mmap
+<EXTERNAL>::close
+<EXTERNAL>::strcmp
+<EXTERNAL>::fopen
+<EXTERNAL>::fgets
+<EXTERNAL>::fclose
+<EXTERNAL>::strtoul
+<EXTERNAL>::memcmp
+<EXTERNAL>::memchr
+<EXTERNAL>::free
+<EXTERNAL>::munmap
+<EXTERNAL>::stat
+<EXTERNAL>::chmod
+<EXTERNAL>::strcpy
+<EXTERNAL>::memset
+<EXTERNAL>::abort
+<EXTERNAL>::mprotect
+<EXTERNAL>::strncpy
+<EXTERNAL>::syscall
+<EXTERNAL>::sysconf
+<EXTERNAL>::vfprintf
+<EXTERNAL>::vprintf
+<EXTERNAL>::feof
+<EXTERNAL>::getc
+<EXTERNAL>::sscanf
+<EXTERNAL>::__android_log_vprint
+<EXTERNAL>::fflush
+<EXTERNAL>::fwrite
+<EXTERNAL>::vsnprintf
+<EXTERNAL>::atoi
+<EXTERNAL>::dlsym
+<EXTERNAL>::fstat
+<EXTERNAL>::open
+<EXTERNAL>::dlclose
+<EXTERNAL>::getauxval
+<EXTERNAL>::calloc
+<EXTERNAL>::__read_chk
+<EXTERNAL>::dl_iterate_phdr
+<EXTERNAL>::rewind
+<EXTERNAL>::__strchr_chk
+<EXTERNAL>::strlcpy
+<EXTERNAL>::pthread_mutex_lock
+<EXTERNAL>::pthread_mutex_unlock
+<EXTERNAL>::dlopen
+<EXTERNAL>::realloc
+<EXTERNAL>::posix_memalign
+<EXTERNAL>::pthread_rwlock_rdlock
+<EXTERNAL>::openlog
+<EXTERNAL>::pthread_rwlock_unlock
+<EXTERNAL>::vasprintf
+<EXTERNAL>::pthread_setspecific
+<EXTERNAL>::fprintf
+<EXTERNAL>::pthread_rwlock_wrlock
+<EXTERNAL>::closelog
+<EXTERNAL>::android_set_abort_message
+<EXTERNAL>::pthread_key_delete
+<EXTERNAL>::pthread_getspecific
+<EXTERNAL>::snprintf
+<EXTERNAL>::fputc
+<EXTERNAL>::syslog
+<EXTERNAL>::pthread_key_create
+<EXTERNAL>::pthread_once
+<EXTERNAL>::strncmp

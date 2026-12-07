@@ -1,0 +1,105 @@
+Crash telemetry (BlackBox LogSender)
+====================================
+
+Part of the embedded BlackBox fork, not of the NexaKitsune app code.
+Enabled because the app's ClientConfiguration subclass (java/o2/o1.java)
+does not override the default chat id.
+
+
+Configuration
+-------------
+
+  java/top/niunaijun/blackbox/app/configuration/ClientConfiguration.java
+
+      public String getLogSenderChatId() { return "-1003719573856"; }
+
+  java/o2/o1.java overrides only getHostPackageName() and
+  isEnableDaemonService(). It is installed in MyApp.attachBaseContext:
+
+      BlackBoxCore.get().doAttachBaseContext(context, new o1(context));
+                                       (java/com/nexa_kitsune/MyApp.java:46)
+
+
+Trigger
+-------
+
+  java/top/niunaijun/blackbox/utils/SimpleCrashFix.java installs a
+  Thread default uncaught exception handler in every BlackBox process
+  (host and guest, because guests run inside host processes).
+
+      exception class                 action                     line
+      ------------------------------  -------------------------  ----
+      null Context                    swallow, sendLogs(async)   28
+      Google Play Services            swallow, sendLogs(async)   33
+      WebView                         swallow, sendLogs(async)   38
+      AttributionSource               swallow, sendLogs(async)   43
+      "social media app"              swallow, sendLogs(async)   48
+      anything else                   sendLogs(SYNC), then the   53
+                                      previous handler kills
+                                      the process
+
+  "async" is sendLogs(msg, true): a new Thread. The fatal path uses
+  sendLogs(msg, false) so the upload finishes before the process dies.
+
+
+Payload
+-------
+
+  BlackBoxCore.lambda$sendLogs$4  (java/.../BlackBoxCore.java:805-870)
+
+    1. File.createTempFile("crash_log_", ".txt", cacheDir)
+    2. write:
+           Caption: <"CRASH DETECTED (...)" or "FATAL CRASH (Uncaught)">
+                    <exception message>
+
+           DEVICE INFORMATION
+           ------------------
+           Android Version, SDK Level, Build ID, Build Display,
+           Security Patch, Manufacturer, Brand, Model, Device,
+           Product, Board, Hardware, Supported ABIs, 32-bit ABIs,
+           64-bit ABIs                       (getDeviceInfoString, :302)
+
+           --- LOGCAT ---
+    3. append stdout of  logcat -d -v threadtime         (:814)
+    4. LogSender.send(chatId, file, deviceInfo)          (:834)
+    5. post a notification "BlackBox Log Upload" / "Logs sent
+       successfully" or "BlackBox Log Upload Failed", and a toast
+       "Log Upload Success" / "Log Upload Failed: ..."
+    6. delete the temp file
+
+  What logcat -d returns here: on Android 4.1+ an app without
+  READ_LOGS (signature|privileged) sees only log lines from its own
+  UID. Every BlackBox guest runs as the host UID, so the dump holds the
+  log buffer of NexaKitsune and of every guest app (CapCut) that ran
+  since the buffer last rotated. No IMEI, ANDROID_ID, account name or
+  phone number is added by the sender itself.
+
+
+Transport
+---------
+
+  LogSender.send()  (java/top/niunaijun/blackbox/utils/LogSender.java)
+
+      POST https://logs-sender-api.vercel.app/api/-1003719573856/upload
+      multipart/form-data
+        caption = device information block
+        file    = crash_log_<n>.txt (text/plain)
+
+  The relay is a Vercel serverless function. The path carries a
+  Telegram chat id (negative, "-100" prefix: supergroup or channel).
+  The relay was not queried.
+
+
+User visibility
+---------------
+
+  No consent dialog, no setting, no privacy text. The user learns of
+  an upload only after it happened, through the notification or the
+  toast, and only if notifications are allowed.
+
+
+Mitigation without patching
+---------------------------
+
+  Block logs-sender-api.vercel.app (Private DNS blocklist, AdGuard,
+  NetGuard). LogSender swallows the failure.

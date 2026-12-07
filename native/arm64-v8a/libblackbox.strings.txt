@@ -1,0 +1,1105 @@
+00103f95 __cxa_finalize
+00103fa4 __cxa_atexit
+00103fb1 __register_atfork
+00103fc3 __stack_chk_fail
+00103fd4 JNI_OnLoad
+00103fdf __system_property_get
+00103ff5 strtol
+00103ffc __android_log_print
+00104010 _Znwm
+00104016 strlen
+0010401d _ZdlPv
+00104024 xdl_open
+0010402d xdl_sym
+00104035 xdl_close
+0010403f __cxa_begin_catch
+00104051 __cxa_end_catch
+00104061 _ZSt9terminatev
+00104071 __gxx_personality_v0
+00104086 strstr
+0010408d malloc
+00104094 memcpy
+0010409b strdup
+001040a2 memmove
+001040aa __open_2
+001040b3 lseek
+001040b9 __errno
+001040c1 strerror
+001040ca mmap
+001040cf close
+001040d5 strcmp
+001040dc fopen
+001040e2 fgets
+001040e8 fclose
+001040ef strtoul
+001040f7 memcmp
+001040fe memchr
+00104105 free
+0010410a munmap
+00104111 __cxa_allocate_exception
+0010412a _ZTISt12out_of_range
+0010413f _ZNSt12out_of_rangeD1Ev
+00104157 __cxa_throw
+00104163 __cxa_free_exception
+00104178 _ZNSt11logic_errorC2EPKc
+00104191 _ZTVSt12out_of_range
+001041a6 _ZTISt12length_error
+001041bb _ZNSt12length_errorD1Ev
+001041d3 _ZTVSt12length_error
+001041e8 _ZNSt20bad_array_new_lengthC1Ev
+00104208 _ZTISt20bad_array_new_length
+00104225 _ZNSt20bad_array_new_lengthD1Ev
+00104245 _ZNSt6__ndk112__next_primeEm
+00104262 _ZTSSt12out_of_range
+00104277 _ZTSSt11logic_error
+0010428b _ZTSSt9exception
+0010429c _ZTISt9exception
+001042ad _ZTVN10__cxxabiv117__class_type_infoE
+001042d3 _ZTISt11logic_error
+001042e7 _ZTVN10__cxxabiv120__si_class_type_infoE
+00104310 _ZTSSt12length_error
+00104325 _ZTSSt20bad_array_new_length
+00104342 _ZTSSt9bad_alloc
+00104353 _ZTISt9bad_alloc
+00104364 stat
+00104369 chmod
+0010436f strcpy
+00104376 xdl_dsym
+0010437f DobbyHook
+00104389 log_internal_impl
+0010439b memset
+001043a2 CodePatch
+001043ac __cxa_pure_virtual
+001043bf _ZTVN10__cxxabiv121__vmi_class_type_infoE
+001043e9 abort
+001043ef __sF
+001043f4 mprotect
+001043fd strncpy
+00104405 syscall
+0010440d sysconf
+00104415 vfprintf
+0010441e vprintf
+00104426 feof
+0010442b getc
+00104430 sscanf
+00104437 __android_log_vprint
+0010444c fflush
+00104453 fwrite
+0010445a log_set_level
+00104468 log_switch_to_file
+0010447b log_switch_to_syslog
+00104490 vsnprintf
+0010449a DobbySymbolResolver
+001044ae atoi
+001044b3 dlsym
+001044b9 linker_dlopen
+001044c7 fstat
+001044cd open
+001044d2 xdl_linker_force_dlopen
+001044ea dlclose
+001044f2 xdl_util_ends_with
+00104505 xdl_iterate_phdr_impl
+0010451b xdl_iterate_get_full_pathname
+00104539 xdl_addr
+00104542 xdl_addr_clean
+00104551 xdl_iterate_phdr
+00104562 xdl_info
+0010456b getauxval
+00104575 calloc
+0010457c __read_chk
+00104587 xdl_lzma_decompress
+0010459b dl_iterate_phdr
+001045ab xdl_util_get_api_level
+001045c2 xdl_linker_lock
+001045d2 xdl_linker_unlock
+001045e4 rewind
+001045eb __strchr_chk
+001045f8 xdl_util_trim_ending
+0010460d strlcpy
+00104615 pthread_mutex_lock
+00104628 pthread_mutex_unlock
+0010463d dlopen
+00104644 xdl_util_starts_with
+00104659 realloc
+00104661 posix_memalign
+00104670 pthread_rwlock_rdlock
+00104686 openlog
+0010468e pthread_rwlock_unlock
+001046a4 vasprintf
+001046ae pthread_setspecific
+001046c2 fprintf
+001046ca pthread_rwlock_wrlock
+001046e0 closelog
+001046e9 android_set_abort_message
+00104703 pthread_key_delete
+00104716 pthread_getspecific
+0010472a snprintf
+00104733 fputc
+00104739 syslog
+00104740 pthread_key_create
+00104753 pthread_once
+00104760 strncmp
+00104768 __llvm_fs_discriminator__
+00104782 _ZTISt14overflow_error
+00104799 _ZNSt14overflow_errorD1Ev
+001047b3 _ZNSt13runtime_errorC2EPKc
+001047ce _ZTVSt14overflow_error
+001047e5 _ZNSt11logic_errorC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+00104840 _ZTVSt11logic_error
+00104854 _ZNSt9exceptionD2Ev
+00104868 _ZNSt11logic_errorC2ERKS_
+00104882 _ZNSt11logic_erroraSERKS_
+0010489c _ZNSt13runtime_errorC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+001048f9 _ZTVSt13runtime_error
+0010490f _ZNSt13runtime_errorC2ERKS_
+0010492b _ZNSt13runtime_erroraSERKS_
+00104947 _ZNSt6__ndk121__throw_runtime_errorEPKc
+0010496f _ZNSt13runtime_errorC1EPKc
+0010498a _ZTISt13runtime_error
+001049a0 _ZNSt13runtime_errorD1Ev
+001049b9 _ZNSt11logic_errorC1ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+00104a14 _ZNSt11logic_errorC1EPKc
+00104a2d _ZNSt11logic_errorC1ERKS_
+00104a47 _ZNSt13runtime_errorC1ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+00104aa4 _ZNSt13runtime_errorC1ERKS_
+00104ac0 _ZSt14set_unexpectedPFvvE
+00104ada __cxa_unexpected_handler
+00104af3 _ZSt13set_terminatePFvvE
+00104b0c __cxa_terminate_handler
+00104b24 _ZSt15set_new_handlerPFvvE
+00104b3f __cxa_new_handler
+00104b51 __cxa_get_globals
+00104b63 __cxa_get_globals_fast
+00104b7a _ZSt14get_unexpectedv
+00104b90 _ZSt10unexpectedv
+00104ba2 _ZSt13get_terminatev
+00104bb7 _ZSt15get_new_handlerv
+00104bce __cxa_demangle
+00104bdd __emutls_get_address
+00104bf2 __cxa_deleted_virtual
+00104c08 _ZNSt9exceptionD0Ev
+00104c1c _ZNSt9exceptionD1Ev
+00104c30 _ZNKSt9exception4whatEv
+00104c48 _ZNSt13bad_exceptionD0Ev
+00104c61 _ZNSt13bad_exceptionD1Ev
+00104c7a _ZNKSt13bad_exception4whatEv
+00104c97 _ZNSt9bad_allocC2Ev
+00104cab _ZTVSt9bad_alloc
+00104cbc _ZNSt9bad_allocD0Ev
+00104cd0 _ZNSt9bad_allocD1Ev
+00104ce4 _ZNKSt9bad_alloc4whatEv
+00104cfc _ZNSt20bad_array_new_lengthC2Ev
+00104d1c _ZTVSt20bad_array_new_length
+00104d39 _ZNSt20bad_array_new_lengthD0Ev
+00104d59 _ZNKSt20bad_array_new_length4whatEv
+00104d7d _ZTVSt9exception
+00104d8e _ZTVSt13bad_exception
+00104da4 _ZTISt13bad_exception
+00104dba _ZTSSt13bad_exception
+00104dd0 _ZNSt13bad_exceptionD2Ev
+00104de9 _ZNSt9bad_allocC1Ev
+00104dfd _ZNSt9bad_allocD2Ev
+00104e11 _ZNSt20bad_array_new_lengthD2Ev
+00104e31 _ZNSt11logic_errorD2Ev
+00104e48 _ZNSt11logic_errorD0Ev
+00104e5f _ZNSt11logic_errorD1Ev
+00104e76 _ZNKSt11logic_error4whatEv
+00104e91 _ZNSt13runtime_errorD2Ev
+00104eaa _ZNSt13runtime_errorD0Ev
+00104ec3 _ZNKSt13runtime_error4whatEv
+00104ee0 _ZNSt12domain_errorD0Ev
+00104ef8 _ZNSt12domain_errorD1Ev
+00104f10 _ZNSt16invalid_argumentD0Ev
+00104f2c _ZNSt16invalid_argumentD1Ev
+00104f48 _ZNSt12length_errorD0Ev
+00104f60 _ZNSt12out_of_rangeD0Ev
+00104f78 _ZNSt11range_errorD0Ev
+00104f8f _ZNSt11range_errorD1Ev
+00104fa6 _ZNSt14overflow_errorD0Ev
+00104fc0 _ZNSt15underflow_errorD0Ev
+00104fdb _ZNSt15underflow_errorD1Ev
+00104ff6 _ZTVSt12domain_error
+0010500b _ZTISt12domain_error
+00105020 _ZTSSt12domain_error
+00105035 _ZTVSt16invalid_argument
+0010504e _ZTISt16invalid_argument
+00105067 _ZTSSt16invalid_argument
+00105080 _ZTVSt11range_error
+00105094 _ZTISt11range_error
+001050a8 _ZTSSt11range_error
+001050bc _ZTSSt13runtime_error
+001050d2 _ZTSSt14overflow_error
+001050e9 _ZTVSt15underflow_error
+00105101 _ZTISt15underflow_error
+00105119 _ZTSSt15underflow_error
+00105131 _ZNSt12domain_errorD2Ev
+00105149 _ZNSt16invalid_argumentD2Ev
+00105165 _ZNSt12length_errorD2Ev
+0010517d _ZNSt12out_of_rangeD2Ev
+00105195 _ZNSt11range_errorD2Ev
+001051ac _ZNSt14overflow_errorD2Ev
+001051c6 _ZNSt15underflow_errorD2Ev
+001051e1 _ZNSt9type_infoD2Ev
+001051f5 _ZNSt9type_infoD0Ev
+00105209 _ZNSt9type_infoD1Ev
+0010521d _ZNSt8bad_castC2Ev
+00105230 _ZTVSt8bad_cast
+00105240 _ZNSt8bad_castD2Ev
+00105253 _ZNSt8bad_castD0Ev
+00105266 _ZNSt8bad_castD1Ev
+00105279 _ZNKSt8bad_cast4whatEv
+00105290 _ZNSt10bad_typeidC2Ev
+001052a6 _ZTVSt10bad_typeid
+001052b9 _ZNSt10bad_typeidD2Ev
+001052cf _ZNSt10bad_typeidD0Ev
+001052e5 _ZNSt10bad_typeidD1Ev
+001052fb _ZNKSt10bad_typeid4whatEv
+00105315 _ZTISt8bad_cast
+00105325 _ZTISt10bad_typeid
+00105338 _ZTVSt9type_info
+00105349 _ZTISt9type_info
+0010535a _ZTSSt9type_info
+0010536b _ZTSSt8bad_cast
+0010537b _ZTSSt10bad_typeid
+0010538e _ZNSt8bad_castC1Ev
+001053a1 _ZNSt10bad_typeidC1Ev
+001053b7 _ZTIN10__cxxabiv116__shim_type_infoE
+001053dc _ZTIN10__cxxabiv117__class_type_infoE
+00105402 __dynamic_cast
+00105411 _ZTIN10__cxxabiv117__pbase_type_infoE
+00105437 _ZTSDn
+0010543e _ZTIN10__cxxabiv119__pointer_type_infoE
+00105466 _ZTSv
+0010546c _ZTIN10__cxxabiv120__function_type_infoE
+00105495 _ZTIN10__cxxabiv129__pointer_to_member_type_infoE
+001054c7 _ZTSN10__cxxabiv116__shim_type_infoE
+001054ec _ZTSN10__cxxabiv117__class_type_infoE
+00105512 _ZTSN10__cxxabiv117__pbase_type_infoE
+00105538 _ZTSN10__cxxabiv119__pointer_type_infoE
+00105560 _ZTSN10__cxxabiv120__function_type_infoE
+00105589 _ZTSN10__cxxabiv129__pointer_to_member_type_infoE
+001055bb _ZTVN10__cxxabiv116__shim_type_infoE
+001055e0 _ZTVN10__cxxabiv123__fundamental_type_infoE
+0010560c _ZTIN10__cxxabiv123__fundamental_type_infoE
+00105638 _ZTSN10__cxxabiv123__fundamental_type_infoE
+00105664 _ZTIv
+0010566a _ZTSPv
+00105671 _ZTIPv
+00105678 _ZTVN10__cxxabiv119__pointer_type_infoE
+001056a0 _ZTSPKv
+001056a8 _ZTIPKv
+001056b0 _ZTIDn
+001056b7 _ZTSPDn
+001056bf _ZTIPDn
+001056c7 _ZTSPKDn
+001056d0 _ZTIPKDn
+001056d9 _ZTSb
+001056df _ZTIb
+001056e5 _ZTSPb
+001056ec _ZTIPb
+001056f3 _ZTSPKb
+001056fb _ZTIPKb
+00105703 _ZTSw
+00105709 _ZTIw
+0010570f _ZTSPw
+00105716 _ZTIPw
+0010571d _ZTSPKw
+00105725 _ZTIPKw
+0010572d _ZTSc
+00105733 _ZTIc
+00105739 _ZTSPc
+00105740 _ZTIPc
+00105747 _ZTSPKc
+0010574f _ZTIPKc
+00105757 _ZTSh
+0010575d _ZTIh
+00105763 _ZTSPh
+0010576a _ZTIPh
+00105771 _ZTSPKh
+00105779 _ZTIPKh
+00105781 _ZTSa
+00105787 _ZTIa
+0010578d _ZTSPa
+00105794 _ZTIPa
+0010579b _ZTSPKa
+001057a3 _ZTIPKa
+001057ab _ZTSs
+001057b1 _ZTIs
+001057b7 _ZTSPs
+001057be _ZTIPs
+001057c5 _ZTSPKs
+001057cd _ZTIPKs
+001057d5 _ZTSt
+001057db _ZTIt
+001057e1 _ZTSPt
+001057e8 _ZTIPt
+001057ef _ZTSPKt
+001057f7 _ZTIPKt
+001057ff _ZTSi
+00105805 _ZTIi
+0010580b _ZTSPi
+00105812 _ZTIPi
+00105819 _ZTSPKi
+00105821 _ZTIPKi
+00105829 _ZTSj
+0010582f _ZTIj
+00105835 _ZTSPj
+0010583c _ZTIPj
+00105843 _ZTSPKj
+0010584b _ZTIPKj
+00105853 _ZTSl
+00105859 _ZTIl
+0010585f _ZTSPl
+00105866 _ZTIPl
+0010586d _ZTSPKl
+00105875 _ZTIPKl
+0010587d _ZTSm
+00105883 _ZTIm
+00105889 _ZTSPm
+00105890 _ZTIPm
+00105897 _ZTSPKm
+0010589f _ZTIPKm
+001058a7 _ZTSx
+001058ad _ZTIx
+001058b3 _ZTSPx
+001058ba _ZTIPx
+001058c1 _ZTSPKx
+001058c9 _ZTIPKx
+001058d1 _ZTSy
+001058d7 _ZTIy
+001058dd _ZTSPy
+001058e4 _ZTIPy
+001058eb _ZTSPKy
+001058f3 _ZTIPKy
+001058fb _ZTSn
+00105901 _ZTIn
+00105907 _ZTSPn
+0010590e _ZTIPn
+00105915 _ZTSPKn
+0010591d _ZTIPKn
+00105925 _ZTSo
+0010592b _ZTIo
+00105931 _ZTSPo
+00105938 _ZTIPo
+0010593f _ZTSPKo
+00105947 _ZTIPKo
+0010594f _ZTSDh
+00105956 _ZTIDh
+0010595d _ZTSPDh
+00105965 _ZTIPDh
+0010596d _ZTSPKDh
+00105976 _ZTIPKDh
+0010597f _ZTSf
+00105985 _ZTIf
+0010598b _ZTSPf
+00105992 _ZTIPf
+00105999 _ZTSPKf
+001059a1 _ZTIPKf
+001059a9 _ZTSd
+001059af _ZTId
+001059b5 _ZTSPd
+001059bc _ZTIPd
+001059c3 _ZTSPKd
+001059cb _ZTIPKd
+001059d3 _ZTSe
+001059d9 _ZTIe
+001059df _ZTSPe
+001059e6 _ZTIPe
+001059ed _ZTSPKe
+001059f5 _ZTIPKe
+001059fd _ZTSg
+00105a03 _ZTIg
+00105a09 _ZTSPg
+00105a10 _ZTIPg
+00105a17 _ZTSPKg
+00105a1f _ZTIPKg
+00105a27 _ZTSDu
+00105a2e _ZTIDu
+00105a35 _ZTSPDu
+00105a3d _ZTIPDu
+00105a45 _ZTSPKDu
+00105a4e _ZTIPKDu
+00105a57 _ZTSDs
+00105a5e _ZTIDs
+00105a65 _ZTSPDs
+00105a6d _ZTIPDs
+00105a75 _ZTSPKDs
+00105a7e _ZTIPKDs
+00105a87 _ZTSDi
+00105a8e _ZTIDi
+00105a95 _ZTSPDi
+00105a9d _ZTIPDi
+00105aa5 _ZTSPKDi
+00105aae _ZTIPKDi
+00105ab7 _ZTVN10__cxxabiv117__array_type_infoE
+00105add _ZTIN10__cxxabiv117__array_type_infoE
+00105b03 _ZTSN10__cxxabiv117__array_type_infoE
+00105b29 _ZTVN10__cxxabiv120__function_type_infoE
+00105b52 _ZTVN10__cxxabiv116__enum_type_infoE
+00105b77 _ZTIN10__cxxabiv116__enum_type_infoE
+00105b9c _ZTSN10__cxxabiv116__enum_type_infoE
+00105bc1 _ZTIN10__cxxabiv120__si_class_type_infoE
+00105bea _ZTSN10__cxxabiv120__si_class_type_infoE
+00105c13 _ZTIN10__cxxabiv121__vmi_class_type_infoE
+00105c3d _ZTSN10__cxxabiv121__vmi_class_type_infoE
+00105c67 _ZTVN10__cxxabiv117__pbase_type_infoE
+00105c8d _ZTVN10__cxxabiv129__pointer_to_member_type_infoE
+00105cbf _ZnwmRKSt9nothrow_t
+00105cd3 _Znam
+00105cd9 _ZnamRKSt9nothrow_t
+00105ced _ZdlPvRKSt9nothrow_t
+00105d02 _ZdlPvm
+00105d0a _ZdaPv
+00105d11 _ZdaPvRKSt9nothrow_t
+00105d26 _ZdaPvm
+00105d2e _ZnwmSt11align_val_t
+00105d43 _ZnwmSt11align_val_tRKSt9nothrow_t
+00105d66 _ZnamSt11align_val_t
+00105d7b _ZnamSt11align_val_tRKSt9nothrow_t
+00105d9e _ZdlPvSt11align_val_t
+00105db4 _ZdlPvSt11align_val_tRKSt9nothrow_t
+00105dd8 _ZdlPvmSt11align_val_t
+00105def _ZdaPvSt11align_val_t
+00105e05 _ZdaPvSt11align_val_tRKSt9nothrow_t
+00105e29 _ZdaPvmSt11align_val_t
+00105e40 __cxa_init_primary_exception
+00105e5d __cxa_allocate_dependent_exception
+00105e80 __cxa_free_dependent_exception
+00105e9f __cxa_get_exception_ptr
+00105eb7 __cxa_decrement_exception_refcount
+00105eda __cxa_current_exception_type
+00105ef7 __cxa_rethrow
+00105f05 __cxa_increment_exception_refcount
+00105f28 __cxa_current_primary_exception
+00105f48 __cxa_rethrow_primary_exception
+00105f68 __cxa_uncaught_exception
+00105f81 __cxa_uncaught_exceptions
+00105f9b __cxa_call_unexpected
+00105fb1 libc.so
+00105fb9 LIBC
+00105fbe libdl.so
+00105fc7 liblog.so
+00105fd1 libandroid.so
+00105fdf libz.so
+00105fe7 libm.so
+00105fef libblackbox.so
+00111e70 ResourceLoading: Exception while trying to hook ApkAssets.nativeLoad
+00111eb5 ro.boot.qemu
+00111ec2 getLastModifiedTime0
+00111ed7 (Ljava/io/File;I)J
+00111f08 %s success!
+00111f14 AccessFlag:flags = 0x%x,flag = 0x%x
+00111f38 Pure virtual function called!
+00111f56 VTT for 
+00111f5f operator+=
+00111f6a wchar_t
+00111f72 unsigned short
+00111f81 false
+00111f87 unsigned long long
+00111f9a  decltype(auto)
+00111fd9 ro.hardware
+00111fe5 setReadOnly0
+00111ff2 statvfs
+00111ffa XzUnpacker_IsStreamWasFinished
+00112019 %s:%d: %s
+00112028 __float128
+00112033 decltype(auto)
+00112042  imaginary
+0011204d libunwind: %s - %s\n
+00112061 DW_EH_PE_funcrel pointer encoding not supported
+0011209e HiddenAPI: Android version < 29, no need to disable
+001120d2 _ZN3artL32VMRuntime_setHiddenApiExemptionsEP7_JNIEnvP7_jclassP13_jobjectArray
+00112120 ResourceLoading: Could not open libandroid_runtime.so
+00112156 ()Ljava/lang/String;
+0011216b /proc/self/maps
+0011217b list0
+00112181 android/os/Binder
+00112193 nativeOffset
+001121a0 (Ljava/lang/Class;Ljava/lang/reflect/Method;)V
+001121cf DobbyHook
+001121d9 /Users/runner/work/Dobby/Dobby/source/MemoryAllocator/MemoryArena.cc
+00112223 typename 
+0011222d getSavedFloatRegister
+00112247 (Ljava/lang/String;)Ljava/lang/String;
+0011226e ro.product.brand
+0011227f lahaina
+00112287 Error checking method flags, assuming not native
+001122b8 nativeOffset2
+001122c6 [vdso]
+001122cd /vendor/lib64/egl/
+001122e0 unexpected_handler unexpectedly returned
+0011230c operator=
+00112316 operator,
+00112320 operator>=
+0011232b __int128
+00112334 libunwind: malformed DW_CFA_def_cfa DWARF unwind, reg too big\n
+00112384 found %s %p in %s in symtab by linear lookup
+001123f2 1A2B3C4D5E6F
+001123ff xdl_open failed for libc.so
+0011241b findLoadedClass
+0011242b UnixFileSystemHook: Failed to hook getLastModifiedTime0, continuing without it
+0011247a getDeclaringClass
+0011248c Dobby
+00112492 %s/%s
+00112498 std::exception
+001124a7 std::bad_cast
+001124b5 operator.*
+001124c0 sizeof 
+001124c8  [enable_if:
+001124d5 libunwind: malformed DW_CFA_val_offset DWARF unwind, reg (%lu) out of range\n\n
+0011253b CIE version is not 1 or 3
+00112555 ResourceLoading: Found open function at %p
+00112583 VirtualSpoof: __system_property_get hook loaded
+001125b3 setLastModifiedTime0
+001125c8 top/niunaijun/jnihook/jni/JniHook
+001125ea [!] function address is 0x0\n
+00112607 XzUnpacker_Free
+00112617 ro.build.version.sdk=
+0011262d bad_array_new_length
+00112642 out/llvm-project/libcxxabi/src/private_typeinfo.cpp
+00112676 operator&
+00112680 operator<<
+0011268b operator|
+00112695 operator>>
+001126a0 yptnk
+001126a6 ::friend 
+001126b0 char8_t
+001126b8 std::nullptr_t
+001126c7 _Unwind_Resume() can't return
+001126e5 libunwind: malformed DW_CFA_def_cfa_sf DWARF unwind, reg too big\n
+00112727 Can't binary search on variable length encoded data.
+00112764 NativeCore
+0011276f found %s %p in %s in dynsym by gnuhash
+00112796 Pixel 6
+0011279e ro.build.type
+001127ac jni register error.
+001127c0 java/lang/reflect/Field
+001127d8 GenRelocateCodeAndBranch
+001127f1 %lx-%lx %4c %lx %hhx:%hhx %ld %n
+00112812 get_process_map_with_proc_maps
+00112831 operator==
+0011283c operator++
+00112847 static_cast
+00112858 ro.arch
+00112860 getULEB128
+00112871 HiddenAPI: Failed to create wildcard string
+0011289d found symbol %s by short %s
+001128b9 ro.kernel.qemu
+001128c9 (Ljava/io/File;)J
+001128db (Ljava/io/File;IZZ)Z
+001128f0 file_unmap
+001128fe long double
+0011290a  complex
+00112913 unsigned 
+0011291d libunwind: malformed DW_CFA_offset_extended DWARF unwind, reg too big\n
+00112967 FDE has zero length
+0011297b enableIO
+00112984 HiddenAPI: Didn't find setHiddenApiExemptions in any form
+001129be _ZN7android8ApkAssets9nativeLoadEPKc
+001129e3 Google
+001129ea ro.product.cpu.abi
+001129fd de/robv/android/xposed/
+00112a15 canonicalize0
+00112a23 (Ljava/io/File;)Z
+00112a35 init jni hook error. art_method_native_offset not found!
+00112a6e getArtField
+00112a7e XzUnpacker_Code
+00112a8e terminate_handler unexpectedly returned
+00112ab6 catching a class without an object?
+00112ada non-virtual thunk to 
+00112af0 Invalid access!
+00112b00 operator&&
+00112b0b dynamic_cast
+00112b18 Popping empty vector!
+00112b2e noexcept
+00112b37 truncated uleb128 expression
+00112b54 libunwind: unsupported .eh_frame_hdr version: %u at %lx\n
+00112b9d hideXposed
+00112ba8 libandroid_runtime.so
+00112bbe .symtab
+00112bc6 found %s %p in %s in dynsym by elfhash
+00112bed Skipping hook for non-native method: %s.%s
+00112c18 getDesc
+00112c20 java/lang/reflect/Executable
+00112c3d [!] function %p already been hooked.\n
+00112c63 __dl__Z9do_dlopenPKciPK17android_dlextinfoPv
+00112c90 __dl__Z8__dlopenPKciPKv
+00112ca8 /system/lib64/liblzma.so
+00112cc1 uncaught
+00112cca typeinfo name for 
+00112cdd operator co_await
+00112cef reinterpret_cast
+00112d05 exynos9810
+00112d10 unsupported arm64 register
+00112d2b unsupported restore location for register
+00112d55 getTableEntrySize
+00112d67 ResourceLoading: Exception while trying to hook file system calls
+00112da9 ResourceLoading: Native resource loading hooks initialized (without system properties)
+00112e00 ro.build.version.security_patch
+00112e20 ro.hardware.egl
+00112e30 __system_property_get
+00112e46 java/lang/VMClassLoader
+00112e5e setPermission0
+00112e71 std::bad_alloc
+00112e80 operator&=
+00112e8b operator[]
+00112e96 operator<
+00112ea0 operator new[]
+00112eaf operator|=
+00112ebe decimal128
+00112ec9 union
+00112ecf truncated sleb128 expression
+00112eec DW_OP_piece not implemented
+00112f17 ro.serialno
+00112f28 (Ljava/io/File;)[Ljava/lang/String;
+00112f4c UnixFileSystemHook: Failed to hook createDirectory0, continuing without it
+00112f97 UnixFileSystemHook: Failed to hook setReadOnly0, continuing without it
+00112fde (Ljava/lang/Class;Ljava/lang/reflect/Field;)V
+0011300c (Ljava/lang/reflect/Method;)Ljava/lang/String;
+0011303b terminating due to %s exception of type %s
+00113069 operator delete[]
+00113080 sizeof...
+0011308a out/llvm-project/libcxxabi/src/demangle/Utility.h
+001130bc evaluateExpression
+001130d2 loadEmptyDex
+001130df ro.build.fingerprint
+001130f4 Anti-detection hooks installation complete
+0011311f java/io/UnixFileSystem
+00113136 sizeof... 
+00113141 const_cast
+0011314c operator~
+00113156 operator>>=
+00113162 short
+00113168 unsigned __int128
+0011317a unwind_phase2
+00113188 malformed uleb128 expression
+001131a5 unsupported restore location for float register
+001131dc art::VMRuntime::setHiddenApiExemptions(_JNIEnv*, _jclass*, _jobjectArray*)
+00113229 ResourceLoading: Could not find ApkAssets.nativeLoad symbol
+00113265 (Ljava/lang/String;Ljava/lang/String;ILjava/lang/ClassLoader;[Ldalvik/system/DexPathList$Element;)Ljava/lang/Object;
+001132da ro.product.device
+001132f1 VirtualSpoof
+001132fe File system hooks installed
+0011331a findClass fail: %s %s
+00113330 setAccessible
+0011333e NATIVE_OFFSET_2
+0011334e AllocateChunk
+0011335c GetProtectionFromMemoryPermission
+0011337e __loader_dlopen
+0011338e std::bad_exception
+001133a4 decltype
+001133ad operator.
+001133b7 operator-
+001133c1 operator name does not start with 'operator'
+001133ee double
+001133f5 libunwind: malformed DW_CFA_register DWARF unwind, reg2 too big\n
+00113436 DW_EH_PE_aligned pointer encoding not supported
+00113466 getSavedRegister
+0011347b (Ljava/io/File;)Ljava/io/File;
+0011349e HiddenAPI: Failed to load libart.so
+001134c2 java/lang/String
+001134d3 HiddenAPI: Failed to create args array
+001134fa ELF_UTIL
+00113503 found: %s
+0011350d update path: %s
+0011351d string_view::substr
+00113531 createFileExclusively0
+00113548 UnixFileSystemHook: Failed to hook Linux.statvfs, continuing without it
+00113590 link_confused_instructions
+001135ab __dl__ZL10g_dl_mutex
+001135c0 initializer for module 
+001135d8 (anonymous namespace)
+001135ee operator<=>
+00113603 getRegister
+00113617 FDE is really a CIE
+0011362b me/weishu/epic
+0011363a NATIVE_OFFSET
+00113648 getMethodName
+00113656 /vendor/lib64/
+00113665 /vendor/lib64/vndk-sp/
+0011367c terminating due to %s foreign exception
+001136a4 thread-local initialization routine for 
+001136cd guard variable for 
+001136e1 alignof 
+001136ea operator*
+001136f4 unsigned char
+00113702 > typename 
+0011374c Spoof installed successfully
+00113769 (Ljava/io/File;J)Z
+0011377c [!] [%s:%d:%s]: \n
+0011378e terminate_handler unexpectedly threw an exception
+001137c0 unexpected
+001137cb vtable for 
+001137da operator*=
+001137ea  noexcept
+001137f4 string literal
+00113807 char32_t
+00113810 libunwind: malformed DW_CFA_expression DWARF unwind, reg too big\n
+0011385b 2022-01-05
+00113866 ro.boot.hardware
+00113877 ro.kernel.android.qemud
+0011388f UnixFileSystemHook: Failed to hook createFileExclusively0, continuing without it
+001138e0 Method is not native, skipping hook
+00113904 /Users/runner/work/Dobby/Dobby/source/UserMode/PlatformUtil/Linux/ProcessRuntimeUtility.cc
+0011395f [!] munmap failed\n
+0011397e /system/build.prop
+00113991 typeinfo for 
+0011399f out/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h
+001139d9 shrinkToSize() can't expand!
+001139f6 libunwind: malformed DW_CFA_offset_extended_sf DWARF unwind, reg too big\n
+00113a47 disableResourceLoading
+00113a5e Failed to obtain SDK int
+00113a77 HiddenAPI: Found symbol %s at %p
+00113a98 ro.product.model
+00113aa9 ro.build.tags
+00113ab7 [spoof] %s = %s
+00113ac7 .dynstr
+00113acf linker64
+00113adb operator<=
+00113aeb out/llvm-project/libcxxabi/src/fallback_malloc.cpp
+00113b1e unknown pointer encoding
+00113b37 getSLEB128
+00113b42 DW_OP_deref_size with bad size
+00113b6a Spoof hook failed
+00113b7c (Ljava/lang/String;)Z
+00113b92 libcore/io/Linux
+00113ba6 operator--
+00113bb1 <char, std::char_traits<char>
+00113bcf during phase1 personality function said it would stop here, but now in phase2 it did not stop here
+00113c32 libunwind: unsupported .eh_frame_hdr at %lx: need at least 4 bytes of data but only got %zd\n
+00113c9a google
+00113ca1 UnixFileSystemHook: Failed to hook canonicalize0, continuing without it
+00113ce9 /Users/runner/work/Dobby/Dobby/source/UserMode/UnifiedInterface/platform-posix.cc
+00113d3b [!] mmap failed\n
+00113d4c /libc.so
+00113d55 Deleted virtual function called!
+00113d7a decimal32
+00113d84 setRegister
+00113d94 addIORule
+00113d9e ResourceLoading: Could not open libc.so
+00113dc6 java/io/File
+00113dd3 getAbsolutePath
+00113de3 openDexFileNative
+00113df5 oriole
+00113dfc me/weishu/exposed
+00113e0e [!] Failed to alloc page\n
+00113e28 [!] %s open failed\n
+00113e3c CrcGenerateTable
+00113e4d thread-local wrapper routine for 
+00113e6f operator()
+00113e7a libunwind: malformed DW_CFA_restore_extended DWARF unwind, reg too big\n
+00113ec2 DW_EH_PE_textrel pointer encoding not supported
+00113ef2 DWARF opcode not implemented
+00113f1f disableHiddenApi
+00113f37 artMethod
+00113f41 noexcept 
+00113f4b operator delete
+00113f5b  at offset 
+00113f67 allocator
+00113f71 unsigned int
+00113f7e libunwind: malformed DW_CFA_val_expression DWARF unwind, reg too big\n
+00113fdd ro.build.version.release
+00113ff8 AntiDetection
+00114006 UnixFileSystemHook: Failed to hook setPermission0, continuing without it
+00114053 /Users/runner/work/Dobby/Dobby/./source/core/modules/assembler/assembler-arm64.h
+001140a4 vector
+001140c7 'block-literal'
+001140d7 basic_iostream
+001140f0 unknown register
+00114101 .strtab
+00114109 dalvik/system/DexFile
+0011411f google/oriole/oriole:12/SP1A.210812.015/7679548:user/release-keys
+00114161 terminating due to %s exception of type %s: %s
+00114195 invocation function for block in 
+001141b7 covariant return thunk to 
+001141d5 operator%
+001141df signed char
+001141eb long long
+001141f5 decimal64
+00114204 DW_EH_PE_datarel is invalid with a datarelBase of 0
+00114238 Unknown DWARF encoding for search table.
+00114265 ResourceLoading: Found ApkAssets.nativeLoad at %p
+00114297 found %s %p in %s in symtab by linear lookup short
+001142ca basic_string
+001142d7 get method id fail: %s %s
+001142f3 /Users/runner/work/Dobby/Dobby/source/InstructionRelocation/arm64/ARM64InstructionRelocation.cc
+00114353 [!] %s\n\n
+0011435c unreachable code!!!
+00114370 /system/lib64
+0011437e .gnu_debugdata
+0011438d template parameter object for 
+001143ac construction vtable for 
+001143c5 operator/=
+001143d0 operator!
+001143da operator->*
+001143e6 , std::allocator<char>
+001143fd libunwind: malformed DW_CFA_GNU_negative_offset_extended DWARF unwind, reg too big\n
+00114451 ro.build.version.sdk
+00114466 get module base %s: %lx
+0011447e /blackbox/
+00114489 ro.product.board
+0011449a arm64-v8a
+001144a4 release-keys
+001144b1 me.weishu.exposed
+001144c3 (Ljava/lang/ClassLoader;Ljava/lang/String;)Ljava/lang/Class;
+00114528 [!] /proc/self/maps parse failed!\n
+0011454b /Users/runner/work/Dobby/Dobby/builtin-plugin/SymbolResolver/elf/dobby_symbol_resolver.cc
+001145a5 file_mmap
+001145af /system/bin/linker64
+001145c4 __dl__ZL10dlopen_extPKciPK17android_dlextinfoPv
+001145f4 __next_prime overflow
+0011460d throw
+00114616 operator
+0011461f operator/
+00114629 operator?
+00114633 nullptr
+0011463b  typename 
+00114646 operator"" 
+00114652 float
+00114658 libunwind: malformed DW_CFA_register DWARF unwind, reg too big\n
+00114698 libunwind: malformed DW_CFA_def_cfa_register DWARF unwind, reg too big\n
+001146e4 (Ljava/lang/String;Ljava/lang/String;)V
+0011470c ResourceLoading: Could not find open function symbol
+00114741 ro.product.manufacturer
+00114759 getSpace0
+00114763 UnixFileSystemHook: Failed to hook getSpace0, continuing without it
+001147a7 (Ljava/lang/String;)Landroid/system/StructStatVfs;
+001147da %lx-%lx r
+001147e4 operator<<=
+001147f0 operator%=
+001147fb operator 
+00114805 basic_ostream
+00114813  volatile
+0011481d  auto
+00114823 _Unwind_Resume
+00114832 libunwind: malformed DW_CFA_undefined DWARF unwind, reg too big\n
+00114876 CIE ID is not zero
+00114889 HiddenAPI: Successfully disabled hidden API restrictions
+001148c2 me.weishu.epic
+001148d1 createDirectory0
+001148e4 init jni hook error. art_field_flags_offset not found!
+0011491b top/niunaijun/jnihook/MethodUtils
+0011493d /Users/runner/work/Dobby/Dobby/source/InterceptRouting/Routing/FunctionInlineReplace/FunctionInlineReplaceExport.cc
+001149b1 unimplemented code!!!
+001149c7 app_process64
+001149d5 Crc64GenerateTable
+001149e8 std::bad_typeid
+001149f8 operator^
+00114a02 operator!=
+00114a10  restrict
+00114a1f unsigned long
+00114a2d CIE start does not match
+00114a46 openDexFileNative: %s
+00114a5c adreno
+00114a63 Installing anti-detection hooks...
+00114a86 UnixFileSystemHook: Failed to hook setLastModifiedTime0, continuing without it
+00114ad5 init jni hook error. art_method_flags_offset not found! (lanjut tanpa flags method)
+00114b29 /libart.so
+00114b34 /apex/com.android.vndk.v
+00114b4d XzUnpacker_Construct
+00114b62 libc++abi
+00114b6c operator>
+00114b76 template<
+00114b80 basic_istream
+00114b8e pixel vector[
+00114ba9 top/niunaijun/blackbox/core/NativeCore
+00114bd0 libc.so
+00114bd8 open(%s) failed: %s
+00114bec de.robv.android
+00114bfc UnixFileSystemHook: Failed to hook list0, continuing without it
+00114c3c /system/bin/app_process64
+00114c56 libc++abi: 
+00114c62 virtual thunk to 
+00114c74 operator new
+00114c81 operator||
+00114c8c operator+
+00114c96 typeid 
+00114ca0  requires 
+00114cb0 char16_t
+00114cb9 libunwind: malformed DW_CFA_val_offset_sf DWARF unwind, reg too big\n
+00114cfe getEncodedP
+00114d0a DW_OP_fbreg not implemented
+00114d32 getCallingUid
+00114d40 redirectPath
+00114d4d libart.so
+00114d57 _ZN3art9VMRuntime22setHiddenApiExemptionsEP7_JNIEnvP7_jclassP13_jobjectArray
+00114da4 HiddenAPI: Failed to find String class
+00114dcb failed to read load address for %s
+00114dee /vendor/lib64/hw/
+00114e00 terminating
+00114e0c out/llvm-project/libcxxabi/src/cxa_demangle.cpp
+00114e3c reference temporary for 
+00114e55 operator^=
+00114e60 operator-=
+00114e6b operator->
+00114e76 struct
+00114e7d libunwind: malformed DW_CFA_same_value DWARF unwind, reg too big\n
+00114ed0 16InterceptRouting
+00114ef0 N2zz5arm6414TurboAssemblerE
+00114f10 N2zz5arm649AssemblerE
+00114f28 10CodeBuffer
+00114f40 N2zz5arm6411CPURegisterE
+00114f5c 12RegisterBase
+00114fa0 14CodeBufferBase
+00114fc0 N2zz13AssemblerBaseE
+00114fe0 28FunctionInlineReplaceRouting
+00115014 10LiteObject
+00115030 22LiteCollectionIterator
+00115050 21LiteIteratorInterface
+00115070 17LiteMutableBuffer
+00115090 16LiteMutableArray
+001150b0 23LiteCollectionInterface
+001150d0 N21LiteIteratorInterface8DelegateE
+0011527a St9exception
+00115287 St13bad_exception
+00115299 St20bad_array_new_length
+001152b2 St9bad_alloc
+001152c0 St12domain_error
+001152d1 St11logic_error
+001152e1 St16invalid_argument
+001152f6 St12length_error
+00115307 St12out_of_range
+00115318 St11range_error
+00115328 St13runtime_error
+0011533a St14overflow_error
+0011534d St15underflow_error
+00115363 N10__cxxabiv116__shim_type_infoE
+00115384 N10__cxxabiv117__class_type_infoE
+001153a6 N10__cxxabiv117__pbase_type_infoE
+001153c8 N10__cxxabiv119__pointer_type_infoE
+001153ec N10__cxxabiv120__function_type_infoE
+00115411 N10__cxxabiv129__pointer_to_member_type_infoE
+00115458 N10__cxxabiv123__fundamental_type_infoE
+00115490 PKDn
+00115523 PKDh
+00115553 PKDu
+0011555f PKDs
+0011556b PKDi
+00115570 N10__cxxabiv117__array_type_infoE
+00115592 N10__cxxabiv116__enum_type_infoE
+001155b3 N10__cxxabiv120__si_class_type_infoE
+001155d8 N10__cxxabiv121__vmi_class_type_infoE
+001155ff St9type_info
+0011560c St8bad_cast
+00115618 St10bad_typeid
+00115796 N12_GLOBAL__N_116itanium_demangle11SpecialNameE
+001157c6 N12_GLOBAL__N_116itanium_demangle4NodeE
+001157ee N12_GLOBAL__N_116itanium_demangle21CtorVtableSpecialNameE
+00115828 N12_GLOBAL__N_116itanium_demangle8NameTypeE
+00115854 N12_GLOBAL__N_116itanium_demangle10ModuleNameE
+00115883 N12_GLOBAL__N_116itanium_demangle24ForwardTemplateReferenceE
+001158c0 N12_GLOBAL__N_116itanium_demangle10BinaryExprE
+001158ef N12_GLOBAL__N_116itanium_demangle10PrefixExprE
+0011591e N12_GLOBAL__N_116itanium_demangle11PostfixExprE
+0011594e N12_GLOBAL__N_116itanium_demangle18ArraySubscriptExprE
+00115985 N12_GLOBAL__N_116itanium_demangle10MemberExprE
+001159b4 N12_GLOBAL__N_116itanium_demangle7NewExprE
+001159df N12_GLOBAL__N_116itanium_demangle10DeleteExprE
+00115a0e N12_GLOBAL__N_116itanium_demangle8CallExprE
+00115a3a N12_GLOBAL__N_116itanium_demangle14ConversionExprE
+00115a6d N12_GLOBAL__N_116itanium_demangle15ConditionalExprE
+00115aa1 N12_GLOBAL__N_116itanium_demangle8CastExprE
+00115acd N12_GLOBAL__N_116itanium_demangle13EnclosingExprE
+00115aff N12_GLOBAL__N_116itanium_demangle14IntegerLiteralE
+00115b32 N12_GLOBAL__N_116itanium_demangle8BoolExprE
+00115b5e N12_GLOBAL__N_116itanium_demangle16FloatLiteralImplIfEE
+00115b96 N12_GLOBAL__N_116itanium_demangle16FloatLiteralImplIdEE
+00115bce N12_GLOBAL__N_116itanium_demangle16FloatLiteralImplIeEE
+00115c06 N12_GLOBAL__N_116itanium_demangle13StringLiteralE
+00115c38 N12_GLOBAL__N_116itanium_demangle15UnnamedTypeNameE
+00115c6c N12_GLOBAL__N_116itanium_demangle26SyntheticTemplateParamNameE
+00115cab N12_GLOBAL__N_116itanium_demangle21TypeTemplateParamDeclE
+00115ce5 N12_GLOBAL__N_116itanium_demangle32ConstrainedTypeTemplateParamDeclE
+00115d2a N12_GLOBAL__N_116itanium_demangle24NonTypeTemplateParamDeclE
+00115d67 N12_GLOBAL__N_116itanium_demangle25TemplateTemplateParamDeclE
+00115da5 N12_GLOBAL__N_116itanium_demangle21TemplateParamPackDeclE
+00115ddf N12_GLOBAL__N_116itanium_demangle15ClosureTypeNameE
+00115e13 N12_GLOBAL__N_116itanium_demangle10LambdaExprE
+00115e42 N12_GLOBAL__N_116itanium_demangle11EnumLiteralE
+00115e72 N12_GLOBAL__N_116itanium_demangle13FunctionParamE
+00115ea4 N12_GLOBAL__N_116itanium_demangle8FoldExprE
+00115ed0 N12_GLOBAL__N_116itanium_demangle22ParameterPackExpansionE
+00115f0b N12_GLOBAL__N_116itanium_demangle10BracedExprE
+00115f3a N12_GLOBAL__N_116itanium_demangle15BracedRangeExprE
+00115f6e N12_GLOBAL__N_116itanium_demangle12InitListExprE
+00115f9f N12_GLOBAL__N_116itanium_demangle29PointerToMemberConversionExprE
+00115fe1 N12_GLOBAL__N_116itanium_demangle15ExprRequirementE
+00116015 N12_GLOBAL__N_116itanium_demangle15TypeRequirementE
+00116049 N12_GLOBAL__N_116itanium_demangle17NestedRequirementE
+0011607f N12_GLOBAL__N_116itanium_demangle12RequiresExprE
+001160b0 N12_GLOBAL__N_116itanium_demangle13SubobjectExprE
+001160e2 N12_GLOBAL__N_116itanium_demangle19SizeofParamPackExprE
+0011611a N12_GLOBAL__N_116itanium_demangle13NodeArrayNodeE
+0011614c N12_GLOBAL__N_116itanium_demangle9ThrowExprE
+00116179 N12_GLOBAL__N_116itanium_demangle13QualifiedNameE
+001161ab N12_GLOBAL__N_116itanium_demangle8DtorNameE
+001161d7 N12_GLOBAL__N_116itanium_demangle22ConversionOperatorTypeE
+00116212 N12_GLOBAL__N_116itanium_demangle15LiteralOperatorE
+00116246 N12_GLOBAL__N_116itanium_demangle19GlobalQualifiedNameE
+0011627e N12_GLOBAL__N_116itanium_demangle19SpecialSubstitutionE
+001162b6 N12_GLOBAL__N_116itanium_demangle27ExpandedSpecialSubstitutionE
+001162f6 N12_GLOBAL__N_116itanium_demangle10AbiTagAttrE
+00116325 N12_GLOBAL__N_116itanium_demangle21StructuredBindingNameE
+0011635f N12_GLOBAL__N_116itanium_demangle12CtorDtorNameE
+00116390 N12_GLOBAL__N_116itanium_demangle12ModuleEntityE
+001163c1 N12_GLOBAL__N_116itanium_demangle20MemberLikeFriendNameE
+001163fa N12_GLOBAL__N_116itanium_demangle10NestedNameE
+00116429 N12_GLOBAL__N_116itanium_demangle9LocalNameE
+00116456 N12_GLOBAL__N_116itanium_demangle13ParameterPackE
+00116488 N12_GLOBAL__N_116itanium_demangle12TemplateArgsE
+001164b9 N12_GLOBAL__N_116itanium_demangle20NameWithTemplateArgsE
+001164f2 N12_GLOBAL__N_116itanium_demangle20TemplateArgumentPackE
+0011652b N12_GLOBAL__N_116itanium_demangle25TemplateParamQualifiedArgE
+00116569 N12_GLOBAL__N_116itanium_demangle12EnableIfAttrE
+0011659a N12_GLOBAL__N_116itanium_demangle23ExplicitObjectParameterE
+001165d6 N12_GLOBAL__N_116itanium_demangle16FunctionEncodingE
+0011660b N12_GLOBAL__N_116itanium_demangle9DotSuffixE
+00116638 N12_GLOBAL__N_116itanium_demangle12NoexceptSpecE
+00116669 N12_GLOBAL__N_116itanium_demangle20DynamicExceptionSpecE
+001166a2 N12_GLOBAL__N_116itanium_demangle12FunctionTypeE
+001166d3 N12_GLOBAL__N_116itanium_demangle13ObjCProtoNameE
+00116705 N12_GLOBAL__N_116itanium_demangle17VendorExtQualTypeE
+0011673b N12_GLOBAL__N_116itanium_demangle8QualTypeE
+00116767 N12_GLOBAL__N_116itanium_demangle15TransformedTypeE
+0011679b N12_GLOBAL__N_116itanium_demangle12BinaryFPTypeE
+001167cc N12_GLOBAL__N_116itanium_demangle10BitIntTypeE
+001167fb N12_GLOBAL__N_116itanium_demangle20PostfixQualifiedTypeE
+00116834 N12_GLOBAL__N_116itanium_demangle15PixelVectorTypeE
+00116868 N12_GLOBAL__N_116itanium_demangle10VectorTypeE
+00116897 N12_GLOBAL__N_116itanium_demangle9ArrayTypeE
+001168c4 N12_GLOBAL__N_116itanium_demangle19PointerToMemberTypeE
+001168fc N12_GLOBAL__N_116itanium_demangle22ElaboratedTypeSpefTypeE
+00116937 N12_GLOBAL__N_116itanium_demangle11PointerTypeE
+00116967 N12_GLOBAL__N_116itanium_demangle13ReferenceTypeE
+001200b5 zPLR
+.comment::00000000 Linker: LLD 19.0.0
+.comment::00000014 Android (13624864, +pgo, +bolt, +lto, +mlgo, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)
+.comment::000000cc Android clang version 19.0.0 (https://github.com/HomuHomu833/llvm-custom 0faa4120fe88d652dee572714f45b6924b026f8b)
+.comment::0000013f Android (4751641 based on r328903) clang version 7.0.2 (https://android.googlesource.com/toolchain/clang 003100370607242ddd5815e4a043907ea9004281) (https://android.googlesource.com/toolchain/llvm 1d739ffb0366421d383e04ff80ec2ee591315116) (based on LLVM 7.0.2svn)
+.shstrtab::00000001 .init_array
+.shstrtab::0000000d .fini_array
+.shstrtab::00000019 .mytext
+.shstrtab::00000021 .text
+.shstrtab::00000027 .got
+.shstrtab::0000002c .comment
+.shstrtab::00000035 .note.android.ident
+.shstrtab::00000049 .got.plt
+.shstrtab::00000052 .rela.plt
+.shstrtab::0000005c .bss
+.shstrtab::00000061 .dynstr
+.shstrtab::00000069 .eh_frame_hdr
+.shstrtab::00000077 .gnu.version_r
+.shstrtab::00000086 .data.rel.ro
+.shstrtab::00000093 .rela.dyn
+.shstrtab::0000009d .gnu.version
+.shstrtab::000000aa .dynsym
+.shstrtab::000000b2 .gnu.hash
+.shstrtab::000000bc .relro_padding
+.shstrtab::000000cb .eh_frame
+.shstrtab::000000d5 .gcc_except_table
+.shstrtab::000000e7 __lcxx_override
+.shstrtab::000000f7 .note.gnu.build-id
+.shstrtab::0000010a .dynamic
+.shstrtab::00000113 .shstrtab
+.shstrtab::0000011d .rodata
+.shstrtab::00000125 .data

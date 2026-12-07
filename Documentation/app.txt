@@ -1,0 +1,362 @@
+Application logic, feature by feature
+=====================================
+
+How we read it. The Java layer is thin: activities collect a draft id
+or a file path, call one JNI method, write the returned JSON to the
+cache dir and call a second JNI method that copies it into CapCut's
+storage. All editing logic sits in libmyapplication.so as C++ built on
+nlohmann::json (the "[json.exception." and "type must be string, but
+is " strings give it away). Ghidra recovers the control flow but not
+the json types, so we name things from three sources: the JSON keys
+the code indexes (CapCut draft schema), the Indonesian log and error
+strings, and the Java caller. `tools/gfn.py strings` prints the strings
+reachable from a function, which is how each section below was
+started before reading the C.
+
+Confidence markers used below:
+  [code]     read from the decompiled C or Java
+  [strings]  inferred from the keys and log strings a function uses
+
+CapCut stores one draft per folder:
+
+    <files>/newdrafts/<draft_id>/<draft_id>.json       the timeline
+    <files>/newdrafts/<draft_id>/attachment/patch/mini_draft.json
+    <files>/tem_projects_root/<template_id>/template.json
+
+<files> is /data/data/com.lemon.lvoverseas/files in root mode and
+<host data>/blackbox/data/user/0/com.lemon.lvoverseas/files when CapCut
+runs inside the app's own BlackBox sandbox.
+
+
+0. Shared plumbing
+------------------
+
+  Read.   NexSyncActivity.nativeReadRootFile(path)       (0x167b80)
+          picks the shell from .access_mode (su or sh) and returns the
+          file content, or a string starting with "ERROR".
+          AutoJJActivity.nativeReadRootFile / scanTargets /
+          nativeExecuteSync are 4-byte stubs that branch to the
+          NexSyncActivity versions (objdump 0x7058c..0x70594).
+
+  Write.  NexSyncActivity.nativeExecuteSync(tmpJson, draftId)
+          (0x168344) and FUN_001b65e0 (used by TimeLine, Editor and
+          the Alight Motion injector) both do
+
+            cp -f <tmp> <files>/newdrafts/<id>/<id>.json
+              && chmod 666 <dest> && rm -f <tmp>
+
+          nativeExecuteSync also runs rm -f on
+          attachment/patch/mini_draft.json, which forces CapCut to
+          rebuild its cached copy from the edited JSON.
+
+  Clean.  DraftCleaner.bersihkanDraftNative() (0x170598) is called
+          after every successful write in AutoJJ, NexSync, MediaHelper
+          and AmProject (java/o2/e.java:66, o2/s1.java:72,
+          o2/m1.java:179, o2/o2.java:54, p2/c0.java:44). It removes
+          every draft folder that has no <name>/<name>.json (see
+          native.txt). The user is not asked.
+
+  Licence gate. 15 JNI entry points start with
+            if ((*PTR_DAT_00372190 & 1) == 0) return "ERROR: Akses
+            tidak sah!" (or false / empty)
+          PTR_DAT_00372190 is an R_AARCH64_RELATIVE slot pointing at
+          0x3770d8, the LICENSED byte set by the licence verdict. The
+          gated set: AutoJJ sync, all NexSync methods, DraftCleaner,
+          TimeLine getBeats / initTimeline, every CapcutActivity
+          export.
+
+
+1. Style tile: AutoJJActivity ("auto jedag-jedug")
+--------------------------------------------------
+
+  Java    java/com/nexa_kitsune/AutoJJActivity.java, java/o2/e.java
+  Native  nativeJalankanSinkronisasi(masterJson, targetJson) 0x16a0d8
+
+  Purpose: copy an edited "master" draft's effects onto a new draft
+  that uses a different song, re-timed to the new song's beats.
+
+  "Titik Kuning" (yellow dots) are CapCut's manual beat markers,
+  stored per audio material as materials.beats[].user_beats.
+
+    master.json              target.json
+    -----------              -----------
+    beats.user_beats  M[]    beats.user_beats  T[]
+    tracks[effect]           tracks[video]
+    tracks[overlay]
+
+    1. M empty -> "ERROR: Proyek Master tidak memiliki Titik Kuning!"
+    2. T empty -> "ERROR: Proyek Baru belum diberi Titik Kuning!"
+    3. |T| < |M| -> "ERROR: Titik Kuning lagu barumu kurang!"
+    4. for each master effect / overlay segment, re-time it from
+       the master beat grid to the target beat grid. M and T are
+       walked with the same index, and target_timerange.start,
+       target_timerange.duration and every keyframe time_offset in
+       common_keyframes.keyframe_list are rewritten. We did not
+       recover the exact interpolation formula from the C (the
+       function is 2800 lines of inlined json code), only which
+       fields it reads and writes.
+    5. append them to two new tracks named "track_efek_auto" and
+       "track_overlay_auto", copy referenced materials (effects,
+       video_effects, material_animations) with fresh ids from the
+       "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx" UUID template
+       (random source: std::random_device, "/dev/urandom").
+    6. tag the project "target_nexa_project_drat" and name inserted
+       effects "Nexa Project Effect".
+    7. two CapCut effect resource ids, 0e96b6ecf8c8e976... and
+       0e68989382af0ece..., are put in a static set at 0x376e48 on
+       first use and compared against each copied effect. Both also
+       appear as <files>/artis_effect/<md5> paths in the injector.
+
+  Result JSON goes back to Java, is written to
+  cache/temp_autojj.json and committed with nativeExecuteSync.
+
+
+2. NexSync tile ("REUP"): NexSyncActivity
+-----------------------------------------
+
+  Java    java/com/nexa_kitsune/NexSyncActivity.java, java/o2/s1.java
+  Native  scanSources()          0x167ce4
+          scanTargets()          0x168014
+          nativeJalankanTransplantasi(templateJson, draftJson) 0x168d70
+
+  Purpose: re-upload ("reup") a downloaded CapCut template as an
+  editable draft by grafting its animation data onto one of the
+  user's drafts.
+
+  scanSources lists <files>/tem_projects_root/ with `ls -t` (newest
+  first), reads each template.json and labels it from its "name" key.
+  scanTargets does the same for newdrafts.
+
+  Transplant (read from the C, 0x168d70):
+
+      draft = parse(draftJson), tpl = parse(templateJson)
+      savedId = draft["id"]                    (if present)
+      for key in [tracks, materials, canvas_config,
+                  keyframe_graph_list, duration]:
+          if key in tpl: draft[key] = tpl[key]
+      draft["id"] = savedId
+      return draft.dump(4)
+
+  Everything that makes up the timeline comes from the template,
+  only the draft id stays, so CapCut opens the template's content as
+  the user's own editable draft.
+  Committed through cache/temp_nexsync.json and nativeExecuteSync.
+
+
+3. TimeLine tile: DaftarProyekActivity -> TimeLineActivity
+---------------------------------------------------------
+
+  Java    DaftarProyekActivity.java, TimeLineActivity.java,
+          MiniTimelineView.java, EditorEfekPopup.java,
+          SettingPresetDialog.java, CurveView.java
+  Native  initTimelineAsyncNative 0x1a1b48 (std::thread, detached)
+          getBeatsNative 0x170cc0, getRenderDataNative 0x19e090
+          nativeCopyEffectData 0x3120f0, nativePasteEffectData 0x315360
+
+  A custom timeline viewer for one draft. initTimelineAsync parses
+  the draft on a worker thread. getRenderData returns one string per
+  segment for MiniTimelineView to draw. getBeats returns the user
+  beat list in microseconds.
+
+  Copy / paste of effect bundles ("wadah" = container segment):
+
+    copy   nativeCopyEffectData(segmentId)
+           collects every effect / video_effect whose bind_segment_id
+           is that segment, with its keyframe_graph_list and
+           common_keyframes, and stores start / duration relative to
+           the segment (rel_start, orig_dur) plus the source beats.
+           The returned JSON is held by the activity as a clipboard
+           (toast when empty: "Clipboard kosong! Ekstrak dari wadah
+           proyek lain dulu."). [strings]
+
+    paste  nativePasteEffectData(String, String, String, int)
+           clones the bundle with new ids (UUID template and a base36
+           alphabet for group_id), re-binds it to the target segment
+           (bind_segment_id), and rescales it using anchor_duration,
+           orig_dur, rel_start, source_beats and the draft's
+           user_beats. Written via FUN_001b65e0. [strings]
+           Java toasts: "Bundle efek dari wadah disalin!",
+           "Gagal menyalin. Wadah tidak memiliki bind_segment_id yang
+           valid."
+
+  Effect editor (EditorEfekPopup, 14 JNI methods 0x18f2fc..0x1a5444)
+    nativeInitEditor(draft, effectId) loads one effect's
+    adjust_params and keyframes (video_effects, keyframe_list,
+    property_type, values). Get/Update/Add/Delete methods are plain
+    accessors on that in-memory object. nativeGetCurrentCurve and
+    nativeUpdateKeyframeCurve read and write the bezier handles
+    (left_control / right_control) of a keyframe. CurveNative
+    evaluates the cubic bezier for the curve widget.
+    nativeSaveChanges serialises and writes through FUN_001b65e0.
+
+  Presets (nativeApplyPreset 0x1a5444, SettingPresetDialog)
+    A small rule language stored as JSON with Indonesian keys:
+      pola_beat, posisi_beat_ke, hitungan_beat, sinkron_beat,
+      sinkron_beat_custom, sinkron_beat_dinamis, mode_beat
+      kurva / curveType, rumus, aturan, kondisi, nilai, base_values
+      magnet_persen, offset_persen, looping_delta, durasi, panjang
+    A preset describes keyframes for an effect parameter placed by
+    beat position and count, with one of five built-in easing
+    curves [strings]:
+      "0.00,0.00,0.27,1.00"  "0.00,0.00,0.37,1.00"
+      "0.42,0.00,0.58,1.00"  "0.73,0.00,1.00,1.00"
+      "0.81,0.00,1.00,1.00"  and "Garis lurus" (linear)
+    Named motions: horizontal, vertikal, vertikal_naik_pelan,
+    vertikal_turun_tajam, horizontal_pantulan_tengah, titik_tengah,
+    transisi_dinamis, auto_lirik. The target params are CapCut's
+    effects_adjust_horizontal_shift / _vertical_shift.
+
+
+4. Xml tile: AmActivity -> AmProjectActivity (Alight Motion importer)
+--------------------------------------------------------------------
+
+  Java    java/com/nexa_kitsune/amTcc/AmActivity.java,
+          AmProjectActivity.java, java/p2/m.java, java/p2/n.java,
+          java/p2/q0.java
+  Native  amTcc.NativeInjectorEngine, 0x2042d0 and 0x2c2c50..0x2c510c
+
+  The largest part of the binary. It converts an Alight Motion (AM)
+  project into CapCut effects on an existing draft.
+
+    AM share link
+       | p2/m.java: resolve link -> uid/pid -> cloud function ->
+       | Firebase Storage zip (network.txt 4..6)
+       v
+    AM project XML (<scene>, <shape>, <property>, <effect id=...>,
+    <bookmark t=...>, embedScene)
+       |
+       | setWaveTemplateDir(assets/assets_wave_templates)
+       | setKonfigurasiJson({zoom_diperkecil, intensitas_buram_xy,
+       |   intensitas_buram_putar, intensitas_gelombang,
+       |   media_trek_utama, media_akhiran})
+       | bacaDaftarFotoXml(xml)  -> photo / text slots for the UI
+       v
+    prosesSuntikMagic(xml, draftId, zoomSmall)
+    prosesSuntikMagicDenganFoto(xml, draftId, photos[], zoomSmall)
+
+  Pipeline inside prosesSuntikMagic. The stage numbers are ours,
+  ordered by the code path. Only "PASS 1" is named by the binary.
+  Log strings in brackets. [strings + code]
+
+    PASS 1  NexaXmlMerger: parse every node of the AM scene into a
+            "Universal Node" tree g_nodeTree, flatten embedScene
+            groups, record each media layer's time range
+            ["PASS 1 Selesai: %zu Universal Node terdaftar"].
+    PASS 2  NexaBoxCalc: for each AM shape compute the box in CapCut
+            canvas units: centre, size, rotation, flips from the AM
+            canvas (exportWidth/Height) to CapCut canvas_config
+            ["KOTAK  : cx=%.4f cy=%.4f rw=%.4f rh=%.4f rot=%.2f"].
+    PASS 3  NexaWaveTpl: match each animated shape against the
+            templates in assets_wave_templates/index.json
+            (kotak_1.json, kotak_2.json). A template is a fingerprint
+            of an AM wave/lift animation: m1 / m2 magnitudes, a1d and
+            a2d angles, flip requirement, box list, and tolerances
+            tolPos, tolUkuran, tolRot, tolSudut, tolM1. A match
+            replaces the generic conversion with a pre-built CapCut
+            keyframe set scaled by magnetNow / magnetRef
+            ["HASIL  : TEMPLATE TERPASANG", "tidak ada template
+            cocok -> jalur konversi biasa"].
+    PASS 4  effect mapping. AM effect names map to CapCut effect
+            resources by a fixed table (kunciEfekDariNama, named in a
+            warning string). Pairs below are matched by name, the
+            binary holds both columns as separate literals:
+              AM name            CapCut effect
+              Curvy Blur         CURVY_BLUR
+              Jitter Blur        JITTER_BLUR
+              Border Elektrik    BORDER_ELEK
+              Cermin             MIRROR
+              Kaca pembesar      MAGNIFYING
+              Pemutar 3          PEMUTAR3
+              Riak               RIPPLE
+              Ruang berputar     RUANG_PUTAR
+              (also LUMINOUS_SMEAR, PEREGANGAN_PIXEL, RITME_LAYAR,
+               PANTULAN_ARAH, RECORDER, COMMON_MASK, WHITE)
+            each resolved to a hardcoded CapCut resource id and an
+            on-disk path under <files>/artis_effect/<md5>,
+            <files>/effect/<md5> or
+            resources/effect/artists/<id>/<md5>.
+    PASS 5  motion injectors, each logged with its own banner:
+              NexaZoomUbin       "SUNTIK ZOOM UBIN (HARD STEP-CUT
+                                 1MS + NODE TREE)": tile zoom via
+                                 Pemutar 3 + Kaca Pembesar, step
+                                 keyframes 1 ms apart.
+              NexaGelombangLift  "SUNTIK GELOMBANG LIFT (GLOBAL /
+                                 SHARED SANDWICH 40MS)": wave lift
+                                 per shape.
+              NexaGaussBlur      "Gaussian Blur: %d efek Blur".
+              NexaOffsetTile, NexaTileScale: tile offset and scale.
+            Keyframe types emitted: KFTypePositionX/Y, KFTypeScaleX/Y,
+            KFTypeRotation, KFTypeAlpha.
+    PASS 6  photos: with prosesSuntikMagicDenganFoto the user's
+            images replace __AM_VEC_SLOT__ placeholders
+            (vec_assets/Vec_placeholder.png) and text slots
+            __AM_TEXT__ / TXT_MAIN_SLOT / TXT_SHDW_SLOT. The injector
+            also references "mentahan.mp4" ("raw footage"), shipped
+            in assets/. [strings]
+    write   serialise draft, FUN_001b65e0, then DraftCleaner.
+
+  suntikSoundManual(String, String, String) (0x2c510c) writes an
+  audio material of type "extract_music" and fills beats.user_beats
+  from AM <bookmark t=...> markers, so the beat tools above can run
+  on it. [strings] The JSON template for that material is the long literal seen in
+  libmyapplication strings (name "Diekstrak20261130-01").
+
+
+5. Box tile: BoxActivity
+------------------------
+
+  Java    java/com/nexa_kitsune/BoxActivity.java
+  Manages the BlackBox sandbox. It lists guest apps
+  (BlackBoxCore.getInstalledApplications, java/o2/w.java:47), clones
+  an app that is installed on the phone into the sandbox
+  (installPackageAsUser, o2/o.java:59), launches it (launchApk,
+  o2/p.java:51) and removes it (uninstallPackageAsUser,
+  o2/b0.java:52). The intended guest is CapCut. Before launch it
+  requires "All files access" (MANAGE_EXTERNAL_STORAGE). Without it
+  the sandboxed storage reads as 0 bytes. MyApp.attachBaseContext pre-creates
+  files/blackbox/storage/emulated/0/{DCIM/Camera,Pictures,Movies,
+  Download,Android/data} for the guest.
+
+
+6. MediaHelper
+--------------
+
+  Java    java/com/nexa_kitsune/MediaHelper.java, o2/g1.java,
+          o2/h1.java, o2/j1.java, o2/m1.java
+  Native  nativeGetMediaPaths 0x18c220, nativeReplaceMediaBatch
+          0x18dd08, nativeReadRootFile 0x18d4cc, nativeExecuteRoot
+          0x18d5f0
+
+  Lists materials.videos[].path of a draft and swaps them for photos
+  the user picks, resetting crop (crop_ratio, crop_scale and the four
+  corner points) and width / height. Java moves files by passing
+  this command to nativeExecuteRoot:
+
+      su -mm -c 'cat "SRC" > "DST" && chmod 666 "DST"'
+
+  nativeExecuteRoot runs the command as given in ROOT mode. In NON_ROOT mode it swaps the "su -mm -c " / "su -c " prefix
+  for "sh -c " and rewrites /data/data/com.lemon.lvoverseas/files and
+  /data/user/0/com.lemon.lvoverseas/files to the BlackBox tree
+  (unless the path already contains "blackbox/"), then system()s it.
+  The command string comes from Java, built from file paths.
+
+
+7. Settings, About, Welcome
+---------------------------
+
+  SettingsActivity: theme and access mode (root / non-root), see
+  licensing.txt section 5. AboutActivity: static developer links.
+  WelcomeActivity: licence, see licensing.txt.
+
+
+8. Dead code
+------------
+
+  - CapcutActivity: six JNI exports (dapatkanIdRahasia "get secret
+    id", samarkanJudul "obfuscate title", getDaftarEfek,
+    initCacheAndLoadAll, getCachedJson, nativeInjectData). No Java
+    class in this build.
+  - CurveNative.pathLengthNative, MediaHelper.nativeReplaceMedia,
+    SettingsActivity.getCapCutFilesDirNative,
+    TimeLineActivity.initTimelineNative: exported, never declared.
+  - BlackBoxCore.startLogcat, NativeCore.hideXposed: no caller.

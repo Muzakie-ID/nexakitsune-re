@@ -1,0 +1,81 @@
+Reproducing this repository
+===========================
+
+Tools
+-----
+
+  jadx          1.5.7     github.com/skylot/jadx release zip
+  Ghidra        12.2      PUBLIC build 2026-10-16, headless
+  JDK           25        Eclipse Adoptium (runs both)
+  binutils/llvm WSL Ubuntu: nm, readelf, strings, llvm-objdump
+  keytool       from the JDK
+  Python        3.15, standard library only
+
+
+Steps
+-----
+
+  1. Java and resources
+
+       jadx -d out apk/NexaKitsune_1.0.apk
+       mv out/sources   java
+       mv out/resources res
+
+     jadx reports "finished with errors, count: 10". Ten methods
+     fall back to the raw dalvik dump inside their class file. Search
+     java/ for "JADX WARN" and "Code decompiled incorrectly".
+
+  2. Native
+
+       analyzeHeadless <proj> nexa \
+           -import res/lib/arm64-v8a/libblackbox.so \
+                   res/lib/arm64-v8a/libmyapplication.so \
+           -scriptPath tools -postScript ExportDecomp.java native/arm64-v8a
+
+     Auto-analysis takes about 15 minutes for libmyapplication.so on
+     a laptop. ExportDecomp.java writes <lib>.c, <lib>.symbols.txt and
+     <lib>.strings.txt. To export again without re-analysing, use
+     -process -noanalysis on the same project.
+
+  3. Obfuscated constants and integrity hash
+
+       python -I tools/consts.py \
+           res/lib/arm64-v8a/libmyapplication.so apk/NexaKitsune_1.0.apk
+
+     Expected output:
+
+       licence url    https://keamanan-d6151-default-rtdb.firebaseio.com/
+       json keys      aktif expired_at hwid
+       maps needles   com.nexa_kitsune .apk
+       apk sha256     517ff9e5...508ecf27
+       apk[:0x19000]  517ff9e5...508ecf27 ok
+
+  4. Reading native functions
+
+       C=native/arm64-v8a/libmyapplication.c
+       python -I tools/gfn.py $C show 0x1ca888
+       python -I tools/gfn.py $C strings \
+           Java_com_nexa_1kitsune_NexSyncActivity_nativeJalankanTransplantasi -d 3
+       python -I tools/gfn.py $C xref PTR_DAT_00372190
+
+     show prints a function by name or address without its local
+     declarations. strings walks calls up to depth N and prints the
+     literals in each function, the fastest way to see what a
+     2000-line C++ function is about. xref lists every function that
+     mentions a symbol, with a hit count.
+
+  5. GOT slots
+
+       readelf -rW res/lib/arm64-v8a/libmyapplication.so | grep 272190
+
+     resolves PTR_DAT_00372190 to the LICENSED byte (vaddr 0x2770d8).
+
+
+Not done
+--------
+
+  - No dynamic analysis: no device or emulator was attached, so no
+    traffic capture, no Frida, no runtime logcat.
+  - The Firebase database and the Vercel relay were not contacted.
+  - armeabi-v7a libraries were not decompiled.
+  - The APK v2/v3 signing block was not parsed.

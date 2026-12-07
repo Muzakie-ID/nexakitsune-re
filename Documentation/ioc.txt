@@ -1,0 +1,59 @@
+Indicators
+==========
+
+Network
+-------
+
+  logs-sender-api.vercel.app
+      POST /api/-1003719573856/upload     crash log exfiltration
+  keamanan-d6151-default-rtdb.firebaseio.com
+      GET  /keys/<key>.json               licence
+      PUT  /keys/<key>/hwid.json          ANDROID_ID binding
+  us-central1-alight-creative.cloudfunctions.net
+      POST /requestProjectDownload        Alight Motion (third party)
+  firebasestorage.googleapis.com
+      /v0/b/alight-creative.appspot.com/o/...   Alight Motion assets
+
+  Telegram chat id      -1003719573856
+
+
+Host
+----
+
+  package               com.nexa_kitsune
+  processes             com.nexa_kitsune, :black, :p0 .. :p49
+  files                 /data/data/com.nexa_kitsune/files/.access_mode
+                        /data/data/com.nexa_kitsune/cache/crash_log_*.txt
+                        /data/data/com.nexa_kitsune/cache/nexa_write_tmp_*
+                        /data/data/com.nexa_kitsune/cache/temp_autojj.json
+                        /data/data/com.nexa_kitsune/cache/temp_nexsync.json
+                        <app data>/blackbox/...
+  notification titles   "BlackBox Log Upload", "BlackBox Log Upload
+                        Failed", "BlackBox VPN Active"
+  shell                 su -mm -c 'echo ROOT_OK'
+                        su -mm -c 'id'
+                        su -c 'id | grep uid=0' > /dev/null 2>&1
+                        TARGET=...; ... rm -rf "$folder" ...
+
+
+Files
+-----
+
+  APK      sha256 c53b7c1438e3e2b42617e86a132fd1e382dd192c13d6e666240de0704a1f1528
+  signer   sha256 bbffd24ae7b20e27cd1dcf9a89b632bae4ca540c400236572977c01db05fa886
+  libmyapplication.so arm64
+           sha256 19664500cbfc303884656883db38ef4cce7e1b5c312018285efe4c95960c2a1a
+  libblackbox.so arm64
+           sha256 0d21f21881431fd12043646931ff27ab4b58c8d051bc66bfb0a291b32f5d48d8
+  embedded APK prefix hash (integrity check)
+           517ff9e52f71e30822f33551dc93ee7367467926a3d1804452d5313d508ecf27
+
+
+Code
+----
+
+  top.niunaijun.blackbox.utils.LogSender
+  top.niunaijun.blackbox.utils.SimpleCrashFix
+  ClientConfiguration.getLogSenderChatId() returning "-1003719573856"
+  JNI WelcomeActivity.alfamartDiGangPerempatan (XOR 0x5a URL)
+  JNI WelcomeActivity.makanSeblakMangKosong5k (licence verdict)

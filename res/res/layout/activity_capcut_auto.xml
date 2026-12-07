@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/background"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp">
+        <TextView
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:gravity="center"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Ubah Batasan Slider BY NEXA"
+            android:layout_weight="1"
+            android:fontFamily="@font/bold"/>
+    </LinearLayout>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:text="Pilih Efek yang mau di ubah max min nya:"/>
+    <Spinner
+        android:id="@+id/spinnerEfek"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="@color/box"/>
+    <Button
+        android:textColor="@color/text_primary"
+        android:id="@+id/btnBacaData"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="BACA DATA EFEK"
+        android:backgroundTint="@color/box"/>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:orientation="vertical"
+            android:id="@+id/wadahMenuDinamis"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </ScrollView>
+    <Button
+        android:textStyle="bold"
+        android:textColor="@color/text_primary"
+        android:id="@+id/btnResetDefault"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="8dp"
+        android:text="RESET nilai ke bawaan"
+        android:backgroundTint="@color/box"/>
+    <Button
+        android:textStyle="bold"
+        android:textColor="@color/text_primary"
+        android:id="@+id/btnInject"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="8dp"
+        android:text="bim solabim"
+        android:backgroundTint="@color/box"/>
+</LinearLayout>
